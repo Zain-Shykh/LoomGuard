@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run Huzaima's frozen MVTec RD4AD gate as a detached WSL process."""
 import argparse
+from collections.abc import Callable
 from contextlib import ExitStack
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
 import json
@@ -29,6 +31,24 @@ WEIGHTS_SHA = "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8"
 TEXTURES = ("carpet", "grid", "leather", "tile", "wood")
 
 
+@dataclass(frozen=True)
+class LocalQueue:
+    name: str
+    script: Path
+    runtime: Path
+    shared: Path
+    preflight: Callable
+    texture_labels: bool = False
+    dry_run: Callable | None = None
+
+    def profile_name(self, run):
+        return run.profile if self.texture_labels else f"{run.job.job_id}/{run.profile}"
+
+    def checksum(self, run):
+        relative = Path(run.profile) if self.texture_labels else run.result.relative_to("results")
+        return EXPORT / "checksums" / relative.with_suffix(".sha256")
+
+
 class Interrupted(Exception):
     pass
 
@@ -37,22 +57,25 @@ def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def write_runtime(name, value):
-    fd, temp = tempfile.mkstemp(dir=RUNTIME)
+def write_runtime(queue, name, value):
+    fd, temp = tempfile.mkstemp(dir=queue.runtime)
     try:
         with os.fdopen(fd, "w") as stream:
             stream.write(value)
-        os.replace(temp, RUNTIME / name)
+        os.replace(temp, queue.runtime / name)
     finally:
         Path(temp).unlink(missing_ok=True)
 
 
-def write_status(state, completed=(), current=None, detail=None):
+def write_status(queue, state, completed=(), current=None, detail=None, total=None):
+    label = "texture" if queue.texture_labels else "profile"
     rows = [state, f"Updated UTC: {timestamp()}",
-            f"Current texture: {current or 'none'}", f"Completed textures: {', '.join(completed) or 'none'}"]
+            f"Current {label}: {current or 'none'}", f"Completed {label}s: {', '.join(completed) or 'none'}"]
+    if total is not None:
+        rows.append(f"Progress: {len(completed)}/{total}")
     if detail:
         rows.append(detail)
-    write_runtime(STATUS_FILE, "\n".join(rows) + "\n")
+    write_runtime(queue, STATUS_FILE, "\n".join(rows) + "\n")
 
 
 def identity(pid):
@@ -63,9 +86,9 @@ def identity(pid):
     return {"pid": pid, "boot_id": boot, "start_ticks": int(stat[19])}
 
 
-def current_process(stop=False):
+def current_process(queue, stop=False):
     try:
-        record = json.loads((RUNTIME / PID_FILE).read_text())
+        record = json.loads((queue.runtime / PID_FILE).read_text())
         pid = int(record["pid"])
         if pid <= 1:
             return None
@@ -82,9 +105,15 @@ def current_process(stop=False):
         return None
 
 
-def in_frozen_environment(args):
-    return ["bash", "-c", 'source "$1" >&2 && shift && exec python -u "$@"',
-            "loomguard-mvtec-gate", str(ARCHIVE / "tools/activate-rd4ad.sh"), str(SCRIPT), *args]
+def in_frozen_environment(queue, args):
+    # Keep the frozen scripts ahead of the development wrappers when importing training modules.
+    bootstrap = (
+        "from pathlib import Path; import runpy, sys; "
+        "script = Path(sys.argv.pop(1)); sys.path.append(str(script.parent)); "
+        "runpy.run_path(str(script), run_name='__main__')"
+    )
+    return ["bash", "-c", 'source "$1" >&2 && shift && exec python -P -u -c "$@"',
+            "loomguard-local-training", str(ARCHIVE / "tools/activate-rd4ad.sh"), bootstrap, str(queue.script), *args]
 
 
 def preflight():
@@ -136,7 +165,7 @@ def complete(run, pin):
     return evidence.get("state") == "passed" and evidence.get("identity") == run_identity(run, pin)
 
 
-def export(run, pin):
+def export(queue, run, pin):
     from distributed_study import WORK
     from loomguard.data.manifest import read_manifest
     from loomguard.distributed import BUNDLE_FILES, digest_file, read_json, verify_result
@@ -149,7 +178,9 @@ def export(run, pin):
     if entry.get("state") != "passed" or not isinstance(attempt, str) or not re.fullmatch(r"attempt-[\w-]+", attempt):
         raise ValueError(f"{run.profile}: missing passed attempt with local export evidence.")
     logs = WORK / "attempts" / attempt
-    manifest_path = logs / "artifacts/manifests/mvtec.csv"
+    dataset, tag = run.cfg["dataset"], run.cfg["tag"]
+    suffix = f"_{tag}" if tag else ""
+    manifest_path = logs / "artifacts/manifests" / f"{dataset}{suffix}.csv"
     if manifest_digest(read_manifest(manifest_path)) != pin["manifests"][run.job.config]:
         raise ValueError(f"{run.profile}: attempt manifest differs from the pinned split.")
     files = [run.result, *(run.bundle / name for name in (*BUNDLE_FILES, "provenance.json")),
@@ -161,7 +192,7 @@ def export(run, pin):
     if not curve or not all(math.isfinite(loss) for row in curve for loss in row[1:] if loss is not None):
         raise ValueError(f"{run.profile}: missing or non-finite loss curve.")
     checksums = "".join(f"{digest_file(path)}  {path.as_posix()}\n" for path in files)
-    manifest = EXPORT / "checksums" / f"{run.profile}.sha256"
+    manifest = queue.checksum(run)
     manifest.parent.mkdir(parents=True, exist_ok=True)
     if manifest.exists() and manifest.read_text() != checksums:
         raise ValueError(f"{manifest}: existing transfer manifest differs from the canonical files.")
@@ -178,16 +209,19 @@ def export(run, pin):
             pending.flush()
             copy_once(pending.name, manifest)
     subprocess.run(["sha256sum", "--check", "--strict", str(manifest)], cwd=EXPORT, check=True)
-    print(f"{run.profile}: fit {result['fit_minutes']:.2f} min, "
+    print(f"{queue.profile_name(run)}: fit {result['fit_minutes']:.2f} min, "
           f"fit/eval {result['distributed']['elapsed_seconds']:.1f} s, "
+          f"peak RAM {result['peak_ram_gb']:.2f} GB, "
           f"peak VRAM {result['peak_vram_gb']:.2f} GB, skipped updates {skipped.group(1)}", flush=True)
-    if result["peak_vram_gb"] >= 11:
+    if queue.texture_labels and result["peak_vram_gb"] >= 11:
         raise ValueError(f"{run.profile}: peak VRAM reached the 11 GB gate limit.")
 
 
-def run_profile(profile, locks, interrupted, monitor):
-    command = [sys.executable, "-u", "scripts/distributed_study.py", "--shared", str(SHARED),
-               "--owner", "A", "--stage", "gate", "--job", "mvtec_rd4ad", "--profile", profile]
+def run_profile(queue, run, locks, interrupted, monitor):
+    job = run.job
+    command = [sys.executable, "-u", "scripts/distributed_study.py", "--shared", str(queue.shared),
+               "--owner", job.owner, "--stage", job.stage, "--queue", job.queue,
+               "--job", job.job_id, "--profile", run.profile]
     with subprocess.Popen(command, start_new_session=True, pass_fds=locks) as process:
         requested = None
         while process.poll() is None:
@@ -215,7 +249,7 @@ def run_profile(profile, locks, interrupted, monitor):
             raise subprocess.CalledProcessError(process.returncode, command)
 
 
-def worker(locks, startup):
+def worker(queue, locks, startup):
     interrupted = False
     completed = []
     current = None
@@ -227,15 +261,17 @@ def worker(locks, startup):
 
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, request_stop)
-    with os.fdopen(startup, "w") as pipe:
-        write_runtime(PID_FILE, json.dumps(identity(os.getpid())) + "\n")
-        write_status("RUNNING", detail="Verifying source, gate pin and readiness.")
-        pipe.write(f"{os.getpid()}\n")
     started = time.monotonic()
     exit_code = 1
+    total = None
     try:
-        pin, runs = preflight()
-        with (RUNTIME / "gpu.csv").open("w") as csv:
+        with os.fdopen(startup, "w") as pipe:
+            write_runtime(queue, PID_FILE, json.dumps(identity(os.getpid())) + "\n")
+            write_status(queue, "RUNNING", detail="Verifying pinned source, inputs and readiness.")
+            pin, runs = queue.preflight()
+            total = len(runs)
+            pipe.write(f"{os.getpid()}\n")
+        with (queue.runtime / "gpu.csv").open("w") as csv:
             monitor = subprocess.Popen(["nvidia-smi",
                 "--query-gpu=timestamp,memory.used,memory.total,utilization.gpu", "--format=csv", "-l", "2"],
                 stdout=csv)
@@ -243,15 +279,15 @@ def worker(locks, startup):
                 for run in runs:
                     if interrupted:
                         raise Interrupted
-                    current = run.profile
-                    write_status("RUNNING", completed, current)
+                    current = queue.profile_name(run)
+                    write_status(queue, "RUNNING", completed, current, total=total)
                     profile_start = time.monotonic()
                     print(f"{timestamp()} {current} started", flush=True)
                     if complete(run, pin):
                         print(f"{current}: verified existing outputs, skipping fit", flush=True)
                     else:
-                        run_profile(current, locks, lambda: interrupted, monitor)
-                    export(run, pin)
+                        run_profile(queue, run, locks, lambda: interrupted, monitor)
+                    export(queue, run, pin)
                     completed.append(current)
                     print(f"{timestamp()} {current} verified and exported in {time.monotonic()-profile_start:.1f} s",
                           flush=True)
@@ -267,86 +303,95 @@ def worker(locks, startup):
                     except subprocess.TimeoutExpired:
                         monitor.kill()
                         monitor.wait()
-        write_status("COMPLETED", completed)
+        write_status(queue, "COMPLETED", completed, total=total)
         exit_code = 0
     except Interrupted:
-        write_status("INTERRUPTED", completed, current, "Previous exports and the current attempt were preserved.")
+        write_status(queue, "INTERRUPTED", completed, current, "Previous exports and the current attempt were preserved.", total)
         exit_code = 130
     except Exception as exc:
-        write_status("FAILED", completed, current, str(exc))
+        write_status(queue, "FAILED", completed, current, str(exc), total)
         print(f"{timestamp()} FAILED: {exc}", file=sys.stderr)
         if isinstance(exc, subprocess.CalledProcessError):
             exit_code = exc.returncode if exc.returncode > 0 else 128 - exc.returncode
     finally:
-        write_runtime(EXIT_FILE, f"{exit_code}\n")
+        write_runtime(queue, EXIT_FILE, f"{exit_code}\n")
         print(f"{timestamp()} exit {exit_code} after {time.monotonic()-started:.1f} s", flush=True)
         for fd in locks:
             os.close(fd)
     return exit_code
 
 
-def start():
-    RUNTIME.mkdir(parents=True, exist_ok=True)
+def start(queue):
+    queue.runtime.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
         locks = []
-        for path in (RUNTIME / "training.lock", ARCHIVE / "logs/member-a-mvtec-gate.lock"):
+        for path in (queue.runtime / "training.lock", ARCHIVE / "logs/member-a-mvtec-gate.lock"):
             stream = stack.enter_context(path.open("a"))
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as exc:
-                raise ValueError("A local MVTec gate process already holds the training lock.") from exc
+                raise ValueError("A Member A training process already holds the training lock.") from exc
             locks.append(stream.fileno())
-        if current_process() is not None:
-            raise ValueError("A local MVTec gate worker is already running.")
+        if current_process(queue) is not None:
+            raise ValueError(f"A local {queue.name} worker is already running.")
         for name in (EXIT_FILE, PID_FILE, "gpu.csv"):
-            (RUNTIME / name).unlink(missing_ok=True)
-        write_status("RUNNING", detail="Starting detached worker.")
+            (queue.runtime / name).unlink(missing_ok=True)
+        write_status(queue, "RUNNING", detail="Starting detached worker.")
         reader, writer = os.pipe()
-        with os.fdopen(reader) as receipt, (RUNTIME / "training.log").open("a") as log:
+        with os.fdopen(reader) as receipt, (queue.runtime / "training.log").open("a") as log:
             try:
-                print(f"\n{timestamp()} starting local MVTec RD4AD gate", file=log, flush=True)
-                process = subprocess.Popen(in_frozen_environment(["_worker", *map(str, locks), str(writer)]),
+                print(f"\n{timestamp()} starting local {queue.name}", file=log, flush=True)
+                process = subprocess.Popen(in_frozen_environment(queue, ["_worker", *map(str, locks), str(writer)]),
                     stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                     start_new_session=True, pass_fds=(*locks, writer))
             except OSError as exc:
-                write_status("FAILED", detail=str(exc))
-                write_runtime(EXIT_FILE, "1\n")
+                write_status(queue, "FAILED", detail=str(exc))
+                write_runtime(queue, EXIT_FILE, "1\n")
                 raise
             finally:
                 os.close(writer)
             if receipt.readline().strip() != str(process.pid):
                 rc = process.wait()
-                write_status("FAILED", detail="Worker startup failed. See training.log.")
-                write_runtime(EXIT_FILE, f"{rc if rc >= 0 else 128-rc}\n")
-                raise ValueError("Worker startup failed. See training.log.")
-            print(f"Detached MVTec gate worker PID {process.pid}")
+                if not (queue.runtime / EXIT_FILE).is_file():
+                    write_status(queue, "FAILED", detail="Worker startup failed. See training.log.")
+                    exit_code = (rc or 1) if rc >= 0 else 128 - rc
+                    write_runtime(queue, EXIT_FILE, f"{exit_code}\n")
+                detail = (queue.runtime / STATUS_FILE).read_text().strip().splitlines()[-1]
+                raise ValueError(f"Worker startup failed. {detail}")
+            print(f"Detached {queue.name} worker PID {process.pid}")
     return 0
 
 
-def main():
+def main(queue):
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("check", "start", "status", "stop"))
+    parser = argparse.ArgumentParser(description=f"Run the frozen {queue.name} as a detached WSL process.")
+    commands = ("check", "start", "status", "stop")
+    if queue.dry_run is not None:
+        commands += ("plan",)
+    parser.add_argument("command", choices=commands)
     if len(sys.argv) == 5 and sys.argv[1] == "_worker":
-        return worker(tuple(map(int, sys.argv[2:4])), int(sys.argv[4]))
+        return worker(queue, tuple(map(int, sys.argv[2:4])), int(sys.argv[4]))
     if sys.argv[1:] == ["_check"]:
-        pin, runs = preflight()
+        pin, runs = queue.preflight()
         for run in runs:
-            print(f"{run.profile}: {'verified existing outputs' if complete(run, pin) else 'pending'}")
+            print(f"{queue.profile_name(run)}: {'verified existing outputs' if complete(run, pin) else 'pending'}")
+        return 0
+    if queue.dry_run is not None and sys.argv[1:] == ["_plan"]:
+        queue.dry_run()
         return 0
     args = parser.parse_args()
-    if args.command == "check":
-        os.execvp("bash", in_frozen_environment(["_check"]))
+    if args.command in ("check", "plan"):
+        os.execvp("bash", in_frozen_environment(queue, [f"_{args.command}"]))
     if args.command == "start":
-        return start()
-    pid = current_process(stop=args.command == "stop")
+        return start(queue)
+    pid = current_process(queue, stop=args.command == "stop")
     if args.command == "stop":
         if pid is None:
-            print("No live local MVTec gate worker.")
+            print(f"No live local {queue.name} worker.")
             return 1
-        print(f"Sent stop request to MVTec gate worker PID {pid}.")
+        print(f"Sent stop request to {queue.name} worker PID {pid}.")
         return 0
-    status = RUNTIME / STATUS_FILE
+    status = queue.runtime / STATUS_FILE
     text = status.read_text().rstrip() if status.exists() else "NOT STARTED"
     if pid is None and text.startswith("RUNNING"):
         print(f"FAILED\nWorker exited before recording a final status.\n{text}")
@@ -354,14 +399,18 @@ def main():
     print(text)
     if pid is not None:
         print(f"PID: {pid}")
-    code = RUNTIME / EXIT_FILE
+    code = queue.runtime / EXIT_FILE
     if code.exists():
         print(f"Exit status: {code.read_text().strip()}")
     return 0
 
 
-if __name__ == "__main__":
+def cli(queue):
     try:
-        raise SystemExit(main())
+        raise SystemExit(main(queue))
     except (OSError, RuntimeError, ValueError, KeyError) as exc:
-        sys.exit(f"Local MVTec gate: {exc}")
+        sys.exit(f"Local {queue.name}: {exc}")
+
+
+if __name__ == "__main__":
+    cli(LocalQueue("MVTec gate", SCRIPT, RUNTIME, SHARED, preflight, texture_labels=True))
