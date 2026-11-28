@@ -91,6 +91,8 @@ The margins are 1.0 point for AUROC and 3.0 points for AUPRO. Known protocol dif
 
 Other reference points: the Lusitano paper reports RD4AD image AUC 0.886 at 256x256 on shrunken images. Dinomaly reports 99.3 (ViT-Small) and 99.6 (ViT-Base) image AUROC on multi-class MVTec AD.
 
+The finished MVTec measurements and paired checkpoint review are available in the [MVTec gate review](MVTEC_GATE_REVIEW.md).
+
 ## 4. Splits
 
 ### 4.1 Rules that apply everywhere

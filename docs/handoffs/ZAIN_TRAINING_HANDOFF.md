@@ -1,6 +1,6 @@
 # Zain · Member B
 
-Zain owns the repository and led initial architecture, model, pipeline and app implementation. He prepared Kaggle, tested PatchCore feasibility, generated both original shared pins from Hamza's verified data, and ran and exported all five MVTec PatchCore gate profiles. Huzaima verified the original transfer and accepted all five result/bundle pairs. Their means are 99.1794% image AUROC, 97.2354% pixel AUROC and 90.8848% AUPRO@0.3. The combined gate still awaits Huzaima's remaining RD4AD profiles and scientific review. Reuse the accepted PatchCore outputs.
+Zain owns the repository and led initial architecture, model, pipeline and app implementation. He prepared Kaggle, tested PatchCore feasibility, generated both original shared pins from Hamza's verified data, and ran and exported all five MVTec PatchCore gate profiles. Huzaima verified the original transfer and accepted all five result/bundle pairs. Their means are 99.1794% image AUROC, 97.2354% pixel AUROC and 90.8848% AUPRO@0.3. All five RD4AD pairs are now verified and both methods meet their numerical targets. The combined checkpoint awaits recorded team sign-off. Reuse the accepted PatchCore outputs. [Paired benchmark review](../MVTEC_GATE_REVIEW.md)
 
 ## START NOW
 
@@ -45,7 +45,7 @@ Before live training, obtain the approved Wide ResNet-50-2 `IMAGENET1K_V1` weigh
 
 ## START AFTER COMBINED MVTec GATE
 
-Use `gate.json` promoted by Huzaima against the full-study pin. Set `GATE_FILE` to that received file and set `REVIEW` to the saved environment and dataset evidence reference. Keep the same variables and working directory throughout the session. Use `RAW_FABRID_INPUT` in standard sessions and `ZJU_INPUT` in authorized ZJU sessions. Example uses separate private export roots per saved batch.
+After recorded team sign-off, receive the verified checkpoint through the private transfer workflow. Verify its SHA-256 manifest and use the promoted `gate.json` alongside the original `datasets.json` in your private full-pin input. Set `GATE_FILE` to that received file and set `REVIEW` to the saved environment and dataset evidence reference. Keep the same variables and working directory throughout the session. Use `RAW_FABRID_INPUT` in standard sessions and `ZJU_INPUT` in authorized ZJU sessions. Example uses separate private export roots per saved batch.
 
 ```bash
 shared=artifacts/distributed/full-shared

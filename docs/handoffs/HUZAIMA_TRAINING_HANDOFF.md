@@ -2,80 +2,63 @@
 
 Huzaima set up and tested the local CUDA/PyTorch environment, investigated RD4AD convergence and FP16 instability, implemented the scoped FP32 frozen teacher and gate-only preparation, integrated and verified the distributed runner, independently checked Hamza's dataset handoff, and verified Zain's artifact transfer. Huzaima owns local RD4AD, result integration, scientific checkpoint review and RD4AD reporting. The [team work plan](../LoomGuard_Team_Work_Plan.md) and [evaluation protocol](../EVALUATION.md) govern the assignments and metrics.
 
-## START NOW
+## MVTec complete
 
-Gate readiness passed on the frozen checkout at `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`. The RTX 5060 Ti exposes 16,311 MiB, compute capability 12.0 and CUDA 12.8 through PyTorch 2.11.0+cu128. The WSL environment has Python 3.12.3, about 14 GiB available of its 15 GiB visible RAM, 4 GiB swap and about 897 GiB free disk. The host has a Ryzen 7 7700 and 32 GB DDR5. The approved ImageNet backbone is in the private Torch cache and its SHA-256 was checked. Use the mounted `data/mvtec_ad` tree and original gate pin (SHA-256 `702a0913c595aecfbdae73ab89be2f72ba2ccdead54f53b20f526b42c43981a0`).
+All five local RD4AD profiles completed and their canonical and private outputs passed checksum verification. The detached restart skipped carpet and grid and completed leather, tile and wood in 2,441.6 seconds. The earlier interrupted leather attempt remains archived. The five-texture means are 99.3859% image AUROC, 97.8659% pixel AUROC and 94.3551% AUPRO@0.3 with 3.2001 GB peak allocated VRAM and zero skipped FP16 updates across the five profiles. All five calibrations are low-confidence. Review the paired benchmark with Zain and Hamza and obtain recorded team sign-off before issuing both checkpoint files. [Paired scientific review](../MVTEC_GATE_REVIEW.md) | [Promotion commands](../TEAM_TASKS_MEMBER_A.md#verify-both-methods-and-promote-the-checkpoint)
+
+## START AFTER COMBINED MVTec GATE
+
+Use the original full-study pin, the byte-identical gate-only and promoted approvals, and the clean frozen environment at `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`. The full pin SHA-256 is `144a80d3f518a46b0183df1c3b5707627e58e128c89413a07907ca247374d40b`. Use the verified high-resolution tree at `data/RAW_FABRID` and keep all runs on the same local RTX 5060 Ti. Complete the roll and physical-scale checks before later scientific review. [Training-PC runbook](../TRAINING_PC_RUNBOOK.md#part-1-datasets-and-verification-phase-1)
+
+| Order | D-61 job | Profiles | Iterations per profile | Total |
+|---|---|---|---:|---:|
+| 1 | `raw_fabrid_rd4ad_s0` | `unified`, fit seed 0 | 20,000 | 20,000 |
+| 2 | `raw_fabrid_per_fabric_rd4ad` | `Rollo1A` through `Rollo7A` | 5,000 | 35,000 |
+| 3 | `raw_fabrid_held_out_rd4ad` | `Rollo1A_held_out` through `Rollo7A_held_out` | 20,000 | 140,000 |
+| 4 | `raw_fabrid_per_fabric_rd4ad_it1k` | `Rollo1A` through `Rollo7A` | 1,000 | 7,000 |
+| 5 | `raw_fabrid_per_fabric_rd4ad_ov32` | `Rollo1A` through `Rollo7A` | 5,000 | 35,000 |
+| 6 | `raw_fabrid_rd4ad_s1`, then `raw_fabrid_rd4ad_s2` | `unified` in each job, fit seeds 1 and 2 | 20,000 | 40,000 |
+| | **Total** | **31 profiles** | | **277,000** |
+
+The frozen configs use batch 16, split seed 0, FP16 student with GradScaler and scoped FP32 teacher. On MVTec the training loop measured 6.42 to 6.53 iterations/s, equivalent to 11.8 to 12.0 hours of loop time for this budget. Measured fit wall time including calibration projects to 12.2 to 12.4 hours at the same rate. Plan 13 to 20 hours elapsed for the full queue, with uncertainty from high-resolution RAW-FABRID decoding, repeated input checks, tile evaluation and roll grading. Re-estimate after unified seed 0 completes.
+
+Local checks showed 16,311 MiB VRAM, about 14 GiB free RAM in WSL, 4 GiB swap and 896 GiB free Linux filesystem space. The mounted high-resolution tree uses 4.4 GiB. At roughly 160 MiB per bundle, 31 canonical and 31 private copies need about 9.7 GiB before attempt logs, evaluation output and staging. Allow 15 to 20 GiB of working headroom. The Windows D: volume backing this WSL filesystem had 27.72 GiB free at review. Check host-volume free space again before launch. Unified fitting uses eight data-loader workers. MVTec peak allocation is a baseline observation for planning. Measure RAW-FABRID peak RAM, VRAM and evaluation time on the first run.
+
+From development main, print the frozen queue or check current status with no study execution.
+
+```bash
+cd "$HOME/projects/LoomGuard"
+python3 scripts/run_local_raw_fabrid.py plan
+python3 scripts/run_local_raw_fabrid.py status
+```
+
+After promotion, record fresh Member A standard-queue readiness against the full pin. Retain the environment and RAW-FABRID intake evidence referenced here.
 
 ```bash
 cd "$HOME/projects/LoomGuard"
 source artifacts/private-training-archive/tools/activate-rd4ad.sh
-python "$LOOMGUARD_ARCHIVE/tools/receive_pin.py" gate
-python scripts/distributed_study.py --shared artifacts/distributed/gate-shared \
-  --owner A --prepare --queue gate --review "$LOOMGUARD_ARCHIVE/logs/frozen-environment.txt" \
+python scripts/distributed_study.py --shared artifacts/distributed/full-shared \
+  --owner A --prepare --queue standard --review "$LOOMGUARD_ARCHIVE/logs/frozen-environment.txt" \
   --bundle-location "$LOOMGUARD_ARCHIVE/verified/member-a"
 cd "$LOOMGUARD_PROJECT"
-python3 scripts/run_local_mvtec_gate.py check
+python3 scripts/run_local_raw_fabrid.py check
+# Execute this launch only after Huzaima authorizes it.
+python3 scripts/run_local_raw_fabrid.py start
 ```
 
-`mvtec_rd4ad` assigns carpet, grid, leather, tile and wood. Carpet and grid are complete and checksum-verified. Leather was interrupted during fitting and needs a fresh 5,000-iteration attempt. Tile and wood are unstarted. The completed pair used about 13.6–13.7 minutes each through evaluation, 6.42–6.43 iterations/s and 3.20 GB peak allocated VRAM. They had finite losses and zero skipped updates, with low-confidence calibration flagged for review. Budget about 42 minutes for the three remaining profiles at the observed rate, or 45–55 minutes with repeated input checks and export. Keep batch 16, 5,000 iterations, FP16 student with GradScaler and the scoped FP32 teacher. The five-texture RD4AD mean targets are 98.5% image AUROC, 96.7% pixel AUROC and 92.0% AUPRO@0.3. Peak allocated VRAM must stay below 11 GB.
-
-The next command is for a separately authorized launch. It detaches in WSL and returns the worker PID. The wrapper reports the current texture, re-verifies and skips completed profiles, exports each completed result and bundle with its checksum and logs, and exits if an unexpected error occurs. The development checkout supplies the wrapper and the frozen checkout supplies the runner.
+The wrapper verifies the promoted checkpoint and current readiness on launch. It runs one profile at a time in the frozen checkout, skips verified completed outputs, and exports and checksum-verifies each result, bundle, attempt status, logs and split manifest. The runtime log records per-profile fit, fit/evaluation, RAM, VRAM and skipped updates. The worker stops on unexpected errors.
 
 ```bash
 cd "$HOME/projects/LoomGuard"
-python3 scripts/run_local_mvtec_gate.py check
-python3 scripts/run_local_mvtec_gate.py start
+runtime=artifacts/private-training-archive/runtime/raw-fabrid
+tail -F "$runtime/training.log"                  # live profile and export log
+python3 scripts/run_local_raw_fabrid.py status   # current profile, progress, PID and final exit
+tail -F "$runtime/gpu.csv"                      # sampled device memory usage and utilization
+python3 scripts/run_local_raw_fabrid.py stop     # safe interruption from a separate terminal
+cat "$runtime/exit-code.txt"                    # once the worker exits
 ```
 
-From another WSL terminal use these commands for status, live output and safe stop. The stop command validates the recorded Linux process identity, then signals the worker. Wait for the status to show `INTERRUPTED` and exit status `130` before retrying.
-
-```bash
-cd "$HOME/projects/LoomGuard"
-python3 scripts/run_local_mvtec_gate.py status
-tail -F artifacts/private-training-archive/runtime/mvtec-gate/training.log
-# In another terminal to stop:
-python3 scripts/run_local_mvtec_gate.py stop
-```
-
-The same runtime directory holds `training.pid`, `status.txt`, `exit-code.txt` and `gpu.csv`. During fitting, the frozen runner writes attempt logs under `artifacts/distributed/attempts/` in the frozen checkout. The fit script prints loss-curve iteration lines when fitting returns. Use live GPU samples and the current texture to monitor progress during the fit. An interrupted fit or evaluation starts a fresh attempt. The runner can recover verified publication when both stages finished. Resolve provenance conflicts before retrying.
-
-Gate completion requires five verified RD4AD pairs plus Zain's five accepted PatchCore pairs. Confirm each exported texture with `sha256sum --check --strict checksums/TEXTURE.sha256` from `verified/member-a`. Review metric means, individual losses, calibration, overflow count and VRAM. Once the team explicitly approves the combined scientific evidence, the coordinator can use the gate and full pin directories in turn and compare the generated approvals before distributing the full-pin copy. These commands require that review:
-
-```bash
-source "$HOME/projects/LoomGuard/artifacts/private-training-archive/tools/activate-rd4ad.sh"
-python scripts/distributed_study.py --shared artifacts/distributed/gate-shared \
-  --approve-gate --review "$GATE_REVIEW"
-python scripts/distributed_study.py --shared artifacts/distributed/full-shared \
-  --approve-gate --review "$GATE_REVIEW"
-cmp artifacts/distributed/gate-shared/gate.json artifacts/distributed/full-shared/gate.json
-```
-
-## START AFTER COMBINED MVTec GATE
-
-Use `data/RAW_FABRID` and the original full-study pin (SHA-256 `144a80d3f518a46b0183df1c3b5707627e58e128c89413a07907ca247374d40b`). The full pin is installed and verified. Complete the physical-scale and roll check in the [training-PC runbook](../TRAINING_PC_RUNBOOK.md#part-1-datasets-and-verification-phase-1). Keep RAW-FABRID baselines and ablations on this GPU and use the approved high-resolution adapter.
-
-| Experiments | Profiles |
-|---|---:|
-| `raw_fabrid_rd4ad_s0`, unified seed 0 | 1 |
-| `raw_fabrid_per_fabric_rd4ad`, Rollo1A through Rollo7A | 7 |
-| `raw_fabrid_held_out_rd4ad`, Rollo1A_held_out through Rollo7A_held_out | 7 |
-| `raw_fabrid_per_fabric_rd4ad_it1k` and `raw_fabrid_per_fabric_rd4ad_ov32`, Rollo1A through Rollo7A each | 14 |
-| `raw_fabrid_rd4ad_s1` and `raw_fabrid_rd4ad_s2`, unified seeds 1 and 2 | 2 |
-
-```bash
-source "$HOME/projects/LoomGuard/artifacts/private-training-archive/tools/activate-rd4ad.sh"
-python "$LOOMGUARD_ARCHIVE/tools/receive_pin.py" full
-shared=artifacts/distributed/full-shared
-study=(python scripts/distributed_study.py --shared "$shared" --owner A)
-"${study[@]}" --prepare --queue standard --review "$LOOMGUARD_ARCHIVE/logs/frozen-environment.txt" \
-  --bundle-location "$LOOMGUARD_ARCHIVE/verified/member-a"
-"${study[@]}" --stage study --queue standard
-"${study[@]}" --stage ablation --queue standard
-```
-
-For a short window, append `--job JOB --profile PROFILE` to the applicable stage command. There are 31 RAW-FABRID profiles and 277,000 remaining iterations after the gate. Extrapolating from MVTec gives about 12 fit hours, with roughly 12–19 hours including evaluation, writes and export as a planning range. Verify with the first real RAW-FABRID runs. Budget private storage for roughly 160 MiB of weights per RD4AD profile plus attempts, evaluation outputs and copies.
-
-Export using [the shared per-profile procedure](../DISTRIBUTED_TRAINING.md#export-retry-and-rebalance). Pass the result path, bundle path, status, fit/evaluation logs and attempt manifest to the export step and verify `MANIFEST.sha256` from the private copy. Record timing and memory, unified three-seed mean and spread, ablation outcomes, false alarms per 1,000, seven-roll grading and held-out roll performance. Integrate result JSONs and retain bundles and operational evidence privately.
+Success is `COMPLETED`, progress `31/31` and exit status `0`. A safe stop records `INTERRUPTED` and exit status `130`. Interrupted fitting or evaluation needs a fresh attempt for that profile. The runner can recover a staged publication. Keep old logs and resolve any canonical/archive conflict before retry. During fitting the runner writes the active profile's attempt and logs under the frozen checkout's `artifacts/distributed/`. Private profiles are verified under `verified/member-a/checksums/raw_fabrid/`.
 
 ## START AFTER ZJU-MINI APPROVAL
 
@@ -90,4 +73,4 @@ Distribute the full-study `gate.json` and `mini.json` privately. Verify each mem
 
 ## DEFERRED OR OPTIONAL
 
-AITEX is inactive under D-61. The shipped RAW-FABRID patch benchmark is a separate possible study requiring protocol and implementation review. The [assignment ledger](../../configs/studies/distributed/assignments.yaml) is binding. The local wrapper is limited to the MVTec gate.
+AITEX is inactive under D-61. The shipped RAW-FABRID patch benchmark is a separate possible study requiring protocol and implementation review. The [assignment ledger](../../configs/studies/distributed/assignments.yaml) is binding.

@@ -1,6 +1,6 @@
 # Hamza · Member C
 
-Hamza acquired, prepared and originally verified the datasets. He produced the private archive, dataset manifests and reports, compared the RAW-FABRID patch and high-resolution representations, verified ZJU-Leaper Setting 1 and investigated the AITEX mask exclusions. Huzaima independently reproduced the relevant local evidence and verified Zain's original pins. All five MVTec PatchCore artifacts are accepted, and the combined gate still awaits the remaining RD4AD work and review. Hamza owns the assigned full-ZJU RD4AD profiles, dataset support, cross-fabric evaluation and reporting.
+Hamza acquired, prepared and originally verified the datasets. He produced the private archive, dataset manifests and reports, compared the RAW-FABRID patch and high-resolution representations, verified ZJU-Leaper Setting 1 and investigated the AITEX mask exclusions. Huzaima independently reproduced the relevant local evidence and verified Zain's original pins. All ten MVTec pairs are verified and both methods meet the numerical targets. The combined checkpoint awaits recorded team sign-off. [Paired benchmark review](../MVTEC_GATE_REVIEW.md) Hamza owns the assigned full-ZJU RD4AD profiles, dataset support, cross-fabric evaluation and reporting.
 
 ## START NOW
 
@@ -38,7 +38,7 @@ Before live training, obtain the approved Wide ResNet-50-2 `IMAGENET1K_V1` weigh
 
 ## START AFTER COMBINED MVTec GATE
 
-Receive `gate.json` for the full-study pin. Review ZJU-mini access, Setting 1 splits and artifact evidence with Zain. Zain runs the two mini jobs. Hamza's training queue requires the mini approval and the full-ZJU go-ahead.
+After combined approval, receive the full-study `datasets.json`, promoted `gate.json` and checksum manifest privately. Review ZJU-mini access, Setting 1 splits and artifact evidence with Zain. Zain runs the two mini jobs. Hamza's training queue requires the mini approval and the full-ZJU go-ahead.
 
 ## START AFTER ZJU-MINI APPROVAL
 

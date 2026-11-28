@@ -15,7 +15,7 @@
 | Datasets | Originally prepared and verified by Hamza (C), independently checked and staged by Huzaima (A) at `data/` and `artifacts/` (git-ignored). RAW-FABRID 4.4 GB, ZJU-Leaper 7.0 GB, MVTec 2.2 GB, AITEX 0.17 GB. AITEX is excluded by D-61 | `artifacts/dataset_handoff_notes.md` (local) |
 | Kaggle feasibility for B | Done: T4, CUDA, tests, persistence of small files verified | `LoomGuard_Member_B_Kaggle_Feasibility_Checklist.md` |
 | Open decisions | Both original pins verified and installed. The source is frozen. Combined gate and ZJU approvals are pending | `LoomGuard_Decision_Resolutions.md` |
-| **Real-data training** | Zain's five MVTec PatchCore results are on main. Huzaima verified both original pin files at receipt and all five PatchCore export pairs on 28 November. Carpet and grid are verified RD4AD results. Leather was interrupted during fitting. Leather, tile and wood remain before the combined gate review. | [B1 to B4](PROGRESS_LOG.md), [Huzaima’s handoff](handoffs/HUZAIMA_TRAINING_HANDOFF.md) |
+| **Real-data training** | All five PatchCore and five RD4AD MVTec pairs are verified. Both methods meet their numerical targets. The combined checkpoint awaits team sign-off. | [Paired scientific review](MVTEC_GATE_REVIEW.md) |
 | Phases 7 and 8 | Not started (Phase 7 is a decision gate; Phase 8 is the report and release) | |
 
 Use the [named handoffs](../README.md#team) and runbook criteria. Huzaima reviews both methods' exported pairs before recording a separately approved combined gate.
@@ -55,7 +55,7 @@ If the gate misses a target (S4), stop, record it, and let the team decide. Do n
 | 3 | B | Create a clean worktree or clone at the frozen SHA. Run `python scripts/distributed_study.py --validate` and the dry runs. Create the gate-only pin (R2). | `gate-shared/datasets.json` exists, its SHA-256 is noted. **Done 2026-11-25**, SHA-256 `702a0913c595aecfbdae73ab89be2f72ba2ccdead54f53b20f526b42c43981a0` |
 | 4 | B | Original gate and full pins received and verified by A. Share the original full pin with C over a private channel. | C confirms full-pin receipt |
 | 5 | A | Verify the original gate pin and compare its tree and config manifests to the local verified inputs. | Original file and local data agree |
-| 6 | A | Gate readiness passed. Complete leather, tile and wood through the local wrapper after Huzaima authorizes the launch. | All five RD4AD pairs verified |
+| 6 | A | Complete. Leather was restarted and finished before tile and wood. | All five RD4AD pairs verified |
 | 7 | B | Record the terms and source of the existing private MVTec input and give A the notebook version and retrieval evidence. | B1 reports the upload and 300 MiB export round-trip |
 | 8 | B | Original transfer and all five PatchCore pairs accepted. | Private receipts and verification checks recorded |
 | 9 | B | Record minutes per profile, coreset seconds, VRAM/RAM, export size and remaining quota. | B2 and B4 contain reported measurements |
@@ -149,7 +149,7 @@ Keep the binding allocation. Revisit at full-ZJU approval with the first measure
 
 | Member | Remaining active work | Planning time |
 |---|---|---|
-| Huzaima | 34 RD4AD profiles and 292,000 iterations (three MVTec, 31 RAW-FABRID) | 45–55 minutes for the remaining gate including export. RAW-FABRID about 12 fit hours and roughly 12–19 hours including evaluation and export, extrapolated from MVTec. |
+| Huzaima | 31 RAW-FABRID RD4AD profiles and 277,000 iterations | About 12.2 to 12.4 hours of fit at observed MVTec wall time per iteration. Plan 13 to 20 hours including I/O, evaluation and exports. Calibrate the estimate with the unified seed 0 run. |
 | Zain | 95 PatchCore plus 24 RD4AD profiles, 120,000 RD4AD iterations | 6.3–6.6 RD4AD fit hours at the synthetic T4 rate, plus roughly 3–8 PatchCore hours as a planning range. Add mount verification, evaluation, version saves and transfer. |
 | Hamza | 11 full-ZJU RD4AD profiles, 120,000 iterations | 6.3–6.6 fit hours at the synthetic T4 rate. Add ZJU evaluation, readiness, export and possible session splits. |
 

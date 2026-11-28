@@ -77,7 +77,7 @@ For full-pin queue preparation, append `--queue standard`, `--queue mini` or `--
 
 ## Checkpoint 1. Run both MVTec benchmarks
 
-The commands below use the default full pin. When using the gate-only pin, add `--shared artifacts/distributed/gate-shared` to each execution and approval command. All five B PatchCore profiles are accepted. A has verified carpet and grid and needs authorization for leather, tile and wood. C can verify access for its assigned ZJU work. Use [Huzaima’s handoff](handoffs/HUZAIMA_TRAINING_HANDOFF.md) for the local detached gate workflow.
+The commands below use the default full pin. When using the gate-only pin, add `--shared artifacts/distributed/gate-shared` to each execution and approval command. All five B PatchCore pairs and all five A RD4AD pairs are verified. Both methods meet their numerical thresholds. Combined approval awaits recorded team sign-off on the [paired benchmark review](MVTEC_GATE_REVIEW.md).
 
 Export all five results and their corresponding bundles from each member. Place them at the canonical paths on the coordinator's checkout. Review the loss traces and measured time and memory before recording the gate approval.
 
@@ -89,12 +89,13 @@ The approval verifies ten results and their bundles, averages all five categorie
 
 ## Checkpoint 2. Run the independent queues
 
-After the gate, A runs RAW-FABRID. B runs RAW-FABRID and, once the ZJU execution route is authorized, both ZJU-mini headline jobs with PatchCore first. B can run RAW-FABRID while ZJU-mini is being reviewed. C prepares for its ZJU queue.
+After the gate, A runs RAW-FABRID starting with unified seed 0. Use the [ordered detached runbook](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate) for the local WSL queue. B runs RAW-FABRID and, once the ZJU execution route is authorized, both ZJU-mini headline jobs with PatchCore first. B can run RAW-FABRID while ZJU-mini is being reviewed. C prepares for its ZJU queue.
 
 ```bash
 # A
-python scripts/distributed_study.py --owner A --stage study
-python scripts/distributed_study.py --owner A --stage ablation
+# For single-profile execution in a prepared frozen environment:
+python scripts/distributed_study.py --owner A --stage study --queue standard --job raw_fabrid_rd4ad_s0
+# Follow Huzaima's ordered runbook for the remaining headline and ablation profiles.
 
 # B
 python scripts/distributed_study.py --owner B --stage study --queue mini --job zju_per_fabric_mini_patchcore

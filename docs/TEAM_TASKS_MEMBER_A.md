@@ -74,7 +74,7 @@ From the training checkout, copy the result, bundle and matching attempt logs in
 
 ## Verify both methods and promote the checkpoint
 
-Receive B's original export batches with their checksum manifests and saved-version references, then follow [the receipt workflow](LoomGuard_Member_B_MVTec_PatchCore_Gate_Checklist.md#26-november-handoff). Restore the five verified B JSON and bundle pairs into the frozen checkout at their canonical paths. Archive and verify both methods before approval. B's mean image AUROC, pixel AUROC and AUPRO@0.3 are 99.1794%, 97.2354% and 90.8848%. The combined gate also requires RD4AD 98.5%, 96.7% and 92.0% and peak VRAM below 11 GB.
+All ten original result and bundle pairs are restored at the canonical frozen paths. Both methods clear their numerical targets. Review the measured metrics, resource use and low-confidence calibration with the team and record explicit sign-off before approval. [Paired scientific review](MVTEC_GATE_REVIEW.md)
 
 Use B's full pin from `$LOOMGUARD_ARCHIVE/incoming/member-b/pins/full/datasets.json`. Its reported file SHA-256 is `144a80d3f518a46b0183df1c3b5707627e58e128c89413a07907ca247374d40b`. The full pin is needed for promotion and later queues. The local helper verifies it against all three active trees and the recorded 31 canonical manifests.
 
