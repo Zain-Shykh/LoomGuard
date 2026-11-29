@@ -16,6 +16,13 @@ Entry template:
 
 ---
 
+## 2026-11-30: ZJU-Leaper hold on Kaggle lifted
+- **Phase:** data handoff, Member B
+- **Who / where:** Zain (Member B)
+- **Done:** Lifted the hold on using ZJU-Leaper as a private Kaggle dataset. Zain reports that Hamza (Member C) emailed the dataset owners and received permission for private Kaggle upload and use. Prepared a private notebook for the ten ZJU-mini headline profiles (not yet run).
+- **Evidence:** Report from Hamza, relayed by Zain. The owners' reply has not been reviewed in this repository or by Huzaima (Member A).
+- **Problems / next:** Keep a private copy of the owners' reply (not in Git) so the ZJU-mini review can cite it. Keep the dataset and notebook private. Send Huzaima the update, since the earlier assessment could not clear private Kaggle rehosting. Full-ZJU work still needs `mini.json` and the recorded go-ahead.
+
 ## 2026-11-30: RAW-FABRID PatchCore study profiles complete
 
 - Phase: standard queue, Member B study stage (15 profiles).
