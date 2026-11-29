@@ -16,6 +16,15 @@ Entry template:
 
 ---
 
+## 2026-11-30: RAW-FABRID PatchCore study profiles complete
+
+- Phase: standard queue, Member B study stage (15 profiles).
+- Who / where: Zain, private Kaggle notebook `loomguard-standard-patchcore`, Tesla T4, frozen source `67fb7f6`.
+- Done: unified (version 4, 1486.9 s) and 7 per-roll plus 7 held-out profiles (version 5, 5610.3 s) published. The notebook copies RAW-FABRID to local disk with 32 parallel readers before readiness. The copy took 73 to 109 s and `--prepare` took 34 s, against about 19 min on the mounted input. Dataset hash checks are unchanged. The 35 ablation profiles were submitted as versions 6 and 7.
+- Evidence: both downloaded exports pass `MANIFEST.sha256` (15 and 171 entries). All 15 profiles pass the frozen `verify_result` and `verify_bundle`, and the gate passes `check_approval`. Zip SHA-256: unified `ee410190a82fd4ff2bd00096ad49c2fb9d520b7bb0bf9e9e7c938c39c1b1b8de`, other 14 `cb01fe22cc9b55ee8b49aed287abf1a40d4b27d77b1b0005f164e89d05500815`. Unified: AUPRO@0.3 87.43%, pixel AUROC 93.74%, tile AUROC 89.45%, tile AP 73.89%, tile recall 30.3%, 0.61 false alarms per 1,000 normal tiles. Result files are in the private exports and are not yet committed; Member A's independent verification is pending.
+- Decisions: thresholds and scientific settings unchanged. No tuning on test data.
+- Problems / next: for the calibration review, Rollo7A per-roll has 0% tile recall and Rollo7A held-out flags 100% of normal tiles, while tile AUROC is 92.9% and 88.6%. Six of the seven per-roll calibrations (Rollo1A to Rollo6A, 140 to 392 validation tiles) are flagged low-confidence. Rollo7A per-roll (700) and all held-out calibrations are not. The cause is not investigated. Verify the ablation exports next. ZJU work is on hold pending platform rights.
+
 ## 2026-11-29 MVTec gate promoted and Member A RAW-FABRID ready
 
 - Huzaima and Zain directly approved the paired results and low-confidence calibration limitation. Huzaima confirmed Hamza’s approval as checkpoint coordinator. The original attempts establish PatchCore 28/133 and RD4AD 8/133 normal test images flagged, including RD4AD wood at 8/19. Both methods still meet all D-33 means and RD4AD meets the D-59 VRAM limit. [Scientific review and team approval](https://github.com/Zain-Shykh/LoomGuard/blob/ccdf24a73f490e4b861cad634a9ba59fa1f08507/docs/MVTEC_GATE_REVIEW.md#team-approval)
