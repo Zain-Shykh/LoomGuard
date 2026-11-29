@@ -1,6 +1,6 @@
 # Hamza · Member C
 
-Hamza acquired, prepared and originally verified the datasets. He produced the private archive, dataset manifests and reports, compared the RAW-FABRID patch and high-resolution representations, verified ZJU-Leaper Setting 1 and investigated the AITEX mask exclusions. Huzaima independently reproduced the relevant local evidence and verified Zain's original pins. All ten MVTec pairs are verified and both methods meet the numerical targets. The combined checkpoint awaits recorded team sign-off. [Paired benchmark review](../MVTEC_GATE_REVIEW.md) Hamza owns the assigned full-ZJU RD4AD profiles, dataset support, cross-fabric evaluation and reporting.
+Hamza acquired, prepared and originally verified the datasets. He produced the private archive, dataset manifests and reports, compared the RAW-FABRID patch and high-resolution representations, verified ZJU-Leaper Setting 1 and investigated the AITEX mask exclusions. Huzaima independently reproduced the relevant local evidence and verified Zain's original pins. All ten MVTec pairs are verified and both methods meet the numerical targets. The team approved the combined checkpoint, and the frozen runner promoted it to the full-study pin. [Paired benchmark review](../MVTEC_GATE_REVIEW.md) Hamza owns the assigned full-ZJU RD4AD profiles, dataset support, cross-fabric evaluation and reporting.
 
 ## START NOW
 
@@ -38,11 +38,11 @@ Before live training, obtain the approved Wide ResNet-50-2 `IMAGENET1K_V1` weigh
 
 ## START AFTER COMBINED MVTec GATE
 
-After combined approval, receive the full-study `datasets.json`, promoted `gate.json` and checksum manifest privately. Review ZJU-mini access, Setting 1 splits and artifact evidence with Zain. Zain runs the two mini jobs. Hamza's training queue requires the mini approval and the full-ZJU go-ahead.
+Receive the full-study `datasets.json`, promoted `gate.json` and checksum manifest privately and run `sha256sum --check --strict SHA256SUMS` in the received package. Review ZJU-mini access, Setting 1 splits and artifact evidence with Zain. Zain runs both mini headline jobs. Hamza’s 11 assigned profiles require both mini result sets, approved `mini.json`, the recorded full-ZJU go-ahead, authorized access and fresh full-ZJU readiness.
 
 ## START AFTER ZJU-MINI APPROVAL
 
-Receive `mini.json` for the same full pin after the owner approves the two mini benchmarks and reviews the roll check and first RAW-FABRID results. Set `GATE_FILE` and `MINI_FILE` to the received files and `REVIEW` to your environment and dataset evidence reference. Use a private Kaggle T4 session, `CUDA_VISIBLE_DEVICES=0`, a matching CUDA PyTorch/torchvision pair and approved ImageNet weights. Check the live GPU quota and session time in the editor. Use the same approved protocol and resolve any machine change with the team. [Kaggle notebook settings](https://www.kaggle.com/docs/notebooks)
+Receive `mini.json` for the same full pin and confirm the owner’s recorded full-ZJU go-ahead after the owner approves both mini benchmarks and reviews the roll check and first RAW-FABRID results. Set `GATE_FILE` and `MINI_FILE` to the received files and `REVIEW` to your environment and dataset evidence reference. Use a private Kaggle T4 session, `CUDA_VISIBLE_DEVICES=0`, a matching CUDA PyTorch/torchvision pair and approved ImageNet weights. Check the live GPU quota and session time in the editor. Use the same approved protocol and resolve any machine change with the team. [Kaggle notebook settings](https://www.kaggle.com/docs/notebooks)
 
 ```bash
 shared=artifacts/distributed/full-shared

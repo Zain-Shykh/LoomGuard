@@ -66,7 +66,7 @@ Record the verifier output and inspection findings for each applicable queue. Th
 
 The MVTec gate evaluates both methods on all five textures and writes the calibration files. For the team study, use the [distributed gate commands](DISTRIBUTED_TRAINING.md#checkpoint-1-run-both-mvtec-benchmarks) so the results carry checkpoint provenance. The standalone commands below describe single-machine fitting and evaluation.
 
-The ten completed MVTec results and the pending sign-off are recorded in the [paired benchmark review](MVTEC_GATE_REVIEW.md). The [local unattended runbook](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate) covers RAW-FABRID after checkpoint promotion.
+The ten MVTec results, team sign-off and full-pin promotion are recorded in the [paired benchmark review](MVTEC_GATE_REVIEW.md). The [local unattended runbook](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate) records current RAW-FABRID readiness and the commands for manual launch.
 
 ```bash
 # real ImageNet weights (about 130 MB) download on first use

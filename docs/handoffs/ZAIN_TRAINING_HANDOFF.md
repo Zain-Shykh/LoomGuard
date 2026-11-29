@@ -1,6 +1,6 @@
 # Zain · Member B
 
-Zain owns the repository and led initial architecture, model, pipeline and app implementation. He prepared Kaggle, tested PatchCore feasibility, generated both original shared pins from Hamza's verified data, and ran and exported all five MVTec PatchCore gate profiles. Huzaima verified the original transfer and accepted all five result/bundle pairs. Their means are 99.1794% image AUROC, 97.2354% pixel AUROC and 90.8848% AUPRO@0.3. All five RD4AD pairs are now verified and both methods meet their numerical targets. The combined checkpoint awaits recorded team sign-off. Reuse the accepted PatchCore outputs. [Paired benchmark review](../MVTEC_GATE_REVIEW.md)
+Zain owns the repository and led initial architecture, model, pipeline and app implementation. He prepared Kaggle, tested PatchCore feasibility, generated both original shared pins from Hamza's verified data, and ran and exported all five MVTec PatchCore gate profiles. Huzaima verified the original transfer and accepted all five result/bundle pairs. Their means are 99.1794% image AUROC, 97.2354% pixel AUROC and 90.8848% AUPRO@0.3. All five RD4AD pairs are now verified and both methods meet their numerical targets. The team approved the combined checkpoint, and the frozen runner promoted it to the full-study pin. Reuse the accepted PatchCore outputs. [Paired benchmark review](../MVTEC_GATE_REVIEW.md)
 
 ## START NOW
 
@@ -45,7 +45,7 @@ Before live training, obtain the approved Wide ResNet-50-2 `IMAGENET1K_V1` weigh
 
 ## START AFTER COMBINED MVTec GATE
 
-After recorded team sign-off, receive the verified checkpoint through the private transfer workflow. Verify its SHA-256 manifest and use the promoted `gate.json` alongside the original `datasets.json` in your private full-pin input. Set `GATE_FILE` to that received file and set `REVIEW` to the saved environment and dataset evidence reference. Keep the same variables and working directory throughout the session. Use `RAW_FABRID_INPUT` in standard sessions and `ZJU_INPUT` in authorized ZJU sessions. Example uses separate private export roots per saved batch.
+The promoted checkpoint is ready for private transfer. Run `sha256sum --check --strict SHA256SUMS` in the received package and use the promoted `gate.json` alongside the original `datasets.json` in your private full-pin input. Run fresh standard readiness before the 50-profile RAW-FABRID PatchCore queue. Set `GATE_FILE` to that received file and set `REVIEW` to the saved environment and dataset evidence reference. Keep the same variables and working directory throughout the session. Use `RAW_FABRID_INPUT` in standard sessions and `ZJU_INPUT` in authorized ZJU sessions. Example uses separate private export roots per saved batch.
 
 ```bash
 shared=artifacts/distributed/full-shared
@@ -63,7 +63,7 @@ export_root=/kaggle/working/loomguard-b-export
 
 RAW-FABRID standard uses the pinned high-resolution representation. Study jobs are `raw_fabrid_patchcore` (unified), `raw_fabrid_per_fabric_patchcore` (Rollo1A through Rollo7A) and `raw_fabrid_held_out_patchcore` (Rollo1A_held_out through Rollo7A_held_out), 15 profiles total. Ablations are `raw_fabrid_per_fabric_patchcore_cr1`, `raw_fabrid_per_fabric_patchcore_cr25`, `raw_fabrid_per_fabric_patchcore_n50`, `raw_fabrid_per_fabric_patchcore_n200` and `raw_fabrid_per_fabric_patchcore_ov32`, seven rolls each, 35 profiles total. Run and export a whole profile at a time when the study command is too large. Append `--job JOB --profile PROFILE` to its stage command.
 
-When ZJU account and route access are confirmed, attach `data/ZJU-Leaper` as above and run the five patterns (1, 4, 8, 13, 16) for each mini headline job. Use the same GPU environment as the corresponding future ablations. Export both five-profile mini sets for owner review before larger ZJU work.
+When authorized ZJU dataset and platform access are confirmed, attach `data/ZJU-Leaper` as above and run the five patterns (1, 4, 8, 13, 16) for each mini headline job. Use the same GPU environment as the corresponding future ablations. Export both five-profile mini sets for owner review before larger ZJU work.
 
 ```bash
 "${study[@]}" --prepare --queue mini --review "$REVIEW" --bundle-location "$export_root"

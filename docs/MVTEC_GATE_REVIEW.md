@@ -75,3 +75,7 @@ Leather's earlier `attempt-_u85q7dh` retains its pinned manifest and `KeyboardIn
 - **Hamza (Member C)** approved the combined gate, as confirmed by Huzaima in his capacity as team checkpoint coordinator.
 
 The approval covers the combined MVTec checkpoint. D-61 still governs RAW-FABRID and the later ZJU queues. [Decision record](DECISIONS.md) | [Coordinated handoff](TEAM_TASKS_MEMBER_A.md#verify-both-methods-and-promote-the-checkpoint)
+
+## Checkpoint promotion
+
+On 29 November the frozen runner approved all ten canonical pairs against the original gate pin, then approved the same pairs against the original full-study pin after the full-pin receipt passed. Both approval files match byte for byte and each passes its pin’s checkpoint context and ten-result inventory checks. The promoted `gate.json` SHA-256 is `3eefad91c0350d41c0aa13ca43248cc8c4ccb70a39f80fd4cb5469c4a5e5e175`. The checkpoint uses the immutable [scientific review and team approval record](https://github.com/Zain-Shykh/LoomGuard/blob/ccdf24a73f490e4b861cad634a9ba59fa1f08507/docs/MVTEC_GATE_REVIEW.md#team-approval).

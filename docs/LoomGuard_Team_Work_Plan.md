@@ -14,8 +14,8 @@
 | RD4AD fp16 precision (D-60) and scoped FP32 teacher (D-62) | Approved. Synthetic 300-iteration test passed twice on each GPU (loss 0.04184 on A's RTX 5060 Ti, 0.04159 on B's T4, 0 skipped steps) | `LoomGuard_Member_B_RD4AD_T4_Regression_Results.md` |
 | Datasets | Originally prepared and verified by Hamza (C), independently checked and staged by Huzaima (A) at `data/` and `artifacts/` (git-ignored). RAW-FABRID 4.4 GB, ZJU-Leaper 7.0 GB, MVTec 2.2 GB, AITEX 0.17 GB. AITEX is excluded by D-61 | `artifacts/dataset_handoff_notes.md` (local) |
 | Kaggle feasibility for B | Done: T4, CUDA, tests, persistence of small files verified | `LoomGuard_Member_B_Kaggle_Feasibility_Checklist.md` |
-| Open decisions | Both original pins verified and installed. The source is frozen. Combined gate and ZJU approvals are pending | `LoomGuard_Decision_Resolutions.md` |
-| **Real-data training** | All five PatchCore and five RD4AD MVTec pairs are verified. Both methods meet their numerical targets. The combined checkpoint awaits team sign-off. | [Paired scientific review](MVTEC_GATE_REVIEW.md) |
+| Open decisions | Both original pins are verified and installed. The source is frozen. ZJU-mini and full-ZJU approvals are pending | `LoomGuard_Decision_Resolutions.md` |
+| **Real-data training** | All five PatchCore and five RD4AD MVTec pairs are verified. Both methods meet their numerical targets. The team approved the combined checkpoint, and the frozen runner promoted it to the full-study pin. | [Paired scientific review](MVTEC_GATE_REVIEW.md) |
 | Phases 7 and 8 | Not started (Phase 7 is a decision gate; Phase 8 is the report and release) | |
 
 Use the [named handoffs](../README.md#team) and runbook criteria. Huzaima reviews both methods' exported pairs before recording a separately approved combined gate.

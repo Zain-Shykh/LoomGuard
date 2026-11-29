@@ -74,11 +74,11 @@ From the training checkout, copy the result, bundle and matching attempt logs in
 
 ## Verify both methods and promote the checkpoint
 
-All ten original result and bundle pairs are restored at the canonical frozen paths. Both methods clear their numerical targets. Review the measured metrics, resource use and low-confidence calibration with the team and record explicit sign-off before approval. [Paired scientific review](MVTEC_GATE_REVIEW.md)
+All ten original result and bundle pairs are restored at the canonical frozen paths. Both methods clear their numerical targets. All three members approved the paired review, and the original and full-study gate approvals passed and match byte for byte. [Paired scientific review](MVTEC_GATE_REVIEW.md)
 
 Use B's full pin from `$LOOMGUARD_ARCHIVE/incoming/member-b/pins/full/datasets.json`. Its reported file SHA-256 is `144a80d3f518a46b0183df1c3b5707627e58e128c89413a07907ca247374d40b`. The full pin is needed for promotion and later queues. The local helper verifies it against all three active trees and the recorded 31 canonical manifests.
 
-After both methods and the paired review have been approved, set `GATE_REVIEW_REF` to the actual review record and run:
+The coordinator used the [immutable team approval record](https://github.com/Zain-Shykh/LoomGuard/blob/ccdf24a73f490e4b861cad634a9ba59fa1f08507/docs/MVTEC_GATE_REVIEW.md#team-approval) for `GATE_REVIEW_REF` in the documented promotion procedure:
 
 ```bash
 python scripts/distributed_study.py --shared artifacts/distributed/gate-shared \
@@ -89,4 +89,4 @@ python "$LOOMGUARD_ARCHIVE/tools/receive_pin.py" full &&
   cmp artifacts/distributed/gate-shared/gate.json artifacts/distributed/full-shared/gate.json
 ```
 
-After promotion, distribute the verified full pin and its `gate.json` privately. Record full-pin readiness per assigned queue before running it. Full ZJU additionally requires the permitted execution route, ZJU-mini results, Part 1 roll review, first RAW-FABRID results and the recorded owner go-ahead. [Distributed checkpoints](DISTRIBUTED_TRAINING.md#checkpoint-2-run-the-independent-queues)
+Verified private packages are staged for manual transfer. Each recipient records full-pin readiness for the assigned queue before running it. Member A’s standard readiness and preflight passed. Full ZJU additionally requires the permitted execution route, ZJU-mini results, Part 1 roll review, first RAW-FABRID results and the recorded owner go-ahead. [Distributed checkpoints](DISTRIBUTED_TRAINING.md#checkpoint-2-run-the-independent-queues)

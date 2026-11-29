@@ -6,7 +6,7 @@
 
 ## Current decision status
 
-| Item | Status on 28 November 2026 |
+| Item | Status on 29 November 2026 |
 |---|---|
 | D-60, D-61, D-62 | Approved. CUDA student training uses FP16 and GradScaler, with D-62's scoped FP32 frozen teacher. D-61 sets the binding allocations, keeps AITEX inactive, requires matched baseline/ablation machines and gates ZJU in two stages. |
 | Common experimental source | Frozen at `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`. The original-pin verification condition is satisfied. Development main carries the handoffs and integrated results. |
@@ -15,11 +15,11 @@
 | PatchCore and transport | Accepted all five pairs. Verified saved outputs v1 carpet (14 entries), v2 grid/leather (26), v3 tile/wood (26). SHA-256, result/bundle provenance and Git result bytes match. Private saved versions and checksum-verified receipt worked. |
 | Private archive | Original files and export copies are under `artifacts/private-training-archive/incoming/member-b/`. Accepted export copies are under `verified/member-b/` in the same archive. All ten frozen canonical pairs and five verified RD4AD exports are recorded in the [paired review](MVTEC_GATE_REVIEW.md). |
 | MVTec use | The owner recorded internal approval for private, noncommercial Kaggle use. The data ships under CC BY-NC-SA 4.0. Keep the restricted inputs and model bundles private under the team's chosen terms. Any new cloud route or public reuse needs its own rights review. |
-| RAW-FABRID | Use the verified high-resolution tree and D-61 assignments after combined-gate approval. The shipped patch benchmark is distinct and has no execution path in the frozen distributed runner. A separate benchmark needs approved protocol and implementation. |
+| RAW-FABRID | Use the verified high-resolution tree and D-61 assignments. Member A’s standard readiness passed and launch awaits authorization. Member B can run the PatchCore queue after fresh standard readiness. The shipped patch benchmark is distinct and has no execution path in the frozen distributed runner. A separate benchmark needs approved protocol and implementation. |
 | ZJU-Leaper | The shipped license text is CC BY-NC-SA 4.0 and the dataset README specifies academic/research use and citation. Internal approval for private Kaggle use and Zain's hash-verified upload are recorded. B/C confirm named access and applicable platform rights for their execution route. Use an authorized local/institutional route if cloud access is unavailable. |
 | Hamza's verifier and AITEX adapter | Existing data, CSVs and reports were available. The referenced source diff and tests are outstanding. Request them from Hamza for separate review on development main. |
-| Combined MVTec gate | All ten pairs verified and numerical criteria met. Approval and promotion await recorded team sign-off on the [paired scientific review](MVTEC_GATE_REVIEW.md). |
-| ZJU-mini and full ZJU | Pending. The five-pattern mini headlines for both methods require the promoted MVTec approval and an authorized ZJU route. Record owner approval after verifying all ten mini pairs and reviewing the roll check and first RAW-FABRID results. Then release the full-ZJU and ZJU ablation queues. |
+| Combined MVTec gate | All ten pairs verified and numerical criteria met. Team sign-off is recorded. The original and full-study approvals match byte for byte. [Paired scientific review and promotion](MVTEC_GATE_REVIEW.md) |
+| ZJU-mini and full ZJU | Pending. The five-pattern mini headlines for both methods require the promoted MVTec approval and an authorized ZJU route. Verify all ten mini pairs and obtain approved `mini.json`. The owner records the full-ZJU go-ahead after reviewing the roll check and first RAW-FABRID results. Authorized access and fresh scoped readiness are required for the downstream queues. |
 | Workload redistribution | Keep D-61. Revisit at the full-ZJU decision with live account quotas, measured preparation/throughput, access and approval. See the [workload comparison](LoomGuard_Team_Work_Plan.md#7-rebalancing-rule). |
 
 See the [named handoffs](../README.md#team) for current operations. The dated resolutions below preserve the team's earlier proposals and rationale.

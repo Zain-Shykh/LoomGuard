@@ -77,7 +77,7 @@ For full-pin queue preparation, append `--queue standard`, `--queue mini` or `--
 
 ## Checkpoint 1. Run both MVTec benchmarks
 
-The commands below use the default full pin. When using the gate-only pin, add `--shared artifacts/distributed/gate-shared` to each execution and approval command. All five B PatchCore pairs and all five A RD4AD pairs are verified. Both methods meet their numerical thresholds. Combined approval awaits recorded team sign-off on the [paired benchmark review](MVTEC_GATE_REVIEW.md).
+The commands below use the default full pin. When using the gate-only pin, add `--shared artifacts/distributed/gate-shared` to each execution and approval command. All five B PatchCore pairs and all five A RD4AD pairs are verified. Both methods meet their numerical thresholds. The team approved the [paired benchmark review](MVTEC_GATE_REVIEW.md#team-approval), and the frozen runner produced byte-identical approval files for the gate and full-study pins. The coordinator has staged private checkpoint packages.
 
 Export all five results and their corresponding bundles from each member. Place them at the canonical paths on the coordinator's checkout. Review the loss traces and measured time and memory before recording the gate approval.
 
@@ -89,7 +89,7 @@ The approval verifies ten results and their bundles, averages all five categorie
 
 ## Checkpoint 2. Run the independent queues
 
-After the gate, A runs RAW-FABRID starting with unified seed 0. Use the [ordered detached runbook](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate) for the local WSL queue. B runs RAW-FABRID and, once the ZJU execution route is authorized, both ZJU-mini headline jobs with PatchCore first. B can run RAW-FABRID while ZJU-mini is being reviewed. C prepares for its ZJU queue.
+A’s fresh full-pin standard readiness and wrapper preflight passed. A starts with unified seed 0 on separate launch authorization using the [ordered detached runbook](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate). B verifies the private checkpoint and completes fresh standard-queue readiness before running RAW-FABRID PatchCore. With authorized ZJU dataset and platform access and fresh mini readiness, B can run both ZJU-mini headline jobs with PatchCore first. C can verify and stage the checkpoint while the full-ZJU approvals are pending.
 
 ```bash
 # A
@@ -110,7 +110,7 @@ The coordinator verifies the ten ZJU-mini bundles and results, reviews the adapt
 python scripts/distributed_study.py --approve-mini --review "<recorded ZJU-mini verification>"
 ```
 
-Distribute `mini.json` before launching the larger ZJU work and the ZJU ablations. The `--review` text of `--approve-mini` is the owner's recorded go-ahead for full ZJU (D-61): state in it that the Part 1 roll check and the first RAW-FABRID results were reviewed.
+Distribute `mini.json` before launching the larger ZJU work and the ZJU ablations. Record the owner’s explicit full-ZJU go-ahead under D-61 after reviewing the Part 1 roll check and the first RAW-FABRID results. The `--review` reference for `--approve-mini` can point to that decision if the owner records it with the mini approval. Full-ZJU execution requires authorized access and fresh full-ZJU readiness.
 
 ```bash
 # B

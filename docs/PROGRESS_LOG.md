@@ -16,12 +16,19 @@ Entry template:
 
 ---
 
+## 2026-11-29 MVTec gate promoted and Member A RAW-FABRID ready
+
+- Huzaima and Zain directly approved the paired results and low-confidence calibration limitation. Huzaima confirmed Hamza’s approval as checkpoint coordinator. The original attempts establish PatchCore 28/133 and RD4AD 8/133 normal test images flagged, including RD4AD wood at 8/19. Both methods still meet all D-33 means and RD4AD meets the D-59 VRAM limit. [Scientific review and team approval](https://github.com/Zain-Shykh/LoomGuard/blob/ccdf24a73f490e4b861cad634a9ba59fa1f08507/docs/MVTEC_GATE_REVIEW.md#team-approval)
+- The frozen runner approved the original gate and promoted it after verifying receipt of the original full pin. The two `gate.json` files are byte-identical, both checkpoint contexts passed and the promoted SHA-256 is `3eefad91c0350d41c0aa13ca43248cc8c4ccb70a39f80fd4cb5469c4a5e5e175`. Private packages for Zain and Hamza passed file and ZIP checksum verification and are staged for Huzaima’s manual transfer. [Promotion record](MVTEC_GATE_REVIEW.md#checkpoint-promotion)
+- Member A passed fresh full-pin standard readiness and wrapper `plan` and `check` on the RTX 5060 Ti. Readiness matched the pinned RAW-FABRID tree and seven configs’ split manifests. The wrapper verified the approved backbone and checkpoint. The training lock was idle and all 31 profiles are pending, starting with unified fit seed 0. The 277,000 iterations are estimated at 13–20 hours elapsed from MVTec timing, pending RAW-FABRID measurements. Training awaits Huzaima’s separate launch authorization. [Local launch and monitoring commands](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate)
+- Zain can start the 50-profile RAW-FABRID PatchCore standard queue after fresh readiness. Both ZJU-mini headlines require authorized dataset and platform access and fresh mini readiness. Hamza’s 11 full-ZJU RD4AD profiles still require both mini result sets, approved `mini.json`, the recorded full-ZJU go-ahead, authorized access and fresh full-ZJU readiness. [Zain’s handoff](handoffs/ZAIN_TRAINING_HANDOFF.md) | [Hamza’s handoff](handoffs/HAMZA_TRAINING_HANDOFF.md)
+
 ## 2026-11-28 MVTec benchmarks complete and verified
 
 - Huzaima's detached RD4AD run skipped carpet and grid and completed leather, tile and wood in 2,441.6 seconds with exit status 0. The earlier interrupted leather attempt remains archived. All five finished RD4AD fits used 5,000 iterations, peaked at 3.2001 GB of allocated VRAM and skipped zero FP16 optimizer updates. Every recorded loss was finite.
 - Verified all ten canonical result and bundle pairs against the original pins and private checksums, including Zain's accepted PatchCore batches. Both installed pins match the original bytes.
 - Mean image AUROC, pixel AUROC and AUPRO@0.3 were 99.1794%, 97.2354%, 90.8848% for PatchCore and 99.3859%, 97.8659%, 94.3551% for RD4AD. All D-33 and D-59 numerical criteria are met. All five RD4AD calibrations were low-confidence on 23 to 28 normal validation images. RD4AD wood had 8 false alarms in 19 normal test images (421.05 per 1,000). [Paired scientific review](MVTEC_GATE_REVIEW.md)
-- Combined team sign-off remains pending. The checkpoint files have yet to be generated or promoted. Huzaima's remaining queue is 31 RAW-FABRID RD4AD profiles and 277,000 iterations. The detached wrapper requires the promoted checkpoint and fresh standard-queue readiness. [Local handoff](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate)
+- At the close of the 28 November review, the team had yet to record sign-off and issue the checkpoint. Huzaima’s remaining queue was 31 RAW-FABRID RD4AD profiles and 277,000 iterations. [Local handoff](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate)
 
 ## 2026-11-28: Original receipt accepted and local MVTec gate paused
 

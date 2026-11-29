@@ -4,7 +4,7 @@ Huzaima set up and tested the local CUDA/PyTorch environment, investigated RD4AD
 
 ## MVTec complete
 
-All five local RD4AD profiles completed and their canonical and private outputs passed checksum verification. The detached restart skipped carpet and grid and completed leather, tile and wood in 2,441.6 seconds. The earlier interrupted leather attempt remains archived. The five-texture means are 99.3859% image AUROC, 97.8659% pixel AUROC and 94.3551% AUPRO@0.3 with 3.2001 GB peak allocated VRAM and zero skipped FP16 updates across the five profiles. All five calibrations are low-confidence. Review the paired benchmark with Zain and Hamza and obtain recorded team sign-off before issuing both checkpoint files. [Paired scientific review](../MVTEC_GATE_REVIEW.md) | [Promotion commands](../TEAM_TASKS_MEMBER_A.md#verify-both-methods-and-promote-the-checkpoint)
+All five local RD4AD profiles completed and their canonical and private outputs passed checksum verification. The detached restart skipped carpet and grid and completed leather, tile and wood in 2,441.6 seconds. The earlier interrupted leather attempt remains archived. The five-texture means are 99.3859% image AUROC, 97.8659% pixel AUROC and 94.3551% AUPRO@0.3 with 3.2001 GB peak allocated VRAM and zero skipped FP16 updates across the five profiles. All five calibrations are low-confidence. All three members approved the paired review with the calibration limitation. Both checkpoint files passed and are byte-identical. [Paired scientific review](../MVTEC_GATE_REVIEW.md) | [Promotion commands](../TEAM_TASKS_MEMBER_A.md#verify-both-methods-and-promote-the-checkpoint)
 
 ## START AFTER COMBINED MVTec GATE
 
@@ -22,7 +22,7 @@ Use the original full-study pin, the byte-identical gate-only and promoted appro
 
 The frozen configs use batch 16, split seed 0, FP16 student with GradScaler and scoped FP32 teacher. On MVTec the training loop measured 6.42 to 6.53 iterations/s, equivalent to 11.8 to 12.0 hours of loop time for this budget. Measured fit wall time including calibration projects to 12.2 to 12.4 hours at the same rate. Plan 13 to 20 hours elapsed for the full queue, with uncertainty from high-resolution RAW-FABRID decoding, repeated input checks, tile evaluation and roll grading. Re-estimate after unified seed 0 completes.
 
-Local checks showed 16,311 MiB VRAM, about 14 GiB free RAM in WSL, 4 GiB swap and 896 GiB free Linux filesystem space. The mounted high-resolution tree uses 4.4 GiB. At roughly 160 MiB per bundle, 31 canonical and 31 private copies need about 9.7 GiB before attempt logs, evaluation output and staging. Allow 15 to 20 GiB of working headroom. The Windows D: volume backing this WSL filesystem had 27.72 GiB free at review. Check host-volume free space again before launch. Unified fitting uses eight data-loader workers. MVTec peak allocation is a baseline observation for planning. Measure RAW-FABRID peak RAM, VRAM and evaluation time on the first run.
+The 29 November checks showed 16,311 MiB VRAM (15,094 MiB free), about 14 GiB available RAM in WSL, 4 GiB swap and 897 GiB free Linux filesystem space. The mounted high-resolution tree uses 4.4 GiB. At roughly 160 MiB per bundle, 31 canonical and 31 private copies need about 9.7 GiB before attempt logs, evaluation output and staging. Allow 15 to 20 GiB of working headroom. The Windows D: volume backing this WSL filesystem had 27.73 GiB free at readiness. Check host-volume free space again before launch. Unified fitting uses eight data-loader workers. MVTec peak allocation is a baseline observation for planning. Measure RAW-FABRID peak RAM, VRAM and evaluation time on the first run.
 
 From development main, print the frozen queue or check current status with no study execution.
 
@@ -32,7 +32,7 @@ python3 scripts/run_local_raw_fabrid.py plan
 python3 scripts/run_local_raw_fabrid.py status
 ```
 
-After promotion, record fresh Member A standard-queue readiness against the full pin. Retain the environment and RAW-FABRID intake evidence referenced here.
+Fresh Member A standard readiness passed on 29 November against the original full pin and promoted gate. All seven scoped split-manifest checks and the wrapper preflight passed. All 31 profiles are pending and the training lock was idle. The commands below reproduce readiness and preflight if the environment changes. Launch remains subject to Huzaima’s separate authorization.
 
 ```bash
 cd "$HOME/projects/LoomGuard"
