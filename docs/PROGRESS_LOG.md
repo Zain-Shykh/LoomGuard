@@ -20,7 +20,7 @@ Entry template:
 
 - Huzaima's detached RD4AD run skipped carpet and grid and completed leather, tile and wood in 2,441.6 seconds with exit status 0. The earlier interrupted leather attempt remains archived. All five finished RD4AD fits used 5,000 iterations, peaked at 3.2001 GB of allocated VRAM and skipped zero FP16 optimizer updates. Every recorded loss was finite.
 - Verified all ten canonical result and bundle pairs against the original pins and private checksums, including Zain's accepted PatchCore batches. Both installed pins match the original bytes.
-- Mean image AUROC, pixel AUROC and AUPRO@0.3 were 99.1794%, 97.2354%, 90.8848% for PatchCore and 99.3859%, 97.8659%, 94.3551% for RD4AD. All D-33 and D-59 numerical criteria are met. All five RD4AD calibrations were low-confidence on 23 to 28 normal validation images. Wood had 16 false alarms in 38 normal test images. [Paired scientific review](MVTEC_GATE_REVIEW.md)
+- Mean image AUROC, pixel AUROC and AUPRO@0.3 were 99.1794%, 97.2354%, 90.8848% for PatchCore and 99.3859%, 97.8659%, 94.3551% for RD4AD. All D-33 and D-59 numerical criteria are met. All five RD4AD calibrations were low-confidence on 23 to 28 normal validation images. RD4AD wood had 8 false alarms in 19 normal test images (421.05 per 1,000). [Paired scientific review](MVTEC_GATE_REVIEW.md)
 - Combined team sign-off remains pending. The checkpoint files have yet to be generated or promoted. Huzaima's remaining queue is 31 RAW-FABRID RD4AD profiles and 277,000 iterations. The detached wrapper requires the promoted checkpoint and fresh standard-queue readiness. [Local handoff](handoffs/HUZAIMA_TRAINING_HANDOFF.md#start-after-combined-mvtec-gate)
 
 ## 2026-11-28: Original receipt accepted and local MVTec gate paused

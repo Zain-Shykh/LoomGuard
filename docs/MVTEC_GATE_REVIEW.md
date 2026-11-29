@@ -1,6 +1,6 @@
 # MVTec combined gate review
 
-**28 November 2026.** All ten MVTec result and bundle pairs are verified. Both methods meet all D-33 mean thresholds, and RD4AD meets the D-59 peak allocation limit. The combined checkpoint awaits recorded team sign-off on the paired results and calibration findings. The gate-only and full-study approval files are both pending. [Accepted decisions](DECISIONS.md) | [Checkpoint procedure](DISTRIBUTED_TRAINING.md#checkpoint-1-run-both-mvtec-benchmarks)
+**29 November 2026.** All ten MVTec result and bundle pairs are verified. Both methods meet all D-33 mean thresholds, and RD4AD meets the D-59 peak allocation limit. Huzaima, Zain and Hamza approved the combined scientific gate with the low-confidence calibration recorded as a limitation. [Accepted decisions](DECISIONS.md) | [Checkpoint procedure](DISTRIBUTED_TRAINING.md#checkpoint-1-run-both-mvtec-benchmarks)
 
 ## Benchmark results
 
@@ -36,7 +36,20 @@ RD4AD peak was 3.2000575065612793 GB on every profile, 7.799942493438721 GB belo
 
 The pinned attempt manifests confirm 28, 26, 25, 23 and 25 normal validation images for carpet, grid, leather, tile and wood. Every image contributes one resized tile. Validation parents were disjoint from both train and test. The calibration code flags any fewer than 500 tiles. At the fixed 1% target and these sample sizes, the quantile rule selects the largest normal validation score for each profile in both methods. [Split protocol](EVALUATION.md#42-per-dataset) | [Calibration code](../loomguard/eval/calibrate.py)
 
-The flags are expected under the MVTec protocol. They require consideration in the paired review and are outside the runner's numerical gate thresholds. The three headline metrics use score rankings and sweeps over the test scores and heatmaps. The saved operating threshold controls binary flags and masks and can affect defect counts and downstream roll grades. MVTec has no roll-grade evidence. RD4AD wood registered 421.05 false alarms per 1,000 normal test images (16 of 38), while the other four RD4AD profiles registered zero. This limits confidence in the operating point even though the ranking metrics clear the gate. The frozen calibration and thresholds were preserved. [Evaluation code](../scripts/evaluate.py) | [Evaluation protocol](EVALUATION.md)
+The flags are expected under the MVTec protocol. They require consideration in the paired review and are outside the runner's numerical gate thresholds. The three headline metrics use score rankings and sweeps over the test scores and heatmaps. The saved operating threshold controls binary flags and masks and can affect defect counts and downstream roll grades. MVTec has no roll-grade evidence. The observed false alarms below limit confidence in the operating points even though both methods clear the ranking-based gate. The frozen calibration and thresholds were preserved. [Evaluation code](../scripts/evaluate.py) | [Evaluation protocol](EVALUATION.md)
+
+| Texture | Normal test images | PatchCore false alarms | RD4AD false alarms |
+|---|---:|---:|---:|
+| Carpet | 28 | 11 | 0 |
+| Grid | 21 | 1 | 0 |
+| Leather | 32 | 7 | 0 |
+| Tile | 33 | 0 | 0 |
+| Wood | 19 | 9 | 8 |
+| **Total** | **133** | **28** | **8** |
+
+Across the five textures, PatchCore flagged 28/133 normal images (21.05%, 210.53 per 1,000), and RD4AD flagged 8/133 (6.02%, 60.15 per 1,000). All eight RD4AD false alarms came from wood, which flagged 8/19 (42.11%, 421.05 per 1,000).
+
+For all ten runs, the saved test counts matched the original attempt manifests, which contain one resized tile per test image. The manifests match the pinned row digests. The per-profile counts above follow from the exact saved rates and those verified denominators. In the earlier review and progress entry, the RD4AD wood numerator and denominator were both twice the values supported by the original run. Git history shows the doubled counts first appeared in those two documents in the same commit. The available evidence does not establish how the numbers were doubled. The original evaluation outputs and the six headline means are unchanged. [Canonical results](../results/mvtec/per_fabric/) | [Frozen evaluator](https://github.com/Zain-Shykh/LoomGuard/blob/67fb7f6ca2dec0365b63a7454ffb57b3138b6875/scripts/evaluate.py)
 
 Every accepted RD4AD profile used batch 16, split seed 0, fit seed 0, the approved FP16 student with GradScaler and scoped FP32 teacher, and all 5,000 iterations. Logs recorded zero skipped FP16 updates. Each curve has 50 logged points, finite recorded values and a final row at iteration 5,000.
 
@@ -55,4 +68,10 @@ Leather's earlier `attempt-_u85q7dh` retains its pinned manifest and `KeyboardIn
 - Frozen source `67fb7f6ca2dec0365b63a7454ffb57b3138b6875` was clean for training code and configuration. Each result matched the original source, exact configuration fingerprint, pinned MVTec tree and split manifest, and its trial identity.
 - Both installed dataset pins are byte-identical to the received originals. Both pins give the same ten MVTec identities. The original protocol and result hashes are unchanged.
 - All ten canonical pairs and their private copies passed runner provenance and content verification. The review checked their passed attempt status, saved effective config, original fit and evaluation logs, split manifest, calibration, fit metrics, model weights and bundle provenance. PatchCore originals remain in private saved batches v1 through v3, and RD4AD has five private checksum manifests. Each of the ten archived models also loaded successfully on CPU with the frozen model loader.
-- Team sign-off on the combined review is outstanding. After it is recorded, Huzaima can run both approvals against the originals, compare the approval bytes and distribute the verified full-study checkpoint privately. Zain will need fresh scoped readiness for RAW-FABRID and authorized access for ZJU-mini. Hamza's 11-profile allocation requires ZJU-mini approval and the separate recorded full-ZJU go-ahead. [Coordinated handoff](TEAM_TASKS_MEMBER_A.md#verify-both-methods-and-promote-the-checkpoint)
+### Team approval
+
+- **Huzaima Malik (Member A)** directly approved the combined scientific gate with the documented calibration limitation and Zain’s two reporting corrections. Huzaima authorized checkpoint approval and promotion after the scientific, integrity and provenance checks pass.
+- **Zain (Member B)** reviewed the paired report at `29f2594`, recomputed all six means from the ten result files, and confirmed they match and pass. His review scope excluded Huzaima’s private RD4AD bundles and logs. He approved the combined gate with low-confidence calibration recorded, requested the two false-alarm corrections, and confirmed that scientific settings and thresholds must stay fixed without using test data for tuning. He approved full-pin promotion once Hamza confirmed, with private delivery and SHA-256.
+- **Hamza (Member C)** approved the combined gate, as confirmed by Huzaima in his capacity as team checkpoint coordinator.
+
+The approval covers the combined MVTec checkpoint. D-61 still governs RAW-FABRID and the later ZJU queues. [Decision record](DECISIONS.md) | [Coordinated handoff](TEAM_TASKS_MEMBER_A.md#verify-both-methods-and-promote-the-checkpoint)
