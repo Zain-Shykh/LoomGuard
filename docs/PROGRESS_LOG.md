@@ -16,6 +16,16 @@ Entry template:
 
 ---
 
+## 2026-12-01: ZJU-mini approval created (`mini.json`)
+- **Phase:** Checkpoint 2, Member B
+- **Who / where:** Created on the Member B laptop by the assistant at Zain's request, with the frozen source `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`.
+- **Done:** All 123 files in the ZJU-mini export matched its manifest. The frozen `verify_result` and `verify_bundle` checks passed for all 10 results and bundles. `--approve-mini` then wrote `mini.json`, and `check_approval` accepted it.
+- **Evidence:** `mini.json` SHA-256 `a96b7a0780860f6dd97d1ab0840941ecf4a8183e972cc6712500dca49c5631df`. It is kept outside Git. Its review text records the points below.
+- **Decisions:** Zain stated in chat, verbatim: "I review days, role check, and as I am the owner, the team agrees about the decisions and they approve my mini.json and results, and I give the full ZJU go ahead." This is read as a review of the Member A roll check, with team agreement to approve Member B's own mini results and the full-ZJU go-ahead under D-61. Team agreement is as reported by Zain; no separate confirmation from Member A is recorded.
+- **Problems / next:** Verification was not run independently by Member A, and adapter and split evidence were not separately reviewed in this step. The statement does not name the first RAW-FABRID results that D-61 also lists, and neither that evidence nor the roll-check conclusions are in the repository. Tile recall is low for PatchCore p16 (2.6%) and RD4AD p8 (0.4%) and p16 (3.7%). Next: Zain's 20 mini ablations and 39 full-ZJU profiles, and Member C's queue after fresh readiness.
+
+---
+
 ## 2026-12-01: ZJU-mini headline runs published on Kaggle (10 of 10)
 - **Phase:** Checkpoint 2, Member B
 - **Who / where:** Zain, Kaggle Tesla T4, private notebook `muhammadzain1x0/loomguard-zju-mini` version 1, frozen source `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`.
