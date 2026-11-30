@@ -16,6 +16,19 @@ Entry template:
 
 ---
 
+## 2026-12-01: ZJU-mini headline runs published on Kaggle (10 of 10)
+- **Phase:** Checkpoint 2, Member B
+- **Who / where:** Zain, Kaggle Tesla T4, private notebook `muhammadzain1x0/loomguard-zju-mini` version 1, frozen source `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`.
+- **Done:** PatchCore and RD4AD on ZJU-mini patterns 1, 4, 8, 13 and 16. All 10 profiles were published; none missing.
+- **Evidence (read from the Kaggle log; outputs not yet independently verified):** AUPRO@0.3 / pixel AUROC / tile AUROC / tile AP / tile recall in percent, then false alarms per 1000.
+  - PatchCore p1 88.14/97.87/97.35/91.26/86.37, 25.79; p4 85.18/96.43/97.55/92.91/88.74, 27.81; p8 79.69/96.45/94.02/85.76/74.67, 10.96; p13 74.42/91.48/92.95/83.61/73.80, 24.27; p16 77.40/92.63/87.71/48.09/2.63, 5.31.
+  - RD4AD p1 93.39/98.93/97.92/91.07/90.09, 40.60; p4 89.27/96.99/95.91/89.28/75.63, 9.70; p8 81.72/95.61/89.35/56.58/0.36, 5.55; p13 75.58/89.14/91.92/81.71/69.02, 23.44; p16 73.63/89.53/82.03/43.53/3.74, 5.72.
+  - Peak VRAM 1.47 GB (PatchCore) and 3.20 GB (RD4AD). Wall time 23389.9 s, of which PatchCore 6528 s, RD4AD 11095 s and the parallel dataset copy 1839 s (213400 files).
+- **Decisions:** None. No setting was changed.
+- **Problems / next:** Tile recall at the calibrated threshold is very low for PatchCore p16 and for RD4AD p8 and p16, while their threshold-free metrics are much higher; the mini review should record this. The notebook also ran an unneeded `du` on the mounted dataset that took about 63 minutes; remove it from later ZJU notebooks. Next: Member A verifies the 10 results and bundles and, with the recorded go-ahead, produces `mini.json`.
+
+---
+
 ## 2026-11-30: RAW-FABRID PatchCore ablations ran on Kaggle (35 of 35 published)
 - **Phase:** B4, Member B
 - **Who / where:** Zain (Member B), private Kaggle notebook `loomguard-standard-patchcore`, Tesla T4, frozen commit `67fb7f6`
