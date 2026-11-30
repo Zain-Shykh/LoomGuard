@@ -16,6 +16,23 @@ Entry template:
 
 ---
 
+## 2026-11-30: RAW-FABRID PatchCore ablations ran on Kaggle (35 of 35 published)
+- **Phase:** B4, Member B
+- **Who / where:** Zain (Member B), private Kaggle notebook `loomguard-standard-patchcore`, Tesla T4, frozen commit `67fb7f6`
+- **Done:** All 35 ablation profiles published: version 6 (cr25, n50; 14 of 14; 5012.3 s) and version 7 (cr1, n200, ov32; 21 of 21; 4362.8 s). With the 15 study profiles this completes the 50-profile standard queue for Member B.
+- **Evidence:** Seven-roll means of per-roll results, computed from the Kaggle `RESULT` log lines (`cr10` is the baseline from version 5). Percentages except the last column.
+
+| Setting | AUPRO@0.3 | Pixel AUROC | Tile AUROC | Tile AP | Tile recall | False alarms per 1000 |
+|---|---:|---:|---:|---:|---:|---:|
+| cr1 | 86.78 | 94.41 | 90.91 | 77.16 | 41.96 | 13.69 |
+| cr10 (baseline) | 86.70 | 94.38 | 90.77 | 76.64 | 40.77 | 11.90 |
+| cr25 | 86.34 | 93.83 | 90.96 | 76.91 | 41.41 | 12.00 |
+| n50 | 87.23 | 94.06 | 89.76 | 74.24 | 40.79 | 15.66 |
+| n200 | 86.93 | 94.26 | 90.57 | 75.90 | 40.26 | 11.41 |
+| ov32 | 90.19 | 96.29 | 89.86 | 76.30 | 45.72 | 17.59 |
+
+- **Problems / next:** The ablation outputs stay in the saved Kaggle versions and have not been downloaded, so their checksums, results and bundles are not yet independently verified. These numbers are descriptive; no baseline setting or threshold changes on test results. Download and verify before the results are committed or reported. Next: the ten ZJU-mini headline profiles.
+
 ## 2026-11-30: ZJU-Leaper hold on Kaggle lifted
 - **Phase:** data handoff, Member B
 - **Who / where:** Zain (Member B)
