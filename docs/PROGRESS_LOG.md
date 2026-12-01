@@ -16,6 +16,50 @@ Entry template:
 
 ---
 
+## 2026-12-01: Full-ZJU per-pattern batches on Kaggle (14 PatchCore, 7 RD4AD)
+
+Both private notebooks completed on a Kaggle T4 from frozen SHA `67fb7f6`, with the pinned `datasets.json`, `gate.json` and `mini.json`.
+
+- `loomguard-zju-full-pc` version 1: `zju_per_fabric_rest_patchcore`, 14 of 14 published, 23219 s, output 2.93 GB.
+- `loomguard-zju-full-rd4ad-a` version 1: `zju_per_fabric_rest_rd4ad` patterns 2, 3, 5, 6, 7, 9 and 10, 7 of 7 published, 20296 s, output 1.32 GB.
+
+These values are read from the Kaggle logs. The outputs have not been downloaded, so the results and bundles are not yet independently verified. All metrics except false alarms are percentages.
+
+PatchCore:
+
+| Pattern | AUPRO@0.3 | Pixel AUROC | Tile AUROC | Tile AP | Tile recall | False alarms per 1000 |
+|---|---|---|---|---|---|---|
+| 2 | 90.22 | 98.52 | 98.39 | 95.66 | 93.67 | 24.33 |
+| 3 | 94.14 | 99.31 | 99.10 | 96.42 | 96.58 | 42.90 |
+| 5 | 87.24 | 97.67 | 96.90 | 89.86 | 90.23 | 29.49 |
+| 6 | 89.75 | 98.03 | 97.02 | 90.31 | 82.17 | 11.62 |
+| 7 | 79.41 | 91.86 | 97.00 | 86.73 | 87.63 | 30.80 |
+| 9 | 86.69 | 97.21 | 96.42 | 90.07 | 83.32 | 21.21 |
+| 10 | 85.52 | 96.99 | 96.62 | 75.71 | 86.87 | 48.33 |
+| 11 | 78.69 | 94.63 | 95.46 | 84.39 | 78.30 | 37.89 |
+| 12 | 79.70 | 95.48 | 95.29 | 75.33 | 80.55 | 36.87 |
+| 14 | 75.88 | 93.78 | 93.35 | 79.90 | 56.16 | 10.01 |
+| 15 | 72.28 | 91.93 | 91.58 | 76.51 | 64.58 | 19.79 |
+| 17 | 74.73 | 87.75 | 83.65 | 42.76 | 4.64 | 7.47 |
+| 18 | 55.30 | 77.73 | 70.99 | 23.17 | 0.67 | 4.66 |
+| 19 | 70.17 | 86.63 | 79.23 | 34.39 | 6.53 | 10.71 |
+
+RD4AD:
+
+| Pattern | AUPRO@0.3 | Pixel AUROC | Tile AUROC | Tile AP | Tile recall | False alarms per 1000 |
+|---|---|---|---|---|---|---|
+| 2 | 91.92 | 98.12 | 97.96 | 95.21 | 91.24 | 17.50 |
+| 3 | 97.00 | 99.45 | 98.87 | 96.28 | 96.58 | 36.44 |
+| 5 | 89.67 | 97.80 | 95.87 | 84.81 | 73.11 | 19.76 |
+| 6 | 88.35 | 96.25 | 94.72 | 86.62 | 69.46 | 8.55 |
+| 7 | 72.72 | 86.45 | 91.33 | 74.68 | 56.28 | 21.48 |
+| 9 | 90.42 | 96.93 | 94.63 | 85.75 | 75.40 | 20.05 |
+| 10 | 73.13 | 91.65 | 74.49 | 18.91 | 0.22 | 8.17 |
+
+Tile recall at the calibrated threshold is very low for PatchCore patterns 17, 18 and 19 and for RD4AD pattern 10.
+
+Remaining for Member B: 18 `zju_full` profiles (7 per-pattern RD4AD, 5 per-group PatchCore, 1 unified PatchCore, 5 held-out PatchCore) and 20 ZJU-mini ablation profiles.
+
 ## 2026-12-01: ZJU-mini approval created (`mini.json`)
 - **Phase:** Checkpoint 2, Member B
 - **Who / where:** Created on the Member B laptop by the assistant at Zain's request, with the frozen source `67fb7f6ca2dec0365b63a7454ffb57b3138b6875`.
