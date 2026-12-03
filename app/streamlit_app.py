@@ -375,7 +375,11 @@ def page_results(loc: Locations) -> None:
     if not R:
         st.info(f"No result files under {loc.results} yet. They are written by scripts/evaluate.py on the training PC.")
         return
-    ds, regime = st.selectbox("Dataset and regime", sorted({k[:2] for k in R}), format_func=lambda k: f"{k[0]}, {k[1]}", key="regime")
+    pairs = sorted({k[:2] for k in R if k[2] in {summarize.headline(k[0], k[1], m) for m in summarize.METHODS}})
+    if not pairs:  # ablation variants only: nothing to compare yet
+        st.info(f"No headline result files under {loc.results} yet (only ablation variants).")
+        return
+    ds, regime = st.selectbox("Dataset and regime", pairs, format_func=lambda k: f"{k[0]}, {k[1]}", key="regime")
     det = summarize.det_metric(ds)
     dirs = {m: summarize.headline(ds, regime, m) for m in summarize.METHODS}
     names = sorted({k[3] for k in R if k[:3] in {(ds, regime, d) for d in dirs.values()}})

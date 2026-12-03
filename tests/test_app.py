@@ -481,3 +481,15 @@ def test_app_has_no_pipeline_code():
     forbidden = {"loomguard.data.tiling", "loomguard.models", "loomguard.models.backbone", "loomguard.models.patchcore",
                  "loomguard.models.rd4ad", "loomguard.inspection.postprocess", "loomguard.eval.calibrate", "loomguard.eval.metrics"}
     assert not imported & forbidden
+
+
+def test_results_page_with_ablation_files_only(tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    d = tmp_path / "raw_fabrid" / "per_fabric" / "patchcore_cr1"
+    d.mkdir(parents=True)
+    (d / "Rollo1A.json").write_text('{"dataset": "raw_fabrid", "regime": "per_fabric", "method": "patchcore", "fabric": "Rollo1A"}')
+    monkeypatch.setenv("LOOMGUARD_RESULTS", str(tmp_path))
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"), default_timeout=60).run()
+    at.radio(key="page").set_value("Results").run()
+    assert not at.exception
+    assert "No headline result files" in at.info[0].value
