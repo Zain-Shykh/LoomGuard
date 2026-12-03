@@ -14,6 +14,8 @@ Prepared 2026-12-03 by Member B (Zain) for Member A (Huzaima). It is written so 
 
 ## 2. Settle these before launching
 
+**Update 2026-12-04:** Zain recorded his approval in [D-63](../DECISIONS.md): the move (item 1), the ablation amendment (item 4) and the supplemental D-61 confirmation (Zain's part of item 2). Still open: agreement from Huzaima and Hamza, A's coordinator check, and the dataset authorization (item 3). The copy of this document inside the zip predates this update.
+
 | # | Open item | Needed for |
 |---|---|---|
 | 1 | Recorded team approval to move these unstarted profiles from B to A ([runbook, "Export, retry and rebalance"](../DISTRIBUTED_TRAINING.md#export-retry-and-rebalance)) | all 31 |
