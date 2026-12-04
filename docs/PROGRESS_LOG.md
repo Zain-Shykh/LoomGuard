@@ -10,6 +10,7 @@ Entry template:
 - Bundles: the seven RAW-FABRID `patchcore_cr1` bundles from `loomguard-standard-patchcore` version 7, checksums matched. Only `Rollo1A` was exercised.
 - Inspect, Roll stream and Results pages run. The Results page crashed when only ablation results existed; fixed in `2c1a912` (27 app tests pass).
 - Three frames: `0000001` (test, defective) detected; `0000003` (validation, clean) not flagged; `0000005` (test, defective) missed. Too few to measure accuracy. No threshold was changed.
+- Follow-up on nine `Rollo1A` frames with their masks (direct `Inspector` calls, same bundle, unchanged threshold 1.728). Four of five defective test frames were detected (`0000001`, `0000002`, `0000018`, `0000020`). `0000005` was missed: one labelled defect of about 448 mm, score 1.477. All four clean frames passed, but they are validation frames that set the threshold, so this is not an independent false-alarm check. On `0000018`, two labelled defects came out as eight predicted ones, covering 29% of the labelled pixels. Nine frames from one roll are a smoke test, not an accuracy measurement.
 - Time per 1792x1024 image on an i3-1215U: 45 s in the app, 34 to 38 s in a direct script; component timings of about 13 to 25 s (backbone) and 8 to 11 s (search). The under-10-second criterion is **not achieved** and is dropped by D-64.
 
 ## YYYY-MM-DD: short title
