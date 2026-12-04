@@ -5,6 +5,13 @@ Newest entry first. Add an entry whenever a task finishes, a number is measured,
 Entry template:
 
 ```
+## 2026-12-04: First local app test with real PatchCore bundles; 10-second target not achieved
+
+- Bundles: the seven RAW-FABRID `patchcore_cr1` bundles from `loomguard-standard-patchcore` version 7, checksums matched. Only `Rollo1A` was exercised.
+- Inspect, Roll stream and Results pages run. The Results page crashed when only ablation results existed; fixed in `2c1a912` (27 app tests pass).
+- Three frames: `0000001` (test, defective) detected; `0000003` (validation, clean) not flagged; `0000005` (test, defective) missed. Too few to measure accuracy. No threshold was changed.
+- Time per 1792x1024 image on an i3-1215U: 45 s in the app, 34 to 38 s in a direct script; component timings of about 13 to 25 s (backbone) and 8 to 11 s (search). The under-10-second criterion is **not achieved** and is dropped by D-64.
+
 ## YYYY-MM-DD: short title
 - Phase:
 - Who / where: (name, laptop or training PC)
