@@ -1,3 +1,26 @@
-[{"file": "synthetic_placeholder.png", "title": "Synthetic placeholder (not a real fabric)",
-  "credit": "Synthetic image generated for the app's tests and layout; replace with CC BY 4.0 RAW-FABRID samples (see docs/specs/phase-6-streamlit-app.md, runbook step 6).",
-  "profile": null, "synthetic": true}]
+[
+ {
+  "file": "Rollo1A_0000001.png",
+  "title": "Roll 1, defective frame",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified)",
+  "profile": "raw_fabrid/Rollo1A"
+ },
+ {
+  "file": "Rollo2A_0000001.png",
+  "title": "Roll 2, defective frame",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified)",
+  "profile": "raw_fabrid/Rollo2A"
+ },
+ {
+  "file": "Rollo6A_0000004.png",
+  "title": "Roll 6, defective frame",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified)",
+  "profile": "raw_fabrid/Rollo6A"
+ },
+ {
+  "file": "Rollo7A_0000001.png",
+  "title": "Roll 7, defective frame (missed by PatchCore 1%)",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified)",
+  "profile": "raw_fabrid/Rollo7A"
+ }
+]

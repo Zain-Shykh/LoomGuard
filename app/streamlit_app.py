@@ -216,7 +216,8 @@ def list_rolls(loc: Locations) -> list[dict]:
     return out
 
 
-@st.cache_resource(show_spinner=False)
+# one model at a time: each is hundreds of MB and the free host guarantees under 1 GB
+@st.cache_resource(show_spinner=False, max_entries=1)
 def load_inspector(bundle: str) -> Inspector:
     return Inspector.load(bundle, "cpu")  # torch.load(weights_only=True) inside
 

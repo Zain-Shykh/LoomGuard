@@ -188,8 +188,16 @@ def test_list_samples_and_rolls(tmp_path):
 
 def test_shipped_samples_are_listed_with_attribution():
     s = app.list_samples(app.locations())
-    assert [e["file"] for e in s] == ["synthetic_placeholder.png"] and s[0]["synthetic"] and "ynthetic" in s[0]["credit"]
-    assert app.read_image(s[0]["path"].read_bytes()).size == (512, 256)
+    profiles = {p["id"] for p in json.loads((ROOT / "assets" / "profiles.json").read_text())["profiles"]}
+    assert 3 <= len(s) <= 5
+    for e in s:
+        assert "CC BY 4.0" in e["credit"] and e["profile"] in profiles and not e["synthetic"]
+        assert app.read_image(e["path"].read_bytes()).size == (1792, 1024)
+
+
+def test_community_cloud_requirements():
+    r = (ROOT / "app" / "requirements.txt").read_text()
+    assert "download.pytorch.org/whl/cpu" in r and ".[app]" in r
 
 
 # ----------------------------------------------------------------------------- bundle download

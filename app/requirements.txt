@@ -1,0 +1,5 @@
+# Streamlit Community Cloud reads the dependency file next to the entrypoint first. CPU PyTorch only.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+.[app]

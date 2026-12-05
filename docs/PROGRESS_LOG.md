@@ -16,6 +16,13 @@ Entry template:
 
 ---
 
+## 2026-12-05: PatchCore on rolls 2 to 7, sample images, host choice
+
+- **Rolls 2 to 7:** one defective test frame per roll (the first in each roll's test split), its own `patchcore_cr1` bundle, unchanged thresholds. Detected on rolls 2, 3, 5 and 6. Missed on rolls 4 (score 1.629, tau 1.801) and 7 (score 2.315, tau 2.962), although the labelled defects there are large. Predicted pixels overlap the labelled pixels on the four detected frames. Six frames are a smoke test, not an accuracy measurement. These rolls have no clean frame in the test split.
+- **Memory:** peak resident memory 888 MB when scoring with one model at a time. The app now keeps one model in memory instead of all that were opened.
+- **Samples:** four unmodified RAW-FABRID frames (CC BY 4.0) in `assets/samples/`, including the roll 7 miss. They replace the synthetic placeholder. Fetched from the public Mendeley archive with range requests (33 MB).
+- **Host:** D-65. `app/requirements.txt` added for Streamlit Community Cloud. Not deployed and not tried on that host.
+
 ## 2026-12-05: Wrong-fabric check, calibration draft, FP16 report, deployment blocker
 
 - **Who / where:** Member B laptop.

@@ -439,7 +439,7 @@ Design points:
 - Samples: `assets/samples/samples.json` (title, credit, profile, synthetic) beside the images; a file without an entry is still offered, captioned "no attribution entry". Demo rolls: `assets/rolls/<name>/roll.json` (label, profile, ordered frame names, credit). The Results page reuses `scripts/summarize.py`.
 - CPU budget: a 1792x1024 image is 28 tiles. Target under 10 s with PatchCore at 1 percent coreset. The page shows the measured time; the value for a real bundle is recorded by the Phase 6 runbook.
 - A few RAW-FABRID sample images (CC BY 4.0, with attribution) are added to `assets/samples/` by the operator (the repository ships one synthetic placeholder) so the demo works with no dataset. MVTec images are never shipped.
-- Deployment: `deploy/requirements.txt` (CPU PyTorch, `.[app]`) and `deploy/README_space.md` (Space front matter) are copied into the Space repository; `.streamlit/config.toml` sets the upload cap above the app's own.
+- Deployment: D-65 changes the host to Streamlit Community Cloud (`app/requirements.txt`). The Hugging Face Space files below are kept but unused: `deploy/requirements.txt` (CPU PyTorch, `.[app]`) and `deploy/README_space.md` (Space front matter) are copied into the Space repository; `.streamlit/config.toml` sets the upload cap above the app's own.
 
 ## 12. Repository layout (planned)
 
