@@ -178,6 +178,6 @@ class RD4AD:
     @classmethod
     def load(cls, path: Path, backbone: Backbone, device: str | torch.device = "cpu", **kw) -> "RD4AD":
         rd = cls(backbone, device, **kw)
-        rd.student.load_state_dict(torch.load(path, weights_only=True))  # copies float16 into the float32 parameters
+        rd.student.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))  # copies float16 into the float32 parameters
         rd.student.eval()
         return rd
