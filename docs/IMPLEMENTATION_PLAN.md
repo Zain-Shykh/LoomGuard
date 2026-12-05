@@ -202,7 +202,7 @@ Zain (Member B) led the design and initial implementation. Hamza (Member C) acqu
 3. Page "Results": tables and plots from `results/`. (Laptop)
 4. Upload validation: file type, size and pixel limits, safe decoding. (Laptop)
 5. Bundle download and caching; a handful of CC BY sample images with attribution in `assets/samples/`. (Laptop)
-6. Deployment to Hugging Face Spaces, free CPU tier. (Laptop)
+6. ~~Deployment to Hugging Face Spaces, free CPU tier. (Laptop)~~ Deferred by D-67 (2026-12-06): the app runs locally for the demo.
 
 **Acceptance criteria.**
 
