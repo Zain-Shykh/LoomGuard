@@ -5,14 +5,6 @@ Newest entry first. Add an entry whenever a task finishes, a number is measured,
 Entry template:
 
 ```
-## 2026-12-04: First local app test with real PatchCore bundles; 10-second target not achieved
-
-- Bundles: the seven RAW-FABRID `patchcore_cr1` bundles from `loomguard-standard-patchcore` version 7, checksums matched. Only `Rollo1A` was exercised.
-- Inspect, Roll stream and Results pages run. The Results page crashed when only ablation results existed; fixed in `2c1a912` (27 app tests pass).
-- Three frames: `0000001` (test, defective) detected; `0000003` (validation, clean) not flagged; `0000005` (test, defective) missed. Too few to measure accuracy. No threshold was changed.
-- Follow-up on nine `Rollo1A` frames with their masks (direct `Inspector` calls, same bundle, unchanged threshold 1.728). Four of five defective test frames were detected (`0000001`, `0000002`, `0000018`, `0000020`). `0000005` was missed: one labelled defect of about 448 mm, score 1.477. All four clean frames passed, but they are validation frames that set the threshold, so this is not an independent false-alarm check. On `0000018`, two labelled defects came out as eight predicted ones, covering 29% of the labelled pixels. Nine frames from one roll are a smoke test, not an accuracy measurement.
-- Time per 1792x1024 image on an i3-1215U: 45 s in the app, 34 to 38 s in a direct script; component timings of about 13 to 25 s (backbone) and 8 to 11 s (search). The under-10-second criterion is **not achieved** and is dropped by D-64.
-
 ## YYYY-MM-DD: short title
 - Phase:
 - Who / where: (name, laptop or training PC)
@@ -23,6 +15,23 @@ Entry template:
 ```
 
 ---
+
+## 2026-12-05: Wrong-fabric check, calibration draft, FP16 report, deployment blocker
+
+- **Who / where:** Member B laptop.
+- **Wrong fabric (`patchcore_cr1` bundles, unchanged thresholds):** random noise and a checkerboard against the roll 1 bundle raised "unknown fabric" (all tiles flagged). Two clean `Rollo1A` frames were not flagged by the roll 1 bundle. Against the other six bundles they raised the warning only for roll 6; for rolls 2, 3, 4, 5 and 7 no warning appeared (0 to 29% of tiles flagged). So the rule catches images that are clearly not fabric, but not generally another RAW-FABRID roll. Whether those rolls are visibly different fabrics was not checked, and real non-RAW fabric was not tried. The Phase 6 box stays unticked.
+- **Calibration:** draft analysis in [CALIBRATION_ANALYSIS.md](CALIBRATION_ANALYSIS.md). Not yet reviewed by the team.
+- **FP16:** Member A reports infinite float16 BatchNorm running variances in 24 RD4AD bundles. Confirmed here for one (ZJU-mini pattern 1); the other four local ZJU-mini RD4AD bundles are finite. No code or result changed.
+- **Member A status (as reported, not verified here):** all 31 transferred runs complete; 171 active profiles computed; 94 pairs verified locally.
+- **Deployment:** Hugging Face's Spaces documentation, read 2026-12-05, says the Streamlit SDK is deprecated and that creating a Docker or Gradio Space needs a paid plan. `deploy/` still assumes a free Streamlit Space. The host is not yet chosen.
+
+## 2026-12-04: First local app test with real PatchCore bundles; 10-second target not achieved
+
+- Bundles: the seven RAW-FABRID `patchcore_cr1` bundles from `loomguard-standard-patchcore` version 7, checksums matched. Only `Rollo1A` was exercised.
+- Inspect, Roll stream and Results pages run. The Results page crashed when only ablation results existed; fixed in `2c1a912` (27 app tests pass).
+- Three frames: `0000001` (test, defective) detected; `0000003` (validation, clean) not flagged; `0000005` (test, defective) missed. Too few to measure accuracy. No threshold was changed.
+- Follow-up on nine `Rollo1A` frames with their masks (direct `Inspector` calls, same bundle, unchanged threshold 1.728). Four of five defective test frames were detected (`0000001`, `0000002`, `0000018`, `0000020`). `0000005` was missed: one labelled defect of about 448 mm, score 1.477. All four clean frames passed, but they are validation frames that set the threshold, so this is not an independent false-alarm check. On `0000018`, two labelled defects came out as eight predicted ones, covering 29% of the labelled pixels. Nine frames from one roll are a smoke test, not an accuracy measurement.
+- Time per 1792x1024 image on an i3-1215U: 45 s in the app, 34 to 38 s in a direct script; component timings of about 13 to 25 s (backbone) and 8 to 11 s (search). The under-10-second criterion is **not achieved** and is dropped by D-64.
 
 ## 2026-12-01: Full-ZJU per-pattern batches on Kaggle (14 PatchCore, 7 RD4AD)
 
