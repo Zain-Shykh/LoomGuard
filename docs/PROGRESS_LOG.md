@@ -16,6 +16,13 @@ Entry template:
 
 ---
 
+## 2026-12-05: Team agreement on the FP16 pilot (D-66); CPU loading fix on a branch
+
+- **Reported by Member A, not verified here:** 26 of 71 RD4AD bundles contain 4,490 positive infinities across 51 tensors. Affected: 14 of A's RAW-FABRID bundles, 3 of B's (ZJU-mini pattern1, full-ZJU pattern7 and pattern19), 9 of C's. All 171 pairs and the 28 earlier full-ZJU pairs are verified by A.
+- **CPU loading:** all five local ZJU-mini RD4AD bundles failed a stock load on CPU. Fixed on branch `fix/rd4ad-cpu-load` (`map_location="cpu"` in `RD4AD.load`), not yet merged. The new test failed before the fix; the RD4AD tests pass after it, and one real bundle (pattern4) loads and scores on the laptop.
+- **ZJU-Leaper permission:** A confirms the authorization communicated to A covers private, noncommercial local academic use. C confirms having view-only access granted by B. C could not find the owners' permission email, so its scope is not recorded.
+- **Notebooks:** keep B's originals until A confirms a second restorable private copy.
+
 ## 2026-12-05: Clean-clone install check passed
 
 - Fresh clone of `main` at `fc4427f` and a new virtual environment on the CPU laptop, no dataset. CPU `torch` and `torchvision`, then `pip install -e ".[dev,app]"`. The app started headless and answered its health check; `tests/test_app.py` passed (28 tests), which renders the pages. The environment was 1.5 GB and was removed afterwards.
