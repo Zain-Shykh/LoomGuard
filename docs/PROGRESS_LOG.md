@@ -24,6 +24,15 @@ Entry template:
 
 ---
 
+## 2026-12-01: Member A completes RD4AD post-training review
+
+- **Who / where:** Huzaima (Member A), RTX 5060 Ti training PC, pinned source `67fb7f6`. Verification and documentation used Codex assistance.
+- **Verified:** All 36 assigned result/bundle pairs, their private checksum manifests and zero-exit RAW-FABRID runner evidence. All 36 passed CPU model load and one deterministic tile smoke check. RAW-FABRID had 277,000 attempted iterations and three GradScaler skips. Measured wrapper time was 12 h 49 m 29 s plus 1 h 8 m 5 s of successful MVTec execution.
+- **Science:** Unified seed 0 detected 308/712 defective tiles, with 9/4,944 normal flags (1.82 per 1,000). Independently verified unified PatchCore yielded 216/712 with 3/4,944 (0.61). Both are below the integration target. Held-out score ranking generally declined and false alarms varied strongly by roll. All seven overlap variants retained identical model bytes to their own baselines. [Review, data and figures](MEMBER_A_RD4AD_REVIEW.md)
+- **Next:** The preserved Part 1 SAME verdict, verified first RAW-FABRID results and Setting 1 evidence are ready for coordinator review. The local mini approval and ten mini results/bundles were unavailable. Zain’s approval record and reported private Kaggle permission still need the specific artifact and authorization follow-up listed in the [checkpoint review](RAW_FABRID_ZJU_MINI_REVIEW.md). Full integration and CPU laptop acceptance are pending.
+
+---
+
 ## 2026-12-01: Full-ZJU per-pattern batches on Kaggle (14 PatchCore, 7 RD4AD)
 
 Both private notebooks completed on a Kaggle T4 from frozen SHA `67fb7f6`, with the pinned `datasets.json`, `gate.json` and `mini.json`.
