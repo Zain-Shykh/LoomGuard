@@ -83,7 +83,7 @@ Hamza's handoff records the visual verdict **SAME**. Report RAW-FABRID leave-one
 
 - **Source:** project page <https://nico-zck.github.io/zju-leaper>. Download link `http://bit.ly/zjuleaper` resolves to Google Drive file `1zzoU3Aj21V62GWS8LBm217TsE5uFeMVB`, `ZJU-Leaper.7z`, **5.8 GB** (alive on 2026-11-12).
 - **Code:** <https://github.com/nico-zck/ZJU-Leaper-Dataset> (loader in `dataset_api/zl_fabric.py`, metrics in `dataset_api/zl_eval.py`).
-- **License:** The mounted handoff’s `ZJU-Leaper/license.txt` contains CC BY-NC-SA 4.0. Its `README.md` limits use to academic purposes or research and asks for citation. The project page provides the release and source citation. Record these terms, authorized accounts and the chosen execution route. Zain’s private Kaggle upload verified the tree digest. Cite Zhang et al., IEEE Transactions on Artificial Intelligence. The mounted handoff reproduced 170,724 train, 18,968 validation and 126,596 test tiles.
+- **License:** The mounted handoff’s `ZJU-Leaper/license.txt` contains CC BY-NC-SA 4.0. Its `README.md` limits use to academic purposes or research and asks for citation. The project page provides the release and source citation. Record these terms, authorized accounts and the chosen execution route. Zain’s private Kaggle upload verified the tree digest. Cite Zhang et al., [ZJU-Leaper: A Benchmark Dataset for Fabric Defect Detection and a Comparative Study](https://doi.org/10.1109/TAI.2021.3057027), IEEE Transactions on Artificial Intelligence. The mounted handoff reproduced 170,724 train, 18,968 validation and 126,596 test tiles.
 - **Content:** 19 fabric patterns in 5 groups. Papers quote 98,777 images in total. Images are 512x512 (the official loader hard-codes 512x512 for empty masks).
 
 | Group | Patterns |
@@ -106,9 +106,9 @@ ZJU-Leaper/
   ImageSets/total.json
 ```
 
-Each JSON holds image IDs as `{"normal": {"train": [...], "test": [...]}, "defect": {"train": [...], "test": [...]}}`. LoomGuard uses **Setting 1** (normal samples only for training, test on normal plus defective with masks). The pattern, group and total JSON files map directly onto our three training regimes.
+Each JSON holds image IDs as `{"normal": {"train": [...], "test": [...]}, "defect": {"train": [...], "test": [...]}}`. LoomGuard uses **Setting 1** (normal samples only for training, test on normal plus defective with masks). The adapter derives all study regimes from the pattern JSON files.
 
-Unverified, check on download: exact image counts per pattern and split, image format, and that every defective test image has a mask.
+The verified manifest split 47,423 normal source training parents into 42,681 training and 4,742 validation parents. The official test lists contain 23,704 normal and 7,945 defective parents. All defective test parents have matching masks. The 15,761 entries in `defect/train` are excluded.
 
 Risk: Google Drive rate-limits popular large files. Use `gdown` and retry later if the quota error appears. The alternative host listed by the authors is `http://www.qaas.zju.edu.cn/zju-leaper`.
 
@@ -134,7 +134,7 @@ Unofficial mirrors exist on Hugging Face. Prefer the official download.
 - Each image gives 16 tiles of 256x256 at native resolution.
 - With about 16 training images per fabric it is a low-data test: PatchCore should cope, a trained decoder may not.
 
-Unverified, check at ingest: mask-to-image pairing (some images are reported to have more than one mask file), and tiles that are mostly black border.
+The Phase 1 download contained 106 defective images, 141 normal images and 107 masks. Two defective images had two masks each. One defective image had no mask and another had an empty mask. AITEX was excluded from the approved study under D-61.
 
 Adapter (`build_aitex`, Phase 5, not yet run on real files): finds `Defect_images`, `NODefect_images` and `Mask_images` anywhere under the root; the fabric is the trailing `_<NN>` of the file stem (an assumption, an error names the first file that does not fit); masks are paired by `<stem>_mask*` and several masks of one image are united; per fabric the 20 normal images split 12 train and 8 val; tiles with more than half of their pixels below gray level 10 are dropped from every split (pixel metrics still run over whole images).
 

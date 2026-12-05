@@ -126,7 +126,7 @@ flowchart TD
 | Dataset | Train | Val | Test | Detection unit |
 |---|---|---|---|---|
 | MVTec AD textures | 90% of official `train/good` | 10% of official `train/good` | official `test` | image |
-| RAW-FABRID | tiles of the rest of the 507 defect-free images (424 images, 11,872 tiles) | tiles of 83 images (2,324 tiles): 15% per roll, raised to the 200-tile minimum and capped at 40% per roll (roll 3 gets 5 images, 140 tiles) | official: 4,969 good and 687 defect tiles from the 202 defective images | tile |
+| RAW-FABRID | tiles of the rest of the 507 defect-free images (424 images, 11,872 tiles) | tiles of 83 images (2,324 tiles): 15% per roll, raised to the 200-tile minimum and capped at 40% per roll (roll 3 gets 5 images, 140 tiles) | 4,944 good and 712 defective high-resolution crop tiles from 202 defective parents | tile |
 | ZJU-Leaper | 90% of official `normal/train` IDs | 10% of official `normal/train` IDs | official `normal/test` and `defect/test` | image (max over its 4 tiles) |
 | AITEX | 12 of the 20 normal images per fabric (192 tiles) | the other 8 (128 tiles) | all tiles of that fabric's defective images | tile |
 
@@ -134,8 +134,9 @@ Notes:
 
 - RAW-FABRID has no defect-free image in the test pool, so detection is measured per tile. Its test-good tiles sit next to defects in the same image.
 - The 200-tile minimum and 40% cap of rule 5 are applied per fabric profile (decision A-01), so each roll or AITEX fabric gets its own validation set and one split serves both the per-fabric and the unified regime. Without the minimum the RAW-FABRID totals would be 76 images and 2,128 tiles.
-- RAW-FABRID tiles are cut by our tiler from the high-resolution images. A Phase 1 check confirms they match the official patch metadata per parent image (same number of tiles, same defect areas, same pool counts; see decision A-05).
-- ZJU-Leaper `defect/train` images are not used (official Setting 1).
+- The executed RAW-FABRID study uses high-resolution crops and their matching masks. The shipped patch benchmark has 4,969 good and 687 defective test tiles. Its labels differ at 25 corresponding tile coordinates. See [dataset verification](DATASETS.md#1-raw-fabrid-primary).
+- ZJU-Leaper follows Setting 1. Split `normal/train` by parent within each pattern before tiling. Evaluate on `normal/test` and `defect/test`. The `defect/train` list is outside this protocol. All regimes reuse these parent assignments.
+- AITEX is excluded from the approved distributed study under D-61. The table records its optional protocol.
 - AITEX and RAW-FABRID roll 3 fall under the "low-confidence calibration" flag. How badly calibration behaves with so little data is itself a result for Q5.
 - AITEX tiles that are more than half near-black border are dropped at manifest time.
 
@@ -148,7 +149,7 @@ Notes:
 | Unified | 1 bundle over all rolls (the dataset's own protocol) | 1 bundle over all 19 patterns | Q3 |
 | Held-out fabric | leave one roll out, 7 runs | per group, train without one pattern and test on it, 5 runs | Q4 |
 
-In the held-out test the model is expected to flag nearly everything. The measured size of that failure is the finding.
+The RAW-FABRID rolls looked similar overall, so leave-one-roll-out measures roll generalisation. The held-out ZJU patterns support unseen-fabric claims within their groups.
 
 Development subset: "ZJU-mini" is the first pattern of each group (5 patterns). All code is debugged on ZJU-mini before the full 19-pattern runs.
 
