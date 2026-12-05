@@ -16,6 +16,10 @@ Entry template:
 
 ---
 
+## 2026-12-05: Member A given view access to Member B's Kaggle notebooks
+
+- View-only access for Kaggle user `huzaimamalik` on `loomguard-standard-patchcore`, `loomguard-zju-full-pc`, `loomguard-zju-full-rd4ad-a` and `loomguard-zju-full-rd4ad-b`. All four stay private. A's download and verification are pending.
+
 ## 2026-12-05: PatchCore on rolls 2 to 7, sample images, host choice
 
 - **Rolls 2 to 7:** one defective test frame per roll (the first in each roll's test split), its own `patchcore_cr1` bundle, unchanged thresholds. Detected on rolls 2, 3, 5 and 6. Missed on rolls 4 (score 1.629, tau 1.801) and 7 (score 2.315, tau 2.962), although the labelled defects there are large. Predicted pixels overlap the labelled pixels on the four detected frames. Six frames are a smoke test, not an accuracy measurement. These rolls have no clean frame in the test split.
