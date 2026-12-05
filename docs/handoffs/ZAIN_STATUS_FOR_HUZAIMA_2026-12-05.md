@@ -68,22 +68,22 @@ Steps: team agrees to the release; create the model repository; upload the seven
 
 ## 6. What is left in the project
 
-| Task | Suggested owner | Depends on |
-|---|---|---|
-| Decide section 5, points 3 and 4 | all three | your list of affected bundles |
-| Recalibrate and re-evaluate affected RD4AD profiles | whoever holds the data and bundles | that decision |
-| Merge PR #2 (it edits the progress log and may now conflict) | you | |
-| Commit the final result files to `results/`, redacted | you | the corrections |
-| Review the calibration and report drafts | all three | |
-| Final report: problem, methods, datasets, protocol, results, failure analysis, limits | all three | final numbers |
-| README: setup, how to reproduce each table, licences and citations | to agree | |
-| One teammate reproduces one MVTec and one RAW-FABRID row from the README | someone who did not write the code | README |
-| Test Reverse Distillation in the app | me | your seven RAW-FABRID RD4AD bundles and the CPU fix |
-| App against `evaluate.py`, and the real demo roll grade | whoever has the dataset | |
-| Deploy the app | me | team release approval |
-| Tick acceptance criteria in the implementation plan | all three | the above |
-| Phase 7 stretch goals | decide whether to skip | |
-| Final test suite run and one end-to-end reproduction on the training PC | you | everything else |
+| Task | Depends on |
+|---|---|
+| Decide section 5, points 3 and 4 | your list of affected bundles |
+| Recalibrate and re-evaluate affected RD4AD profiles | that decision |
+| Merge PR #2 (it edits the progress log and may now conflict) | |
+| Commit the final result files to `results/`, redacted | the corrections |
+| Review the calibration and report drafts | |
+| Final report: problem, methods, datasets, protocol, results, failure analysis, limits | final numbers |
+| README: setup, how to reproduce each table, licences and citations | |
+| One teammate reproduces one MVTec and one RAW-FABRID row from the README | README |
+| Test Reverse Distillation in the app | your seven RAW-FABRID RD4AD bundles and the CPU fix |
+| App against `evaluate.py`, and the real demo roll grade | |
+| Deploy the app | team release approval |
+| Tick acceptance criteria in the implementation plan | the above |
+| Phase 7 stretch goals | |
+| Final test suite run and one end-to-end reproduction on the training PC | everything else |
 
 ## 7. Questions for you
 
