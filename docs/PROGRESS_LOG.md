@@ -16,6 +16,12 @@ Entry template:
 
 ---
 
+## 2026-12-06: Local demo planned on Member C's laptop; notebook access
+
+- The final demo is planned on Member C's laptop, run locally (D-67). Member A is currently unavailable; A's models (RAW-FABRID RD4AD) still have to reach C.
+- View-only access for Kaggle user `hamzaatif900` on `loomguard-standard-patchcore`, `loomguard-zju-full-pc`, `loomguard-zju-full-rd4ad-a`, `loomguard-zju-full-rd4ad-b` and `loomguard-zju-mini`. All five stay private. Each share dialog was checked after saving.
+- A demo roll of six selected `Rollo1A` frames (including a clean frame and a known miss) was packaged for C outside Git.
+
 ## 2026-12-05: Team agreement on the FP16 pilot (D-66); CPU loading fix on a branch
 
 - **Reported by Member A, not verified here:** 26 of 71 RD4AD bundles contain 4,490 positive infinities across 51 tensors. Affected: 14 of A's RAW-FABRID bundles, 3 of B's (ZJU-mini pattern1, full-ZJU pattern7 and pattern19), 9 of C's. All 171 pairs and the 28 earlier full-ZJU pairs are verified by A.
