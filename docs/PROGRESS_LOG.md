@@ -16,6 +16,10 @@ Entry template:
 
 ---
 
+## 2026-12-05: Clean-clone install check passed
+
+- Fresh clone of `main` at `fc4427f` and a new virtual environment on the CPU laptop, no dataset. CPU `torch` and `torchvision`, then `pip install -e ".[dev,app]"`. The app started headless and answered its health check; `tests/test_app.py` passed (28 tests), which renders the pages. The environment was 1.5 GB and was removed afterwards.
+
 ## 2026-12-05: Member A given view access to Member B's Kaggle notebooks
 
 - View-only access for Kaggle user `huzaimamalik` on `loomguard-standard-patchcore`, `loomguard-zju-full-pc`, `loomguard-zju-full-rd4ad-a` and `loomguard-zju-full-rd4ad-b`. All four stay private. A's download and verification are pending.

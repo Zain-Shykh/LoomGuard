@@ -206,7 +206,7 @@ Zain (Member B) led the design and initial implementation. Hamza (Member C) acqu
 
 **Acceptance criteria.**
 
-- [ ] From a clean clone, `pip install` and `streamlit run app/streamlit_app.py` work on a CPU-only machine with no dataset. (The `app` extra is declared, the app starts headless and every page renders with no dataset and no bundle; the fresh-clone install is runbook step 1.)
+- [x] From a clean clone, `pip install` and `streamlit run app/streamlit_app.py` work on a CPU-only machine with no dataset. (Fresh clone and virtual environment on the laptop, 2026-12-05; [progress log](PROGRESS_LOG.md).)
 - [ ] A 1792x1024 image is processed in under 10 seconds on the laptop CPU with the PatchCore 1 percent bundle. Measured time recorded. **Not achieved; target dropped by D-64 (2026-12-04):** about 22 to 45 s measured on the i3-1215U laptop. Box left unticked.
 - [ ] The app's heatmap and defect list for a sample image equal the output of `scripts/evaluate.py` for the same image and bundle. (Equal on a synthetic bundle fitted by `fit.py`, `test_inspect_sample_reports_time_and_matches_evaluate`; a real sample is runbook step 3.)
 - [x] A non-image file, an oversized file and a corrupt image each produce a clear error message and no crash. (`test_read_image_rejects`, `test_upload_errors_in_app`)
