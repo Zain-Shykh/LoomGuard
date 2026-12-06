@@ -8,7 +8,12 @@
 :root { color-scheme: light; }
 html, body { background: var(--mist); min-height: 100%; }
 .stApp { min-height: 100vh; color: var(--text); background: linear-gradient(180deg, #FFFFFF 0, var(--paper) 420px, var(--mist) 100%) fixed; }
-[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none; }
+/* keep only the button that reopens the sidebar; hide Deploy, the menu and the bar itself */
+[data-testid="stDecoration"], [data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"] { display: none !important; }
+[data-testid="stHeader"] { background: transparent !important; height: 0; min-height: 0; pointer-events: none; }
+[data-testid="stExpandSidebarButton"] { pointer-events: auto; position: fixed; top: .6rem; left: .6rem; z-index: 1000000; background: var(--linen);
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); color: var(--ink); }
+[data-testid="stExpandSidebarButton"]:focus-visible { outline: 3px solid var(--slate); outline-offset: 2px; }
 [data-testid="stMainBlockContainer"], .block-container { padding: 0 0 3rem !important; max-width: none !important; }
 [data-testid="stMainBlockContainer"] > div > [data-testid="stVerticalBlock"], .block-container > div > [data-testid="stVerticalBlock"] { gap: 1.1rem; }
 
