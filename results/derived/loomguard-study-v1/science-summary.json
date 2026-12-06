@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "historical_profiles": 171,
+  "corrected_profiles": 71,
+  "mixed_profiles": 171,
+  "intentionally_inactive_profiles": [
+    "results/aitex/per_fabric/patchcore/fabric00.json",
+    "results/aitex/per_fabric/patchcore/fabric01.json",
+    "results/aitex/per_fabric/patchcore/fabric02.json",
+    "results/aitex/per_fabric/patchcore/fabric03.json",
+    "results/aitex/per_fabric/patchcore/fabric04.json",
+    "results/aitex/per_fabric/patchcore/fabric05.json",
+    "results/aitex/per_fabric/patchcore/fabric06.json",
+    "results/aitex/per_fabric/rd4ad/fabric00.json",
+    "results/aitex/per_fabric/rd4ad/fabric01.json",
+    "results/aitex/per_fabric/rd4ad/fabric02.json",
+    "results/aitex/per_fabric/rd4ad/fabric03.json",
+    "results/aitex/per_fabric/rd4ad/fabric04.json",
+    "results/aitex/per_fabric/rd4ad/fabric05.json",
+    "results/aitex/per_fabric/rd4ad/fabric06.json"
+  ],
+  "execution_ownership": {
+    "A": 67,
+    "B": 93,
+    "C": 11
+  },
+  "historical_check_exit_codes": {
+    "integration": 1,
+    "summarize-check": 1,
+    "summarize-generation": 0
+  },
+  "correction_terminal": {
+    "state": "finished_with_review",
+    "exit_code": 1,
+    "started_at_pkt": "2026-12-05T21:10:57+05:00",
+    "completed_at_pkt": "2026-12-06T02:54:43+05:00",
+    "launch_to_completion_seconds": 20626,
+    "methodology_passed": 65,
+    "review_required": 6,
+    "failed": 0,
+    "remaining": 0,
+    "pilot_reused": 2,
+    "additional_serialized_model_evaluations": 69
+  },
+  "calibration_correction_protocol": "rd4ad-serialized-calibration-matrix-v1",
+  "source_revision": "67fb7f6ca2dec0365b63a7454ffb57b3138b6875",
+  "correction_effects": {
+    "all": {
+      "profiles": 71,
+      "threshold_increased": 38,
+      "threshold_decreased": 33,
+      "profiles_with_tile_flips": 24,
+      "profiles_with_mask_changes": 66,
+      "profiles_with_component_count_changes": 31,
+      "tile_flips": 8113,
+      "normal_to_anomalous": 6883,
+      "anomalous_to_normal": 1230,
+      "dice_increased": 26,
+      "dice_decreased": 34,
+      "iou_increased": 26,
+      "iou_decreased": 34,
+      "review_required": 6,
+      "low_confidence": 27,
+      "median_abs_relative_threshold_change_percent": 0.024928127155422357
+    },
+    "by_dataset": {
+      "mvtec": {
+        "profiles": 5,
+        "threshold_increased": 2,
+        "threshold_decreased": 3,
+        "profiles_with_tile_flips": 0,
+        "profiles_with_mask_changes": 5,
+        "profiles_with_component_count_changes": 1,
+        "tile_flips": 0,
+        "normal_to_anomalous": 0,
+        "anomalous_to_normal": 0,
+        "dice_increased": 3,
+        "dice_decreased": 2,
+        "iou_increased": 3,
+        "iou_decreased": 2,
+        "review_required": 0,
+        "low_confidence": 5,
+        "median_abs_relative_threshold_change_percent": 0.024928127155422357
+      },
+      "raw_fabrid": {
+        "profiles": 31,
+        "threshold_increased": 19,
+        "threshold_decreased": 12,
+        "profiles_with_tile_flips": 12,
+        "profiles_with_mask_changes": 29,
+        "profiles_with_component_count_changes": 13,
+        "tile_flips": 1803,
+        "normal_to_anomalous": 731,
+        "anomalous_to_normal": 1072,
+        "dice_increased": 13,
+        "dice_decreased": 16,
+        "iou_increased": 13,
+        "iou_decreased": 16,
+        "review_required": 0,
+        "low_confidence": 16,
+        "median_abs_relative_threshold_change_percent": 0.024951274398109353
+      },
+      "zju_leaper": {
+        "profiles": 35,
+        "threshold_increased": 17,
+        "threshold_decreased": 18,
+        "profiles_with_tile_flips": 12,
+        "profiles_with_mask_changes": 32,
+        "profiles_with_component_count_changes": 17,
+        "tile_flips": 6310,
+        "normal_to_anomalous": 6152,
+        "anomalous_to_normal": 158,
+        "dice_increased": 10,
+        "dice_decreased": 16,
+        "iou_increased": 10,
+        "iou_decreased": 16,
+        "review_required": 6,
+        "low_confidence": 6,
+        "median_abs_relative_threshold_change_percent": 0.01921831685335779
+      }
+    },
+    "by_numerical_status": {
+      "nonfinite saved state": {
+        "profiles": 26,
+        "threshold_increased": 15,
+        "threshold_decreased": 11,
+        "profiles_with_tile_flips": 20,
+        "profiles_with_mask_changes": 25,
+        "profiles_with_component_count_changes": 22,
+        "tile_flips": 8109,
+        "normal_to_anomalous": 6882,
+        "anomalous_to_normal": 1227,
+        "dice_increased": 10,
+        "dice_decreased": 13,
+        "iou_increased": 10,
+        "iou_decreased": 13,
+        "review_required": 3,
+        "low_confidence": 4,
+        "median_abs_relative_threshold_change_percent": 2.6771785412340803
+      },
+      "saved tensors finite": {
+        "profiles": 45,
+        "threshold_increased": 23,
+        "threshold_decreased": 22,
+        "profiles_with_tile_flips": 4,
+        "profiles_with_mask_changes": 41,
+        "profiles_with_component_count_changes": 9,
+        "tile_flips": 4,
+        "normal_to_anomalous": 1,
+        "anomalous_to_normal": 3,
+        "dice_increased": 16,
+        "dice_decreased": 21,
+        "iou_increased": 16,
+        "iou_decreased": 21,
+        "review_required": 3,
+        "low_confidence": 23,
+        "median_abs_relative_threshold_change_percent": 0.009272341698640907
+      }
+    }
+  },
+  "grading": {
+    "evaluated_roll_entries": 49,
+    "local_original_matches": 46,
+    "local_corrected_matches": 47
+  },
+  "numerical": {
+    "finite_rd4ad_models": 45,
+    "flagged_rd4ad_models": 26,
+    "tensors": 51,
+    "positive_infinities": 4490
+  },
+  "raw_fabrid_unified_false_alarm_acceptance": {
+    "min_per_1000": 5,
+    "max_per_1000": 20,
+    "met_by_either_historical_headline": false
+  }
+}
