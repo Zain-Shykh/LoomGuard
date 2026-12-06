@@ -1,0 +1,55 @@
+{
+  "release": "loomguard-study-v1",
+  "schema_version": 1,
+  "source_revision": "67fb7f6ca2dec0365b63a7454ffb57b3138b6875",
+  "files": {
+    "README.md": {
+      "sha256": "8ac51446578a4d278ff827cba05001b8bf0c088bac60a9a9c9e0d1cfbde00894",
+      "bytes": 6342
+    },
+    "corrected-rd4ad.jsonl": {
+      "sha256": "63e46decf92981d548754d7b7102c99e0ca568de423ff79b889f6bea9bb89263",
+      "bytes": 435340
+    },
+    "final-comparative.jsonl": {
+      "sha256": "4d04505fac8d4c565f2ac8ed314b103611aa462a8ea35494d755e3606f0bebd5",
+      "bytes": 236766
+    },
+    "grading.csv": {
+      "sha256": "0857f1fca10a69d5998a29b39a45381ac40a54a16ba9ede0586c6cd02f93f013",
+      "bytes": 7450
+    },
+    "historical-discrepancies.json": {
+      "sha256": "a0cc203366d7d14495a1f2ca96335d10f4c2d1921f2ad4d56a2633bc7320159b",
+      "bytes": 13681
+    },
+    "historical-original.jsonl": {
+      "sha256": "391d66cc80bb6aae1fedc5e3e42c3e5a37b831b24a3c6cc0fcfe3dea1598425f",
+      "bytes": 355823
+    },
+    "matched-headlines.csv": {
+      "sha256": "9e52debb7e661a5125604fa74400b472327c4ded1c2c29b1f339eea71e8a08be",
+      "bytes": 6784
+    },
+    "numerical-warnings.json": {
+      "sha256": "1cdbdbff284a732f24abe898c64be178c0e68a9e1ccedbb0a19eb93a46b526e2",
+      "bytes": 11956
+    },
+    "operating-point-effects.png": {
+      "sha256": "3eb7ccc16c8f72789b1afbbf210272c4a1d7af78cee90109f469187bf39b100a",
+      "bytes": 79394
+    },
+    "paired-ablations.csv": {
+      "sha256": "ff694a9582672ac2100e75f7ebb7f5e93274413a987939971c225b43836ae5d7",
+      "bytes": 3774
+    },
+    "release.py": {
+      "sha256": "90e2723f821b3ff6f2d6e416bc7dc699bee60600e4937c6ef1ebac7841b165a5",
+      "bytes": 52538
+    },
+    "science-summary.json": {
+      "sha256": "635f49ba3657527759e001d2d1f55e6795dbb6a126b7577f8b2953edfd844b21",
+      "bytes": 5776
+    }
+  }
+}

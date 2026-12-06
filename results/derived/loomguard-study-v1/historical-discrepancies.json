@@ -1,0 +1,455 @@
+[
+  {
+    "profile": "results/zju_leaper/held_out/rd4ad/pattern15_held_out.json",
+    "numerical_status": "nonfinite saved state",
+    "fields": [
+      {
+        "field": "image_ap",
+        "historical": 0.451318433111357,
+        "reproduced": 0.45120673125994903,
+        "delta": -0.00011170185140796374,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 353,
+          "negative": 1178,
+          "exact_cross_label_adjacent_ties": 0,
+          "cross_label_adjacent_score_gaps_le_1e_5": 60,
+          "causal_threshold_delta": 0.0
+        }
+      }
+    ],
+    "historical_environment": "kaggle-t4",
+    "local_environment": "local-rtx-5060-ti",
+    "original_threshold": 0.2723013460636139,
+    "corrected_threshold": 0.29491984844207764,
+    "local_original_threshold_tile_counts": {
+      "tp": 768,
+      "fp": 5355,
+      "tn": 1,
+      "fn": 0,
+      "positive": 768,
+      "negative": 5356,
+      "predicted": 6123,
+      "count": 6124,
+      "recall": 1.0,
+      "precision": 0.12542871141597256,
+      "f1": 0.22289943404440574,
+      "specificity": 0.00018670649738610905,
+      "false_alarms_per_1000": 999.8132935026139
+    },
+    "local_corrected_threshold_tile_counts": {
+      "tp": 768,
+      "fp": 5301,
+      "tn": 55,
+      "fn": 0,
+      "positive": 768,
+      "negative": 5356,
+      "predicted": 6069,
+      "count": 6124,
+      "recall": 1.0,
+      "precision": 0.12654473554127532,
+      "f1": 0.22465993856954805,
+      "specificity": 0.010268857356235997,
+      "false_alarms_per_1000": 989.731142643764
+    },
+    "matching_model_and_split_fingerprints": true,
+    "matching_test_population": true,
+    "historical_per_example_scores_available": false,
+    "cause": "unresolved",
+    "local_normal_boundary_margins": {}
+  },
+  {
+    "profile": "results/zju_leaper/per_fabric/rd4ad/pattern13.json",
+    "numerical_status": "saved tensors finite",
+    "fields": [
+      {
+        "field": "false_alarms_per_1000",
+        "historical": 23.44007923407065,
+        "reproduced": 23.605150214592275,
+        "delta": 0.16507098052162306,
+        "tolerance": 0.0
+      },
+      {
+        "field": "false_positive_tiles",
+        "historical": 142,
+        "reproduced": 143,
+        "delta": 1,
+        "tolerance": 0.0
+      },
+      {
+        "field": "tile_precision",
+        "historical": 0.8238213399503722,
+        "reproduced": 0.8228004956629492,
+        "delta": -0.001020844287422995,
+        "tolerance": 0.0
+      }
+    ],
+    "historical_environment": "kaggle-t4",
+    "local_environment": "local-rtx-5060-ti",
+    "original_threshold": 0.29102906584739685,
+    "corrected_threshold": 0.2910788655281067,
+    "local_original_threshold_tile_counts": {
+      "tp": 664,
+      "fp": 143,
+      "tn": 5915,
+      "fn": 298,
+      "positive": 962,
+      "negative": 6058,
+      "predicted": 807,
+      "count": 7020,
+      "recall": 0.6902286902286903,
+      "precision": 0.8228004956629492,
+      "f1": 0.7507066139061617,
+      "specificity": 0.9763948497854077,
+      "false_alarms_per_1000": 23.605150214592275
+    },
+    "local_corrected_threshold_tile_counts": {
+      "tp": 664,
+      "fp": 142,
+      "tn": 5916,
+      "fn": 298,
+      "positive": 962,
+      "negative": 6058,
+      "predicted": 806,
+      "count": 7020,
+      "recall": 0.6902286902286903,
+      "precision": 0.8238213399503722,
+      "f1": 0.751131221719457,
+      "specificity": 0.9765599207659293,
+      "false_alarms_per_1000": 23.44007923407065
+    },
+    "matching_model_and_split_fingerprints": true,
+    "matching_test_population": true,
+    "historical_per_example_scores_available": false,
+    "cause": "unresolved",
+    "local_normal_boundary_margins": {
+      "nearest_normal_below_or_equal": {
+        "peak_minus_tau": -0.00023812055587768555
+      },
+      "nearest_normal_above": {
+        "peak_minus_tau": 3.6150217056274414e-05
+      }
+    }
+  },
+  {
+    "profile": "results/zju_leaper/per_fabric/rd4ad/pattern15.json",
+    "numerical_status": "saved tensors finite",
+    "fields": [
+      {
+        "field": "false_alarms_per_1000",
+        "historical": 6.908140403286034,
+        "reproduced": 6.721433905899925,
+        "delta": -0.18670649738610923,
+        "tolerance": 0.0
+      },
+      {
+        "field": "false_positive_tiles",
+        "historical": 37,
+        "reproduced": 36,
+        "delta": -1,
+        "tolerance": 0.0
+      },
+      {
+        "field": "tile_precision",
+        "historical": 0.8806451612903226,
+        "reproduced": 0.883495145631068,
+        "delta": 0.0028499843407454595,
+        "tolerance": 0.0
+      }
+    ],
+    "historical_environment": "kaggle-t4-reported",
+    "local_environment": "local-rtx-5060-ti",
+    "original_threshold": 0.32642197608947754,
+    "corrected_threshold": 0.3265503942966461,
+    "local_original_threshold_tile_counts": {
+      "tp": 273,
+      "fp": 36,
+      "tn": 5320,
+      "fn": 495,
+      "positive": 768,
+      "negative": 5356,
+      "predicted": 309,
+      "count": 6124,
+      "recall": 0.35546875,
+      "precision": 0.883495145631068,
+      "f1": 0.5069637883008357,
+      "specificity": 0.9932785660941,
+      "false_alarms_per_1000": 6.721433905899925
+    },
+    "local_corrected_threshold_tile_counts": {
+      "tp": 273,
+      "fp": 36,
+      "tn": 5320,
+      "fn": 495,
+      "positive": 768,
+      "negative": 5356,
+      "predicted": 309,
+      "count": 6124,
+      "recall": 0.35546875,
+      "precision": 0.883495145631068,
+      "f1": 0.5069637883008357,
+      "specificity": 0.9932785660941,
+      "false_alarms_per_1000": 6.721433905899925
+    },
+    "matching_model_and_split_fingerprints": true,
+    "matching_test_population": true,
+    "historical_per_example_scores_available": false,
+    "cause": "unresolved",
+    "local_normal_boundary_margins": {
+      "nearest_normal_below_or_equal": {
+        "peak_minus_tau": -3.388524055480957e-05
+      },
+      "nearest_normal_above": {
+        "peak_minus_tau": 0.0005998015403747559
+      }
+    }
+  },
+  {
+    "profile": "results/zju_leaper/per_fabric/rd4ad/pattern4.json",
+    "numerical_status": "saved tensors finite",
+    "fields": [
+      {
+        "field": "false_alarms_per_1000",
+        "historical": 9.702457956015524,
+        "reproduced": 9.486847779215179,
+        "delta": -0.2156101768003449,
+        "tolerance": 0.0
+      },
+      {
+        "field": "false_positive_tiles",
+        "historical": 45,
+        "reproduced": 44,
+        "delta": -1,
+        "tolerance": 0.0
+      },
+      {
+        "field": "tile_precision",
+        "historical": 0.9359886201991465,
+        "reproduced": 0.9373219373219374,
+        "delta": 0.0013333171227908336,
+        "tolerance": 0.0
+      }
+    ],
+    "historical_environment": "kaggle-t4",
+    "local_environment": "local-rtx-5060-ti",
+    "original_threshold": 0.2844499945640564,
+    "corrected_threshold": 0.28455638885498047,
+    "local_original_threshold_tile_counts": {
+      "tp": 658,
+      "fp": 44,
+      "tn": 4594,
+      "fn": 212,
+      "positive": 870,
+      "negative": 4638,
+      "predicted": 702,
+      "count": 5508,
+      "recall": 0.7563218390804598,
+      "precision": 0.9373219373219374,
+      "f1": 0.8371501272264631,
+      "specificity": 0.9905131522207848,
+      "false_alarms_per_1000": 9.486847779215179
+    },
+    "local_corrected_threshold_tile_counts": {
+      "tp": 658,
+      "fp": 43,
+      "tn": 4595,
+      "fn": 212,
+      "positive": 870,
+      "negative": 4638,
+      "predicted": 701,
+      "count": 5508,
+      "recall": 0.7563218390804598,
+      "precision": 0.9386590584878745,
+      "f1": 0.8376830044557607,
+      "specificity": 0.9907287623975851,
+      "false_alarms_per_1000": 9.271237602414834
+    },
+    "matching_model_and_split_fingerprints": true,
+    "matching_test_population": true,
+    "historical_per_example_scores_available": false,
+    "cause": "unresolved",
+    "local_normal_boundary_margins": {
+      "nearest_normal_below_or_equal": {
+        "peak_minus_tau": -8.07642936706543e-06
+      },
+      "nearest_normal_above": {
+        "peak_minus_tau": 9.375810623168945e-05
+      }
+    }
+  },
+  {
+    "profile": "results/zju_leaper/per_group/rd4ad/group4.json",
+    "numerical_status": "nonfinite saved state",
+    "fields": [
+      {
+        "field": "by_fabric.pattern15.image_ap",
+        "historical": 0.6411666285257719,
+        "reproduced": 0.64104804439614,
+        "delta": -0.00011858412963183795,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 353,
+          "negative": 1178,
+          "exact_cross_label_adjacent_ties": 2,
+          "cross_label_adjacent_score_gaps_le_1e_5": 37,
+          "causal_threshold_delta": 0.0
+        }
+      }
+    ],
+    "historical_environment": "kaggle-t4",
+    "local_environment": "local-rtx-5060-ti",
+    "original_threshold": 1.1719141006469727,
+    "corrected_threshold": 1.1775041818618774,
+    "local_original_threshold_tile_counts": {
+      "tp": 12,
+      "fp": 156,
+      "tn": 17150,
+      "fn": 2594,
+      "positive": 2606,
+      "negative": 17306,
+      "predicted": 168,
+      "count": 19912,
+      "recall": 0.004604758250191865,
+      "precision": 0.07142857142857142,
+      "f1": 0.008651766402307137,
+      "specificity": 0.9909857852767826,
+      "false_alarms_per_1000": 9.014214723217382
+    },
+    "local_corrected_threshold_tile_counts": {
+      "tp": 12,
+      "fp": 150,
+      "tn": 17156,
+      "fn": 2594,
+      "positive": 2606,
+      "negative": 17306,
+      "predicted": 162,
+      "count": 19912,
+      "recall": 0.004604758250191865,
+      "precision": 0.07407407407407407,
+      "f1": 0.008670520231213872,
+      "specificity": 0.9913324858430602,
+      "false_alarms_per_1000": 8.66751415693979
+    },
+    "matching_model_and_split_fingerprints": true,
+    "matching_test_population": true,
+    "historical_per_example_scores_available": false,
+    "cause": "unresolved",
+    "local_normal_boundary_margins": {}
+  },
+  {
+    "profile": "results/zju_leaper/unified/rd4ad/unified.json",
+    "numerical_status": "nonfinite saved state",
+    "fields": [
+      {
+        "field": "by_fabric.pattern11.image_auroc",
+        "historical": 0.6128311392816512,
+        "reproduced": 0.6129487541379044,
+        "delta": 0.00011761485625316759,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 399,
+          "negative": 1172,
+          "exact_cross_label_adjacent_ties": 0,
+          "cross_label_adjacent_score_gaps_le_1e_5": 76,
+          "causal_threshold_delta": 0.0,
+          "net_pair_ordering_equivalent_change": 54.99999999995625
+        }
+      },
+      {
+        "field": "by_fabric.pattern15.image_ap",
+        "historical": 0.44847995391451945,
+        "reproduced": 0.44837186751531455,
+        "delta": -0.0001080863992048986,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 353,
+          "negative": 1178,
+          "exact_cross_label_adjacent_ties": 0,
+          "cross_label_adjacent_score_gaps_le_1e_5": 72,
+          "causal_threshold_delta": 0.0
+        }
+      },
+      {
+        "field": "by_fabric.pattern5.image_ap",
+        "historical": 0.7271527950761598,
+        "reproduced": 0.7272710249966838,
+        "delta": 0.0001182299205240156,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 464,
+          "negative": 1368,
+          "exact_cross_label_adjacent_ties": 0,
+          "cross_label_adjacent_score_gaps_le_1e_5": 65,
+          "causal_threshold_delta": 0.0
+        }
+      },
+      {
+        "field": "by_fabric.pattern8.image_ap",
+        "historical": 0.49061583482483206,
+        "reproduced": 0.49048606745497364,
+        "delta": -0.00012976736985842452,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 471,
+          "negative": 1406,
+          "exact_cross_label_adjacent_ties": 0,
+          "cross_label_adjacent_score_gaps_le_1e_5": 97,
+          "causal_threshold_delta": 0.0
+        }
+      },
+      {
+        "field": "by_fabric.pattern8.tile_ap",
+        "historical": 0.36889794289997463,
+        "reproduced": 0.3687841216055984,
+        "delta": -0.00011382129437620403,
+        "tolerance": 0.0001,
+        "local_rank_sensitivity": {
+          "positive": 845,
+          "negative": 6663,
+          "exact_cross_label_adjacent_ties": 0,
+          "cross_label_adjacent_score_gaps_le_1e_5": 529,
+          "causal_threshold_delta": 0.0
+        }
+      }
+    ],
+    "historical_environment": "kaggle-t4",
+    "local_environment": "local-rtx-5060-ti",
+    "original_threshold": 2.025753974914551,
+    "corrected_threshold": 0.39900124073028564,
+    "local_original_threshold_tile_counts": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 110307,
+      "fn": 16289,
+      "positive": 16289,
+      "negative": 110307,
+      "predicted": 0,
+      "count": 126596,
+      "recall": 0.0,
+      "precision": null,
+      "f1": 0.0,
+      "specificity": 1.0,
+      "false_alarms_per_1000": 0.0
+    },
+    "local_corrected_threshold_tile_counts": {
+      "tp": 930,
+      "fp": 1140,
+      "tn": 109167,
+      "fn": 15359,
+      "positive": 16289,
+      "negative": 110307,
+      "predicted": 2070,
+      "count": 126596,
+      "recall": 0.05709374424458223,
+      "precision": 0.4492753623188406,
+      "f1": 0.10131270766381612,
+      "specificity": 0.9896652071038102,
+      "false_alarms_per_1000": 10.334792896189725
+    },
+    "matching_model_and_split_fingerprints": true,
+    "matching_test_population": true,
+    "historical_per_example_scores_available": false,
+    "cause": "unresolved",
+    "local_normal_boundary_margins": {}
+  }
+]

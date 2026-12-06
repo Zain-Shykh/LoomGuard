@@ -73,8 +73,8 @@ The full list is in [docs/DECISIONS.md](docs/DECISIONS.md). The ones that answer
 | Topic | Decision |
 |---|---|
 | Front end | Streamlit (course requirement) |
-| Deployment | Hugging Face Spaces, free CPU tier |
-| Model bundles | Hugging Face Hub model repository. GitHub rejects files over 100 MB and a Reverse Distillation student is 168 MB. |
+| Demo | Local team laptop or PC under D-67 |
+| Demo bundles | Privately staged on the demo computer under D-67. |
 | Grade cut-offs | A up to 20, B up to 40, C up to 60 points per 100 square yards, Reject above |
 | Lusitano dataset | Dropped |
 
@@ -96,6 +96,10 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -e ".[dev,app]"   # app = Streamlit (Phase 6, needed by tests/test_app.py); the training PC can use ".[dev]"
 pytest
 ```
+
+## Final scientific results
+
+The [Member A report](docs/REPORT_MEMBER_A.md) covers RD4AD, integration, the serialized-model calibration correction and comparative findings. The [derived results](results/derived/loomguard-study-v1/README.md) include the historical, corrected and mixed-protocol views and a data-only validation command. [D-68](docs/SCIENTIFIC_DISPOSITION.md) records the approved limitations. The local demo follows D-67.
 
 ## Running the app (CPU, no dataset)
 

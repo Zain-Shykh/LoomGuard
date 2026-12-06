@@ -1,0 +1,464 @@
+[
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo1A_held_out.json",
+    "original_model_sha256": "2c8cc4b136ebfad58ba2f6e21ddda2f124887dd88c17b06d6e3603b20b6a1d52",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 270,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 63,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d2.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo2A_held_out.json",
+    "original_model_sha256": "683544a79f71b19e792e0418fd281bd4d1ae562c286c132a55fb298647968531",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 28,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 31,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo3A_held_out.json",
+    "original_model_sha256": "7567e745b577cd0fb6a60cbab8575357c677f56657a49a131a3b02a40ffba0cc",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 290,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 48,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo4A_held_out.json",
+    "original_model_sha256": "0f4b79ef69c3fe3196523770d64c9bcd1ab900d5ee7789cd50d5b3384ecc320f",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 30,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 46,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo5A_held_out.json",
+    "original_model_sha256": "33efcd49c8de9b09d85124872c8f19cf2dd7bdaa9558f9060035af4d09a76b5f",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 209,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 16,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo6A_held_out.json",
+    "original_model_sha256": "9af6a3ac9ab8c17fd41f65883b36b1364a0aa30c5a3414f3b34a342a5d524eb4",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 367,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.2.body.4.running_var",
+        "nan": 0,
+        "posinf": 5,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 65,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/held_out/rd4ad/Rollo7A_held_out.json",
+    "original_model_sha256": "0165e87e043a49fc7aaab5607e721d16285a7754d6ec8bbdab93b84102ee8070",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 29,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 11,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d2.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/per_fabric/rd4ad/Rollo1A.json",
+    "original_model_sha256": "f5d43fa63003a3b80a61a473e8af1982c59cd7e9bdb4a2dd9480f992be9444de",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/per_fabric/rd4ad/Rollo2A.json",
+    "original_model_sha256": "5b8603f1d2989d360edf6c06ca5deb4775527a78c1c5bcabd09de43d695d6a66",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/per_fabric/rd4ad_ov32/Rollo1A.json",
+    "original_model_sha256": "f5d43fa63003a3b80a61a473e8af1982c59cd7e9bdb4a2dd9480f992be9444de",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/per_fabric/rd4ad_ov32/Rollo2A.json",
+    "original_model_sha256": "5b8603f1d2989d360edf6c06ca5deb4775527a78c1c5bcabd09de43d695d6a66",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/unified/rd4ad_s0/unified.json",
+    "original_model_sha256": "6354c789cd45643206727524fb30c237e0b7009bc328b2819734c88907b4ba3f",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 597,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.2.body.4.running_var",
+        "nan": 0,
+        "posinf": 539,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 43,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/unified/rd4ad_s1/unified.json",
+    "original_model_sha256": "bc36076b9d1b4cf65fbc1806a9b627487c88e988530c850c0f3837367325aebf",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 311,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.2.body.4.running_var",
+        "nan": 0,
+        "posinf": 425,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 67,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/raw_fabrid/unified/rd4ad_s2/unified.json",
+    "original_model_sha256": "ac18c0b5ea140bd1479c77634ab15a9093ec0a41bfd5828b420591c3b38c38f8",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 320,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.2.body.4.running_var",
+        "nan": 0,
+        "posinf": 110,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 4,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d2.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/held_out/rd4ad/pattern12_held_out.json",
+    "original_model_sha256": "806e3b9a6984450ad5ef1f8da3b7e064ea206c1bca60fe05415af1e7b95e0dd6",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 2,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 15,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/held_out/rd4ad/pattern15_held_out.json",
+    "original_model_sha256": "45fe135251e551ebb7fc9338d0a0a22305e8c3b8e7c840d1722f2d9234c22af9",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 24,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/held_out/rd4ad/pattern19_held_out.json",
+    "original_model_sha256": "ea9c3a6b49f86433126b0a8cc114e4121922c5ef67013b597324dbffeb1104ad",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 238,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 2,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/held_out/rd4ad/pattern3_held_out.json",
+    "original_model_sha256": "01ac586b2b036c85753db50801dd9b7150377aee905334b6680a2e35e3119510",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 6,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/held_out/rd4ad/pattern7_held_out.json",
+    "original_model_sha256": "818c09bc73b1a84a15bd35506ef6d5dfd98484998a7eee9d248d4bf996397f25",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 4,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/per_fabric/rd4ad/pattern1.json",
+    "original_model_sha256": "2da8b921c91a67944eceb8f5d1d864a45dd3fd5ea79f69ab3b9068ffad6df514",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/per_fabric/rd4ad/pattern19.json",
+    "original_model_sha256": "58752cf2a9314444f4d3c9ae9be791f33cddd1766185c78da477aa279f50485e",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.2.body.4.running_var",
+        "nan": 0,
+        "posinf": 7,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/per_fabric/rd4ad/pattern7.json",
+    "original_model_sha256": "69d272c1ab180f0ff06e99b0ec741e82642745ee626c726c2078a75b428e2b48",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 2,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/per_group/rd4ad/group2.json",
+    "original_model_sha256": "cdd3de6309e0bf08de2eca4a3aa817bbf8300c4f6ddec54816ab5024a8dca808",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 3,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 8,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/per_group/rd4ad/group3.json",
+    "original_model_sha256": "a852aa2cdb9e277b9a6759ac38892943c095b1d7001c423afc33847950513e57",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 5,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 8,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/per_group/rd4ad/group4.json",
+    "original_model_sha256": "b13773dedcea884a1f890089d90ccc4c5bd558a64262ad1c95623b204e2eb6c5",
+    "tensors": [
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 18,
+        "neginf": 0
+      }
+    ]
+  },
+  {
+    "profile": "results/zju_leaper/unified/rd4ad/unified.json",
+    "original_model_sha256": "f5997f32cffef6f4aa7d945dae4fa7c48ffbbea8a37b193654d07d87764a4fd0",
+    "tensors": [
+      {
+        "tensor": "bottleneck.embed.0.body.4.running_var",
+        "nan": 0,
+        "posinf": 3,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.1.body.1.running_var",
+        "nan": 0,
+        "posinf": 130,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.1.body.4.running_var",
+        "nan": 0,
+        "posinf": 61,
+        "neginf": 0
+      },
+      {
+        "tensor": "bottleneck.embed.2.body.4.running_var",
+        "nan": 0,
+        "posinf": 1,
+        "neginf": 0
+      },
+      {
+        "tensor": "decoder.d3.0.short.1.running_var",
+        "nan": 0,
+        "posinf": 21,
+        "neginf": 0
+      }
+    ]
+  }
+]
