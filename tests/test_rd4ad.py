@@ -250,3 +250,18 @@ def test_save_load_float16(tmp_path, device):
     s2, h2 = rd2.score(x)
     assert torch.allclose(h1, h2, atol=1e-5) and torch.allclose(s1, s2, atol=1e-5)
 
+
+
+def test_load_maps_cuda_saved_weights_to_cpu(monkeypatch):
+    """Bundles are saved on a GPU; without map_location a CPU-only machine cannot open them."""
+    seen = {}
+
+    def fake_load(path, **kw):
+        seen.update(kw)
+        raise RuntimeError("stop")
+
+    monkeypatch.setattr(torch, "load", fake_load)
+    monkeypatch.setattr(RD4AD, "__init__", lambda self, *a, **kw: setattr(self, "student", torch.nn.Identity()))
+    with pytest.raises(RuntimeError, match="stop"):
+        RD4AD.load("model.pt", backbone=None)
+    assert seen == {"map_location": "cpu", "weights_only": True}
