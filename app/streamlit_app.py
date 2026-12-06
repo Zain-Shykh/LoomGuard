@@ -401,31 +401,50 @@ def page_results(loc: Locations) -> None:
                else "Every cell of the regime table has a result file for both methods.")
 
 
-WEAVE = """<svg class="lg-weave" viewBox="0 0 360 220" role="img" aria-label="Woven cloth with one broken red thread, marked as a defect">
-<defs><pattern id="w" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#4A5470"/>
-<rect width="6" height="6" fill="#505B78"/><rect x="6" y="6" width="6" height="6" fill="#56617F"/>
-<rect x="6" width="6" height="6" fill="#454F6B"/><rect y="6" width="6" height="6" fill="#39425C"/></pattern></defs>
-<rect width="360" height="220" fill="url(#w)"/>
-<path class="thread" d="M0 112 H150" stroke="#B23A30" stroke-width="5" fill="none"/>
-<path class="thread" d="M150 112 q8 -10 14 2 q4 8 -4 12" stroke="#B23A30" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M214 112 H360" stroke="#B23A30" stroke-width="5" fill="none"/>
-<g class="flag"><rect x="132" y="84" width="100" height="56" rx="6" fill="none" stroke="#C9A24E" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="132" y="146" width="100" height="22" rx="4" fill="#C9A24E"/>
-<text x="182" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2C3550">defect, 2 points</text></g></svg>"""
-STEPS = [("1", "Learn", "Studies defect-free cloth only. No defect examples are needed."),
-         ("2", "Inspect", "Scores every 256 px tile and outlines what looks wrong."),
-         ("3", "Grade", "Measures each defect and grades the roll A, B, C or Reject.")]
+WEAVE = """<svg class="lg-weave" viewBox="0 0 360 240" role="img" aria-label="Woven cloth under a magnifier: one broken red thread, marked as a defect">
+<defs>
+<pattern id="tw" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+<rect width="10" height="10" fill="#6F7B9A"/><rect width="5" height="10" fill="#7A86A4"/><rect x="5" width="1" height="10" fill="#5C6884"/></pattern>
+<radialGradient id="vg" cx="50%" cy="46%" r="75%"><stop offset="55%" stop-color="#1B2236" stop-opacity="0"/><stop offset="100%" stop-color="#1B2236" stop-opacity=".45"/></radialGradient>
+<clipPath id="lens"><circle cx="180" cy="116" r="56"/></clipPath></defs>
+<rect width="360" height="240" fill="url(#tw)"/><rect width="360" height="240" fill="url(#vg)"/>
+<path class="thread" d="M0 116 H150" stroke="#B23A30" stroke-width="4" fill="none"/>
+<path class="thread" d="M210 116 H360" stroke="#B23A30" stroke-width="4" fill="none"/>
+<g class="flag">
+<g clip-path="url(#lens)"><rect x="110" y="50" width="140" height="130" fill="#7F8BAA"/><rect x="110" y="50" width="140" height="130" fill="url(#tw)" transform="translate(-20 -10) scale(1.5)" opacity=".9"/>
+<path d="M110 116 H156 q10 -14 18 0 q8 14 -4 22 M196 116 H250" stroke="#C0453A" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<circle cx="180" cy="116" r="56" fill="none" stroke="#fff" stroke-width="4"/><circle cx="180" cy="116" r="56" fill="none" stroke="#1B2236" stroke-opacity=".25" stroke-width="1"/>
+<path d="M221 156 L262 200" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<rect x="118" y="186" width="124" height="26" rx="13" fill="#fff"/><circle cx="133" cy="199" r="5" fill="#B23A30"/>
+<text x="144" y="204" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2C3550">Defect, 2 points</text></g>
+<path d="M14 30 V14 H30 M330 14 H346 V30 M346 210 V226 H330 M30 226 H14 V210" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/></svg>"""
+_I = ('<svg class="lg-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#2C3550" stroke-width="1.8" stroke-linecap="round">%s</svg>')
+STEPS = [(_I % '<path d="M4 9h24M4 16h24M4 23h24"/><path d="M10 5v22M17 5v22M24 5v22" stroke="#A9873F"/>', "Learn",
+          "Studies defect-free cloth only. No defect examples are needed."),
+         (_I % '<rect x="4" y="4" width="24" height="24" rx="2"/><path d="M12 4v24M20 4v24M4 12h24M4 20h24" stroke-opacity=".35"/><rect x="12" y="12" width="8" height="8" fill="#B23A30" stroke="#B23A30"/>', "Inspect",
+          "Scores every 256 px tile and outlines what looks wrong."),
+         (_I % '<circle cx="16" cy="16" r="12"/><path d="M11 22l5-12 5 12M13 18h6" stroke="#A9873F"/>', "Grade",
+          "Measures each defect and grades the roll A, B, C or Reject.")]
+CHIPS = ["Learns from good cloth only", "PatchCore and Reverse Distillation", "Runs offline on a laptop"]
 
 
 def header() -> None:
+    """Full banner on arrival; a slim bar once an image is chosen or another page is open, so the result stays on screen."""
+    ss = st.session_state
+    if ss.get("page", PAGES[0]) != PAGES[0] or ss.get("upload") or ss.get("pick", "none") != "none":
+        with st.container(key="hero-slim"):
+            st.title("LoomGuard")
+            st.markdown('<p class="lg-tag">Finds the flaw before it leaves the loom.</p>', unsafe_allow_html=True)
+        return
     with st.container(key="hero"):
         st.title("LoomGuard")
         left, right = st.columns([3, 2], vertical_alignment="center")
         left.markdown('<h2 class="lg-headline">Finds the flaw before it leaves the loom.</h2>'
                       '<p class="lg-sub">LoomGuard learns what good fabric looks like, then finds, outlines and grades '
-                      "defects it has never seen before.</p>", unsafe_allow_html=True)
+                      "defects it has never seen before.</p>"
+                      '<div class="lg-chips">' + "".join(f"<span>{c}</span>" for c in CHIPS) + "</div>", unsafe_allow_html=True)
         right.markdown(WEAVE, unsafe_allow_html=True)
-    st.markdown('<div class="lg-steps">' + "".join(f'<div class="lg-step"><b><span>{n}</span>{t}</b><p>{d}</p></div>' for n, t, d in STEPS)
+    st.markdown('<div class="lg-steps">' + "".join(f'<div class="lg-step">{i}<div><b>{t}</b><p>{d}</p></div></div>' for i, t, d in STEPS)
                 + "</div>", unsafe_allow_html=True)
 
 
