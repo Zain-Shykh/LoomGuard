@@ -8,8 +8,8 @@ gatherUsageStats = false
 # Light, indigo-dyed theme. System fonts only: the demo must work offline.
 [theme]
 base = "light"
-primaryColor = "#3A56C8"
-backgroundColor = "#F1F3F9"
-secondaryBackgroundColor = "#E4E8F4"
-textColor = "#1B2033"
+primaryColor = "#2C3550"
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#EEF0F4"
+textColor = "#232A3D"
 font = "sans serif"

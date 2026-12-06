@@ -402,16 +402,16 @@ def page_results(loc: Locations) -> None:
 
 
 WEAVE = """<svg class="lg-weave" viewBox="0 0 360 220" role="img" aria-label="Woven cloth with one broken red thread, marked as a defect">
-<defs><pattern id="w" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#222d6e"/>
-<rect width="6" height="6" fill="#33408f"/><rect x="6" y="6" width="6" height="6" fill="#33408f"/>
-<rect x="6" width="6" height="6" fill="#161d4d"/><rect y="6" width="6" height="6" fill="#161d4d"/></pattern></defs>
+<defs><pattern id="w" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#4A5470"/>
+<rect width="6" height="6" fill="#505B78"/><rect x="6" y="6" width="6" height="6" fill="#56617F"/>
+<rect x="6" width="6" height="6" fill="#454F6B"/><rect y="6" width="6" height="6" fill="#39425C"/></pattern></defs>
 <rect width="360" height="220" fill="url(#w)"/>
-<path class="thread" d="M0 112 H150" stroke="#C5352A" stroke-width="5" fill="none"/>
-<path class="thread" d="M150 112 q8 -10 14 2 q4 8 -4 12" stroke="#C5352A" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M214 112 H360" stroke="#C5352A" stroke-width="5" fill="none"/>
-<g class="flag"><rect x="132" y="84" width="100" height="56" rx="6" fill="none" stroke="#E0A526" stroke-width="2" stroke-dasharray="5 4"/>
-<rect x="132" y="146" width="100" height="22" rx="4" fill="#E0A526"/>
-<text x="182" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1B2559">defect, 2 points</text></g></svg>"""
+<path class="thread" d="M0 112 H150" stroke="#B23A30" stroke-width="5" fill="none"/>
+<path class="thread" d="M150 112 q8 -10 14 2 q4 8 -4 12" stroke="#B23A30" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M214 112 H360" stroke="#B23A30" stroke-width="5" fill="none"/>
+<g class="flag"><rect x="132" y="84" width="100" height="56" rx="6" fill="none" stroke="#C9A24E" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="132" y="146" width="100" height="22" rx="4" fill="#C9A24E"/>
+<text x="182" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2C3550">defect, 2 points</text></g></svg>"""
 STEPS = [("1", "Learn", "Studies defect-free cloth only. No defect examples are needed."),
          ("2", "Inspect", "Scores every 256 px tile and outlines what looks wrong."),
          ("3", "Grade", "Measures each defect and grades the roll A, B, C or Reject.")]
