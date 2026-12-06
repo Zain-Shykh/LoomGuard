@@ -22,6 +22,13 @@ Entry template:
 - **Reported results:** The 100 original PatchCore records and 71 corrected RD4AD records form the labeled mixed-protocol view. The original RAW-FABRID unified results missed the false-alarm band and the corrected RD4AD headline remains below it. [Member A report](REPORT_MEMBER_A.md) · [Derived study and checks](../results/derived/loomguard-study-v1/README.md).
 - **Decision:** D-68 records final team acceptance of the retained evidence and limitations. The existing D-67 local-demo decision applies. Release candidate review and authorization, private Rollo3A transfer, application acceptance and team report integration remain open. [Disposition](SCIENTIFIC_DISPOSITION.md).
 
+## 2026-12-06: RAW-FABRID Rollo3A RD4AD checked in the app on CPU
+
+- Received Member A's private package `rollo3a-rd4ad-67fb7f6-cal-pilot-v1` (281,512,970 bytes). The archive hash and every file in its `SHA256SUMS` matched; its backbone file has the same hash as the one already on this laptop.
+- Loader: the CPU fix on `main` has the same `torch.load(..., map_location="cpu", weights_only=True)` line as Member A's patch commit `ef2f7ed`.
+- Check on the one reference frame available here (`Rollo3A_0000001`): threshold 0.2006196230649948 (exact); CPU score 0.358044 against the GPU reference 0.358046; 2 of 28 tiles flagged, the same tiles as the reference; one region, one point. The app lists the model next to PatchCore for that roll.
+- Not checked: the seven-frame sequence (Reject, 16 points), because only this one of the seven frames is on this laptop.
+
 ## 2026-12-06: Local demo planned on Member C's laptop; notebook access
 
 - The final demo is planned on Member C's laptop, run locally (D-67). Member A is currently unavailable; A's models (RAW-FABRID RD4AD) still have to reach C.
