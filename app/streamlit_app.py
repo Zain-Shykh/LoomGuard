@@ -294,6 +294,8 @@ def page_inspect(loc: Locations) -> None:
     cols = st.columns(3)
     cols[0].image(rgb, caption="Original")
     cols[1].image(overlay(rgb, ins.heat, ins.tau), caption="Heatmap overlay")
+    cols[1].markdown('<div class="lg-legend"></div><div class="lg-legend-labels"><span>normal</span><span>at threshold</span>'
+                     "<span>well past it</span></div>", unsafe_allow_html=True)
     unknown = unknown_fabric(ins)
     if unknown:
         st.warning(_unknown_text(ins, profiles[pid]["label"]))
@@ -306,7 +308,8 @@ def page_inspect(loc: Locations) -> None:
     m[3].metric("Inspection time", f"{st.session_state['seconds']:.1f} s")
     if unknown:
         return
-    st.subheader("Verdict: DEFECTIVE" if ins.flagged else "Verdict: OK")
+    with st.container(key="verdict-bad" if ins.flagged else "verdict-ok"):
+        st.subheader("Verdict: DEFECTIVE" if ins.flagged else "Verdict: OK")
     if ins.defects:
         st.dataframe(defect_table(ins.defects), hide_index=True)
     st.write(f"Points for this image: **{ins.points}**. Lengths use the {scale_label(ins.px_per_mm, ins.scale_assumed, from_upload)}.")
@@ -398,11 +401,44 @@ def page_results(loc: Locations) -> None:
                else "Every cell of the regime table has a result file for both methods.")
 
 
+WEAVE = """<svg class="lg-weave" viewBox="0 0 360 220" role="img" aria-label="Woven cloth with one broken red thread, marked as a defect">
+<defs><pattern id="w" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#222d6e"/>
+<rect width="6" height="6" fill="#33408f"/><rect x="6" y="6" width="6" height="6" fill="#33408f"/>
+<rect x="6" width="6" height="6" fill="#161d4d"/><rect y="6" width="6" height="6" fill="#161d4d"/></pattern></defs>
+<rect width="360" height="220" fill="url(#w)"/>
+<path class="thread" d="M0 112 H150" stroke="#C5352A" stroke-width="5" fill="none"/>
+<path class="thread" d="M150 112 q8 -10 14 2 q4 8 -4 12" stroke="#C5352A" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M214 112 H360" stroke="#C5352A" stroke-width="5" fill="none"/>
+<g class="flag"><rect x="132" y="84" width="100" height="56" rx="6" fill="none" stroke="#E0A526" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="132" y="146" width="100" height="22" rx="4" fill="#E0A526"/>
+<text x="182" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1B2559">defect, 2 points</text></g></svg>"""
+STEPS = [("1", "Learn", "Studies defect-free cloth only. No defect examples are needed."),
+         ("2", "Inspect", "Scores every 256 px tile and outlines what looks wrong."),
+         ("3", "Grade", "Measures each defect and grades the roll A, B, C or Reject.")]
+
+
+def header() -> None:
+    with st.container(key="hero"):
+        st.title("LoomGuard")
+        left, right = st.columns([3, 2], vertical_alignment="center")
+        left.markdown('<h2 class="lg-headline">Finds the flaw before it leaves the loom.</h2>'
+                      '<p class="lg-sub">LoomGuard learns what good fabric looks like, then finds, outlines and grades '
+                      "defects it has never seen before.</p>", unsafe_allow_html=True)
+        right.markdown(WEAVE, unsafe_allow_html=True)
+    st.markdown('<div class="lg-steps">' + "".join(f'<div class="lg-step"><b><span>{n}</span>{t}</b><p>{d}</p></div>' for n, t, d in STEPS)
+                + "</div>", unsafe_allow_html=True)
+
+
 def main() -> None:
-    st.set_page_config(page_title="LoomGuard", layout="wide")
-    st.title("LoomGuard")
+    st.set_page_config(page_title="LoomGuard", page_icon="\U0001F9F5", layout="wide")
+    css = ROOT / "app" / "style.css"
+    if css.is_file():
+        st.markdown(f"<style>{css.read_text()}</style>", unsafe_allow_html=True)
+    header()
     page = st.radio("Page", PAGES, horizontal=True, label_visibility="collapsed", key="page")
     {"Inspect image": page_inspect, "Roll stream": page_roll, "Results": page_results}[page](locations())
+    st.markdown('<p class="lg-foot">Choose the fabric profile that matches the cloth: each model is calibrated for one fabric. '
+                "Results support an inspector's decision; they do not replace it.</p>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":

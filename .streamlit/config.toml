@@ -4,3 +4,12 @@ maxUploadSize = 32
 
 [browser]
 gatherUsageStats = false
+
+# Light, indigo-dyed theme. System fonts only: the demo must work offline.
+[theme]
+base = "light"
+primaryColor = "#3A56C8"
+backgroundColor = "#F1F3F9"
+secondaryBackgroundColor = "#E4E8F4"
+textColor = "#1B2033"
+font = "sans serif"

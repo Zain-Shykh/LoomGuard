@@ -1,0 +1,80 @@
+/* LoomGuard look: indigo-dyed cloth, one broken thread. System fonts only (offline demo). */
+:root {
+  --ink: #1B2559; --woad: #3A56C8; --paper: #F1F3F9; --linen: #FFFFFF; --gold: #E0A526;
+  --madder: #C5352A; --moss: #2F7D5A; --text: #1B2033; --muted: #5B6380; --line: #D5DAEA;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+.stApp { background: var(--paper); color: var(--text); }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 1.2rem; max-width: 1240px; }
+
+/* header band */
+.st-key-hero { background: var(--ink); border-radius: 10px; padding: 1.6rem 2rem 1.5rem; margin-bottom: 1rem;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px),
+                    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px);
+  border-bottom: 4px solid var(--gold); }
+.st-key-hero h1 { font-family: var(--serif); color: #fff; font-weight: 600; font-size: 1.05rem; letter-spacing: .02em;
+  padding: 0; margin: 0 0 1.1rem; display: flex; align-items: center; gap: .6rem; }
+.st-key-hero h1::before { content: ""; width: 1.7rem; height: 1.7rem; border-radius: 3px; flex: none;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 6px), repeating-linear-gradient(0deg, #8fa2f0 0 3px, #5568c4 3px 6px); }
+.st-key-hero h2.lg-headline { font-family: var(--serif); color: #fff !important; padding: 0; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.1; margin: 0 0 .7rem; font-weight: 600; }
+.st-key-hero p.lg-sub { color: #C9D1F2 !important; font-size: 1.05rem; line-height: 1.5; max-width: 38rem; margin: 0; }
+.lg-weave { width: 100%; height: auto; border-radius: 6px; display: block; }
+.lg-weave .thread { stroke-dasharray: 160; stroke-dashoffset: 160; animation: lg-draw 1.6s .3s ease-out forwards; }
+.lg-weave .flag { opacity: 0; animation: lg-fade .5s 1.7s ease-out forwards; }
+@keyframes lg-draw { to { stroke-dashoffset: 0; } }
+@keyframes lg-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lg-weave .thread, .lg-weave .flag { animation: none; stroke-dashoffset: 0; opacity: 1; } }
+
+/* three steps */
+.lg-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 1.1rem; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--linen); overflow: hidden; }
+.lg-step { padding: .9rem 1.2rem; border-right: 1px solid var(--line); }
+.lg-step:last-child { border-right: 0; }
+.lg-step b { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); display: block; margin-bottom: .15rem; }
+.lg-step b span { color: var(--gold); margin-right: .45rem; font-size: 1.25rem; }
+.lg-step p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+@media (max-width: 760px) { .lg-steps { grid-template-columns: 1fr; } .lg-step { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+/* page switch as tabs (the option label is data-testid=stRadioOption in recent Streamlit, data-baseweb=radio in older) */
+[data-testid="stRadio"] [role="radiogroup"] { gap: .4rem; }
+:is([data-testid="stRadioOption"], label[data-baseweb="radio"]) { margin: 0; background: var(--linen); border: 1px solid var(--line);
+  border-radius: 999px; padding: .3rem 1rem; cursor: pointer; }
+:is([data-testid="stRadioOption"], label[data-baseweb="radio"]):has(input:checked) { background: var(--ink); border-color: var(--ink); }
+:is([data-testid="stRadioOption"], label[data-baseweb="radio"]):has(input:checked) p { color: #fff; }
+:is([data-testid="stRadioOption"] > div > div:first-child, label[data-baseweb="radio"] > div:first-child) { display: none; }
+:is([data-testid="stRadioOption"], label[data-baseweb="radio"]):focus-within { outline: 3px solid var(--woad); outline-offset: 2px; }
+
+/* sidebar */
+[data-testid="stSidebar"] { background: var(--linen); border-right: 1px solid var(--line); }
+[data-testid="stSidebar"]::before { content: ""; display: block; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 8px, var(--woad) 8px 16px, var(--gold) 16px 20px); }
+
+/* images as framed cloth */
+[data-testid="stImage"] img { border-radius: 6px; border: 1px solid var(--line); background: var(--linen); padding: 4px; }
+[data-testid="stImageCaption"] { color: var(--muted); font-size: .88rem; }
+
+/* numbers */
+[data-testid="stMetric"] { background: var(--linen); border: 1px solid var(--line); border-left: 4px solid var(--woad);
+  border-radius: 8px; padding: .7rem 1rem; }
+[data-testid="stMetricLabel"] { color: var(--muted); }
+[data-testid="stMetricValue"] { font-family: var(--serif); color: var(--ink); }
+
+/* verdict bar */
+[class*="st-key-verdict-"] h3 { font-family: var(--serif); font-size: 1.7rem; margin: 1.2rem 0 .8rem; padding: .8rem 1.2rem; border-radius: 8px;
+  color: #fff; display: flex; align-items: center; gap: .7rem; }
+[class*="st-key-verdict-"] h3::before { font-size: 1.3rem; }
+.st-key-verdict-bad h3 { background: var(--madder); }
+.st-key-verdict-bad h3::before { content: "\2715"; }
+.st-key-verdict-ok h3 { background: var(--moss); }
+.st-key-verdict-ok h3::before { content: "\2713"; }
+
+/* legend under the heatmap */
+.lg-legend { height: 8px; border-radius: 4px; margin: .1rem 0 .15rem; background: linear-gradient(90deg, #fff6a8, #ff8000 50%, #ff0000); }
+.lg-legend-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; }
+
+/* alerts and tables */
+[data-testid="stAlert"] { border-radius: 8px; border-left: 4px solid var(--gold); background: var(--linen); }
+[data-testid="stAlert"] p { font-size: 1.02rem; }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 8px; }
+p.lg-foot { color: var(--muted) !important; font-size: .85rem !important; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--line); }
