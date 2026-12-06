@@ -220,6 +220,8 @@ Zain (Member B) led the design and initial implementation. Hamza (Member C) acqu
 
 **Objective.** Decide, with Phase 5 results in hand, which optional extension is worth the time. Do at most one or two.
 
+**D-66 disposition.** The team skipped the Phase 7 stretch goals.
+
 Open decisions O-01 and O-02 in `DECISIONS.md` are settled here.
 
 | Option | Do it if | Cost |
@@ -242,6 +244,8 @@ Open decisions O-01 and O-02 in `DECISIONS.md` are settled here.
 1. Report: problem, methods, datasets, protocol, results, failure analysis, limits.
 2. README with setup, how to reproduce each table, how to run the demo, dataset licences and citations.
 3. Final clean run of the test suite and of one end-to-end reproduction on the training PC.
+
+Member A's [report contribution](REPORT_MEMBER_A.md) and [derived evidence](../results/derived/loomguard-study-v1/README.md) are prepared for team integration. The [scientific disposition](SCIENTIFIC_DISPOSITION.md) records coverage, correction and accepted limitations. Independent evidence-row checks, course format confirmation, team assembly and final acceptance remain open.
 
 **Acceptance criteria.**
 

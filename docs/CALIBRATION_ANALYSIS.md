@@ -1,5 +1,7 @@
 # RAW-FABRID calibration: why the false-alarm band was missed
 
+> Final disposition: both historical unified runs missed the 5–20 band. The separately corrected RD4AD headline remains at 1.82 false alarms per 1,000. See the [final report](REPORT_MEMBER_A.md#q5-calibration-and-operating-points) and [D-68](SCIENTIFIC_DISPOSITION.md) for the completed comparison. The earlier draft follows.
+
 Draft by Member B, 2026-12-05. Not yet reviewed by the team. The Phase 4 criterion (5 to 20 false alarms per 1,000 normal test tiles, for both methods) is **not met**. `IMPLEMENTATION_PLAN.md` asks for the cause to be analysed and written up in that case. No threshold or setting was changed.
 
 ## Measured

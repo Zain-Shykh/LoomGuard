@@ -16,6 +16,12 @@ Entry template:
 
 ---
 
+## 2026-12-06: Member A final scientific disposition and derived-release candidate
+
+- **Evidence:** 171/171 original result/model pairs independently verified. Separately sealed correction: 71/71 RD4AD, 65 methodology-passed, six historical review-required, 26 numerical warnings, zero failed or remaining. The correction finished at 02:54:43 PKT with exit 1. The original integration and the AITEX-only coverage check also retain exit 1.
+- **Reported results:** The 100 original PatchCore records and 71 corrected RD4AD records form the labeled mixed-protocol view. The original RAW-FABRID unified results missed the false-alarm band and the corrected RD4AD headline remains below it. [Member A report](REPORT_MEMBER_A.md) · [Derived study and checks](../results/derived/loomguard-study-v1/README.md).
+- **Decision:** D-68 records final team acceptance of the retained evidence and limitations. The existing D-67 local-demo decision applies. Release candidate review and authorization, private Rollo3A transfer, application acceptance and team report integration remain open. [Disposition](SCIENTIFIC_DISPOSITION.md).
+
 ## 2026-12-06: Local demo planned on Member C's laptop; notebook access
 
 - The final demo is planned on Member C's laptop, run locally (D-67). Member A is currently unavailable; A's models (RAW-FABRID RD4AD) still have to reach C.
