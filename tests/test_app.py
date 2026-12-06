@@ -287,7 +287,19 @@ def test_shipped_assets_start_the_app(monkeypatch, tmp_path):
     monkeypatch.delenv("LOOMGUARD_ASSETS", raising=False)
     monkeypatch.delenv("LOOMGUARD_HUB_REPO", raising=False)
     at = AppTest.from_file(str(APP)).run()
-    assert not at.exception and "No model bundle is available" in at.info[0].value
+    assert not at.exception and "Preview" in at.info[0].value  # the shipped showcase answers when there is no model
+
+
+def test_showcase_preview_without_models(tmp_path, monkeypatch):
+    """Hosted copy: no bundles, only the saved results in assets/showcase. Every example renders, none needs a model."""
+    at = run_app(monkeypatch, tmp_path / "b", ROOT / "assets")
+    assert "Preview" in at.info[0].value and not at.exception  # landing state: nothing picked yet
+    n = len(at.sidebar.selectbox(key="example").options)
+    assert n >= 4  # "none" plus at least three examples
+    for i in range(1, n):
+        at.sidebar.selectbox(key="example").select_index(i).run()
+        assert not at.exception and "Preview" in at.info[0].value
+        assert at.subheader[0].value in ("Verdict: DEFECTIVE", "Verdict: OK") and len(at.metric) == 4
 
 
 @pytest.fixture(scope="module")

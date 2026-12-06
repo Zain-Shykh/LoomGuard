@@ -1,0 +1,130 @@
+[
+ {
+  "name": "Rollo1A_0000001",
+  "title": "Roll 1, defective frame",
+  "profile": "RAW-FABRID roll 1",
+  "method": "PatchCore (1% coreset)",
+  "flagged": true,
+  "score": 2.26299786567688,
+  "tau": 1.7275681495666504,
+  "tiles_flagged": 1,
+  "tiles": 28,
+  "seconds": 42.2,
+  "defects": [
+   {
+    "length_mm": 35.3,
+    "area_mm2": 275.4,
+    "x": 360,
+    "y": 149,
+    "points": 1
+   }
+  ],
+  "points": 1,
+  "grade": "Reject",
+  "points_per_100": 729,
+  "scale": "4 px/mm (stated by the dataset)",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
+ },
+ {
+  "name": "Rollo2A_0000001",
+  "title": "Roll 2, defective frame",
+  "profile": "RAW-FABRID roll 2",
+  "method": "PatchCore (1% coreset)",
+  "flagged": true,
+  "score": 2.120708703994751,
+  "tau": 1.4686359167099,
+  "tiles_flagged": 1,
+  "tiles": 28,
+  "seconds": 33.5,
+  "defects": [
+   {
+    "length_mm": 22.0,
+    "area_mm2": 211.4,
+    "x": 832,
+    "y": 534,
+    "points": 1
+   }
+  ],
+  "points": 1,
+  "grade": "Reject",
+  "points_per_100": 729,
+  "scale": "4 px/mm (stated by the dataset)",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
+ },
+ {
+  "name": "Rollo6A_0000004",
+  "title": "Roll 6, defective frame",
+  "profile": "RAW-FABRID roll 6",
+  "method": "PatchCore (1% coreset)",
+  "flagged": true,
+  "score": 2.941939115524292,
+  "tau": 1.6616450548171997,
+  "tiles_flagged": 3,
+  "tiles": 28,
+  "seconds": 26.7,
+  "defects": [
+   {
+    "length_mm": 46.0,
+    "area_mm2": 313.4,
+    "x": 1653,
+    "y": 380,
+    "points": 1
+   },
+   {
+    "length_mm": 9.8,
+    "area_mm2": 43.1,
+    "x": 1650,
+    "y": 739,
+    "points": 1
+   },
+   {
+    "length_mm": 61.2,
+    "area_mm2": 677.7,
+    "x": 1650,
+    "y": 928,
+    "points": 1
+   }
+  ],
+  "points": 3,
+  "grade": "Reject",
+  "points_per_100": 2187,
+  "scale": "4 px/mm (stated by the dataset)",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
+ },
+ {
+  "name": "Rollo7A_0000001",
+  "title": "Roll 7, defective frame (missed by PatchCore 1%)",
+  "profile": "RAW-FABRID roll 7",
+  "method": "PatchCore (1% coreset)",
+  "flagged": false,
+  "score": 2.31496262550354,
+  "tau": 2.9616358280181885,
+  "tiles_flagged": 0,
+  "tiles": 28,
+  "seconds": 27.0,
+  "defects": [],
+  "points": 0,
+  "grade": "A",
+  "points_per_100": 0,
+  "scale": "4 px/mm (stated by the dataset)",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
+ },
+ {
+  "name": "Rollo1A_0000003_clean",
+  "title": "Roll 1, clean frame",
+  "profile": "RAW-FABRID roll 1",
+  "method": "PatchCore (1% coreset)",
+  "flagged": false,
+  "score": 1.4857611656188965,
+  "tau": 1.7275681495666504,
+  "tiles_flagged": 0,
+  "tiles": 28,
+  "seconds": 26.5,
+  "defects": [],
+  "points": 0,
+  "grade": "A",
+  "points_per_100": 0,
+  "scale": "4 px/mm (stated by the dataset)",
+  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
+ }
+]

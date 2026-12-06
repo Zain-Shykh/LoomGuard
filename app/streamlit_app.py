@@ -249,6 +249,8 @@ def _unknown_text(ins: Inspection, label: str) -> str:
 
 def page_inspect(loc: Locations) -> None:
     profiles = list_profiles(loc)
+    if not profiles and (loc.assets / "showcase" / "index.json").is_file():
+        return page_showcase(loc)
     if not profiles:
         st.info("No model bundle is available: none under the bundles folder and no Hub repository configured. "
                 "Fit one with scripts/fit.py or set LOOMGUARD_HUB_REPO (see docs/specs/phase-6-streamlit-app.md).")
@@ -316,6 +318,43 @@ def page_inspect(loc: Locations) -> None:
     g = ins.grade
     st.write(f"Grade for this single frame (an extrapolation: a grade is a roll-level result): **{g.grade}**, "
              f"{g.points_per_100:.0f} points per 100 square yards.")
+    st.caption(HOLE_NOTE)
+
+
+def page_showcase(loc: Locations) -> None:
+    """Hosted preview without models: results computed earlier by the real PatchCore models on public RAW-FABRID frames."""
+    d = loc.assets / "showcase"
+    items = {e["name"]: e for e in json.loads((d / "index.json").read_text())}
+    sb = st.sidebar
+    name = sb.selectbox("Example frame", ["none", *items], format_func=lambda n: "Pick an example" if n == "none" else items[n]["title"], key="example")
+    if name == "none":
+        st.info("Preview: pick an example frame in the sidebar. The results are saved outputs of the real models, shown instantly; "
+                "uploading your own image and the roll stream need the models, which run in the local demo.")
+        return
+    e = items[name]
+    sb.caption(f"{e['profile']}, {e['method']}")
+    st.info("Preview: these are saved results from the real models, shown instantly. Uploading your own image and the roll "
+            "stream need the models, which run in the local demo.")
+    st.caption(f"Sample credit: {e['credit']}")
+    cols = st.columns(3)
+    cols[0].image(str(d / f"{name}_original.jpg"), caption="Original")
+    cols[1].image(str(d / f"{name}_overlay.jpg"), caption="Heatmap overlay")
+    cols[1].markdown('<div class="lg-legend"></div><div class="lg-legend-labels"><span>normal</span><span>at threshold</span>'
+                     "<span>well past it</span></div>", unsafe_allow_html=True)
+    cols[2].image(str(d / f"{name}_mask.png"), caption="Defect mask")
+    m = st.columns(4)
+    m[0].metric("Score", f"{e['score']:.3f}")
+    m[1].metric("Threshold", f"{e['tau']:.3f}")
+    m[2].metric("Tiles flagged", f"{e['tiles_flagged']} of {e['tiles']}")
+    m[3].metric("Inspection time", f"{e['seconds']:.1f} s", help="Measured on a laptop CPU when the result was computed.")
+    with st.container(key="verdict-bad" if e["flagged"] else "verdict-ok"):
+        st.subheader("Verdict: DEFECTIVE" if e["flagged"] else "Verdict: OK")
+    if e["defects"]:
+        st.dataframe(pd.DataFrame(e["defects"]).rename(columns={"length_mm": "length mm", "area_mm2": "area mm2"})
+                     .set_index(pd.RangeIndex(1, len(e["defects"]) + 1, name="#")))
+    st.write(f"Points for this image: **{e['points']}**. Lengths use the {e['scale']}.")
+    st.write(f"Grade for this single frame (an extrapolation: a grade is a roll-level result): **{e['grade']}**, "
+             f"{e['points_per_100']:.0f} points per 100 square yards.")
     st.caption(HOLE_NOTE)
 
 
@@ -431,7 +470,8 @@ CHIPS = ["Learns from good cloth only", "PatchCore and Reverse Distillation", "R
 def header() -> None:
     """Full banner on arrival; a slim bar once an image is chosen or another page is open, so the result stays on screen."""
     ss = st.session_state
-    if ss.get("page", PAGES[0]) != PAGES[0] or ss.get("upload") or ss.get("pick", "none") != "none":
+    if ss.get("page", PAGES[0]) != PAGES[0] or ss.get("upload") or ss.get("pick", "none") != "none" \
+            or ss.get("example", "none") != "none":
         with st.container(key="hero-slim"):
             st.title("LoomGuard")
             st.markdown('<p class="lg-tag">Finds the flaw before it leaves the loom.</p>', unsafe_allow_html=True)
