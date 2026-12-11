@@ -2,7 +2,7 @@
 
 Open this file in VS Code and press `Ctrl+Shift+V` to see the diagrams. They are Mermaid diagrams; the `bierner.markdown-mermaid` extension renders them in the preview and GitHub renders them natively.
 
-Related documents: [DATASETS.md](DATASETS.md), [EVALUATION.md](EVALUATION.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Related documents: [DATASETS.md](DATASETS.md), [EVALUATION.md](EVALUATION.md).
 
 Colour legend used in every diagram:
 
@@ -40,7 +40,7 @@ Two models solve steps 1 and 2 independently and are compared on the same data:
 
 ## 2. System overview
 
-Huzaima (Member A) trains and evaluates local RD4AD on the training PC. Zain (Member B) and Hamza (Member C) run their assigned queues on authorized GPUs under [D-61](DISTRIBUTED_TRAINING.md). The CPU laptop is for code, documentation, tests on tiny data and the demo.
+Huzaima (Member A) trains and evaluates local RD4AD on the training PC. The CPU laptop is for code, documentation, tests on tiny data and the demo.
 
 ```mermaid
 flowchart LR
@@ -496,7 +496,7 @@ sequenceDiagram
   L->>G: code, configs, docs, CPU tests
   G->>P: git pull
   P->>P: download datasets, verify, fit, calibrate, evaluate
-  P->>G: results/*.json and PROGRESS_LOG.md entry
+  P->>G: commit results/*.json
   P->>H: upload model bundles
   G->>L: git pull results
   H->>L: download small bundles for the CPU demo

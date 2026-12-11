@@ -85,13 +85,11 @@ Pass criteria for our implementations (mean over the five textures):
 | Pixel AUROC | 96.6 or more | 96.7 or more |
 | AUPRO | 90.7 or more | 92.0 or more |
 
-For the [distributed runbook](DISTRIBUTED_TRAINING.md), the shared checkpoint verifies both methods across the complete five-texture inventory before main training. MVTec has one tile per image. The shared gate reads `image_auroc` and applies the same thresholds. Selected-profile evaluations report their metrics without a benchmark verdict.
+MVTec has one tile per image. The shared gate reads `image_auroc` and applies the same thresholds. Selected-profile evaluations report their metrics without a benchmark verdict.
 
 The margins are 1.0 point for AUROC and 3.0 points for AUPRO. Known protocol differences: PatchCore's paper crops the centre 224x224 and uses a 1,024-d embedding; we use the full 256x256 and 1,536-d. RD4AD's paper selects the best epoch on the test set; we do not.
 
 Other reference points: the Lusitano paper reports RD4AD image AUC 0.886 at 256x256 on shrunken images. Dinomaly reports 99.3 (ViT-Small) and 99.6 (ViT-Base) image AUROC on multi-class MVTec AD.
-
-The finished MVTec measurements and paired checkpoint review are available in the [MVTec gate review](MVTEC_GATE_REVIEW.md).
 
 ## 4. Splits
 
@@ -185,8 +183,6 @@ The zeros are placeholders for the format. Phase 5 adds `tag`, `image_auroc` and
 Distributed evaluation preserves these keys and adds a `distributed` provenance object. It records the assigned job/profile and owner, full commit, resolved config/data/split hashes, fit seed and split seed, hardware, and the matching bundle location and file hashes. `summarize.py --check` keeps the complete headline coverage requirement for RAW-FABRID, ZJU-Leaper and AITEX. The integration checker also verifies every assigned profile, including ablations, and rejects duplicate result exports.
 
 ## 6. Compute budget (design estimates)
-
-See the [current workload and measured gate timings](LoomGuard_Team_Work_Plan.md#7-rebalancing-rule) for D-61 scheduling.
 
 | Job | Count | Estimate each | Total |
 |---|---|---|---|

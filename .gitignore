@@ -32,3 +32,8 @@ LoomGuard_dataset_handoff/
 
 # Private plan of Member B
 docs/MEMBER_B_IMPLEMENTATION_PLAN.md
+
+# Local assistant config and tool output
+CLAUDE.md
+.claude/
+.playwright-mcp/

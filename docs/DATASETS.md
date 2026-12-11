@@ -150,7 +150,7 @@ Adapter (`build_aitex`, Phase 5, not yet run on real files): finds `Defect_image
 
 ## 6. Lusitano (dropped)
 
-Dropped on 2026-11-12, decision D-14 in `DECISIONS.md`. The verification facts are kept here in case the dataset is reconsidered at the Phase 7 gate.
+Dropped on 2026-11-12, decision D-14. The verification facts are kept here in case the dataset is reconsidered at the Phase 7 gate.
 
 - **Source:** <https://kailashhambarde.github.io/Lusitano>. Files hosted at `www.it.ubi.pt`:
   - `nondefects.7z` 5.96 GB (the page labels it "Train Dataset V2, 6000 non-defect images")
@@ -181,4 +181,4 @@ Tianchi (restricted access), Roboflow fabric sets (mostly boxes, heavily augment
 | ZJU-Leaper | `gdown 1zzoU3Aj21V62GWS8LBm217TsE5uFeMVB` then extract with 7-Zip | 5.8 GB |
 | MVTec AD | Fill in the form on the MVTec page, extract the 5 texture folders | carpet, grid, leather, tile, wood |
 | AITEX | Download the three 7z files from the AITEX page | 176 MB total |
-| Verify | Run `scripts/verify_datasets.py` (written in Phase 1) | Counts match this document; mismatches recorded in `PROGRESS_LOG.md` |
+| Verify | Run `scripts/verify_datasets.py` (written in Phase 1) | Counts match this document; mismatches recorded |
