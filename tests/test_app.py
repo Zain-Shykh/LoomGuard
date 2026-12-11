@@ -513,3 +513,11 @@ def test_results_page_with_ablation_files_only(tmp_path, monkeypatch):
     at.radio(key="page").set_value("Results").run()
     assert not at.exception
     assert "No headline result files" in at.info[0].value
+
+
+def test_showcase_frame_rule():
+    """Frames are picked by position alone, evenly spaced, so a showcase cannot be cherry-picked."""
+    sys.path.insert(0, str(ROOT / "app"))
+    from make_showcase import spread
+    assert spread(list(range(10)), 2) == [2, 7]
+    assert spread([1], 2) == [1] and spread([], 2) == []

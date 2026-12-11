@@ -3,7 +3,7 @@
     streamlit run app/streamlit_app.py
 
 Tiling, scoring, thresholding and grading all happen inside Inspector; this file validates uploads, finds and downloads
-bundles, draws pages. Spec: docs/specs/phase-6-streamlit-app.md. The helpers above main() have no UI and are unit-tested.
+bundles, draws pages. Design: docs/ARCHITECTURE.md section 11. The helpers above main() have no UI and are unit-tested.
 """
 import hashlib
 import io
@@ -153,6 +153,8 @@ def list_profiles(loc: Locations) -> dict[str, dict]:
         e = out.setdefault(f"{d.parent.parent.name}/{d.parent.name}", {"label": f"{d.parent.parent.name}/{d.parent.name}", "methods": {}})
         if d.name not in e["methods"].values():
             e["methods"][d.name] = d.name
+    for e in out.values():  # the 1% demo model first: it is the default and the only fast PatchCore on a CPU
+        e["methods"] = dict(sorted(e["methods"].items(), key=lambda kv: kv[1] != "patchcore_cr1"))
     return out
 
 
@@ -253,7 +255,7 @@ def page_inspect(loc: Locations) -> None:
         return page_showcase(loc)
     if not profiles:
         st.info("No model bundle is available: none under the bundles folder and no Hub repository configured. "
-                "Fit one with scripts/fit.py or set LOOMGUARD_HUB_REPO (see docs/specs/phase-6-streamlit-app.md).")
+                "Fit one with scripts/fit.py or set LOOMGUARD_HUB_REPO (see README.md).")
         return
     sb = st.sidebar
     pid = sb.selectbox("Fabric profile", list(profiles), format_func=lambda i: profiles[i]["label"], key="profile")
@@ -322,22 +324,30 @@ def page_inspect(loc: Locations) -> None:
 
 
 def page_showcase(loc: Locations) -> None:
-    """Hosted preview without models: results computed earlier by the real PatchCore models on public RAW-FABRID frames."""
+    """Hosted preview without models: results computed earlier by the real PatchCore models on public dataset frames."""
     d = loc.assets / "showcase"
-    items = {e["name"]: e for e in json.loads((d / "index.json").read_text())}
+    items = json.loads((d / "index.json").read_text())
     sb = st.sidebar
-    name = sb.selectbox("Example frame", ["none", *items], format_func=lambda n: "Pick an example" if n == "none" else items[n]["title"], key="example")
-    if name == "none":
+    dataset = sb.selectbox("Dataset", list(dict.fromkeys(e.get("dataset", "RAW-FABRID") for e in items)), key="example_dataset")
+    frames: dict[str, list[dict]] = {}
+    for e in items:
+        if e.get("dataset", "RAW-FABRID") == dataset:
+            frames.setdefault(e.get("frame", e["name"]), []).append(e)
+    frame = sb.selectbox("Example frame", ["none", *frames], format_func=lambda f: "Pick an example" if f == "none" else frames[f][0]["title"],
+                         key="example")
+    if frame == "none":
         st.info("Preview: pick an example frame in the sidebar. The results are saved outputs of the real models, shown instantly; "
                 "uploading your own image and the roll stream need the models, which run in the local demo.")
         return
-    e = items[name]
+    by_method = {e["method"]: e for e in frames[frame]}
+    e = by_method[sb.radio("Model", list(by_method), key="example_model")]
+    name = e["name"]
     sb.caption(f"{e['profile']}, {e['method']}")
     st.info("Preview: these are saved results from the real models, shown instantly. Uploading your own image and the roll "
             "stream need the models, which run in the local demo.")
-    st.caption(f"Sample credit: {e['credit']}")
+    st.caption(f"Sample credit: {e['credit']}" + (f" Dataset label: {e['truth']}." if "truth" in e else ""))
     cols = st.columns(3)
-    cols[0].image(str(d / f"{name}_original.jpg"), caption="Original")
+    cols[0].image(str(d / e.get("original", f"{name}_original.jpg")), caption="Original")
     cols[1].image(str(d / f"{name}_overlay.jpg"), caption="Heatmap overlay")
     cols[1].markdown('<div class="lg-legend"></div><div class="lg-legend-labels"><span>normal</span><span>at threshold</span>'
                      "<span>well past it</span></div>", unsafe_allow_html=True)
@@ -346,7 +356,7 @@ def page_showcase(loc: Locations) -> None:
     m[0].metric("Score", f"{e['score']:.3f}")
     m[1].metric("Threshold", f"{e['tau']:.3f}")
     m[2].metric("Tiles flagged", f"{e['tiles_flagged']} of {e['tiles']}")
-    m[3].metric("Inspection time", f"{e['seconds']:.1f} s", help="Measured on a laptop CPU when the result was computed.")
+    m[3].metric("Inspection time", f"{e['seconds']:.1f} s", help=f"Measured on {e.get('device', 'cpu')} when the result was computed.")
     with st.container(key="verdict-bad" if e["flagged"] else "verdict-ok"):
         st.subheader("Verdict: DEFECTIVE" if e["flagged"] else "Verdict: OK")
     if e["defects"]:
@@ -362,7 +372,7 @@ def page_roll(loc: Locations) -> None:
     rolls = list_rolls(loc)
     if not rolls:
         st.info("No demo roll is installed. A roll is a folder assets/rolls/<name>/ with roll.json and its frames "
-                "(see docs/specs/phase-6-streamlit-app.md).")
+                "(see README.md).")
         return
     profiles = list_profiles(loc)
     by_name = {r["name"]: r for r in rolls}
