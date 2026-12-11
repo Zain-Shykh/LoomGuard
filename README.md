@@ -7,7 +7,7 @@ Fabric defect inspection with deep learning, in PyTorch. LoomGuard learns what n
 ## Highlights
 
 - Two anomaly detection methods implemented from their papers, without an anomaly detection library: **PatchCore** ([Roth et al.](https://arxiv.org/abs/2106.08265)) and **Reverse Distillation** ([Deng and Li](https://arxiv.org/abs/2201.10703)).
-- Compared on four datasets across several training regimes: per fabric, per group, unified and held-out (unseen fabric).
+- Compared on three datasets (MVTec AD, RAW-FABRID, ZJU-Leaper) across several training regimes: per fabric, per group, unified and held-out (unseen fabric).
 - No defect data used for training or thresholds.
 - Industrial output: heatmap, defect list in millimetres and a four-point roll grade.
 - Streamlit app on top of the same pipeline the evaluation uses.
@@ -121,7 +121,6 @@ docs/        architecture, datasets, evaluation, slides
 | RAW-FABRID | Primary: localization, grading, demo | CC BY 4.0 |
 | ZJU-Leaper | Cross-fabric benchmark | CC BY-NC-SA 4.0, academic and research use |
 | MVTec AD textures | Implementation check | CC BY-NC-SA 4.0 |
-| AITEX | Small extra check | none stated |
 
 No dataset is redistributed here. The sample and showcase images are derived from RAW-FABRID (CC BY 4.0).
 
