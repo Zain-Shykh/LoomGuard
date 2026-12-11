@@ -405,29 +405,16 @@ artifacts/<dataset>/<fabric>/<method>/
 
 ## 11. Streamlit application
 
-Streamlit is a course requirement. The app runs on CPU and is deployed on the free CPU tier of Hugging Face Spaces (limits to be confirmed at deploy time). Three pages:
+Streamlit is a course requirement. The app runs on CPU. It has two forms, chosen by whether any model bundle is found:
 
-```
-+----------------------------------------------------------------------------------+
-| LoomGuard                                   [Inspect image] [Roll stream] [Results]
-+----------------------+-----------------------------------------------------------+
-| Fabric profile  [v]  |  Original            | Heatmap overlay      | Defect mask   |
-| Model           [v]  |  +---------------+   | +---------------+    | +-----------+ |
-|  PatchCore / RD4AD   |  |               |   | |     ..##..    |    | |    ##     | |
-| Sensitivity  [--o--] |  +---------------+   | +---------------+    | +-----------+ |
-| Scale: 4.0 px/mm     |                                                           |
-| [ Upload image ]     |  Verdict: DEFECTIVE   score 0.83   threshold 0.41          |
-| or pick a sample     |  # | length mm | area mm2 | position      | points          |
-|                      |  1 |   61.2    |   48.0   | x 310, y 122  |   1             |
-|                      |  2 |  104.5    |   95.3   | x 990, y 640  |   2             |
-+----------------------+-----------------------------------------------------------+
-```
+| Page | With models (local demo) | Without models (hosted preview) |
+|---|---|---|
+| Inspect image | Upload an image or pick a sample; the sample selects its fabric's model. Sidebar: profile, model, sensitivity. | Saved results from `assets/showcase/`: dataset filter, sample swatches, model switch. |
+| Roll stream | Plays the frames of a demo roll in order. Live defect log, running points per 100 square yards, final grade. | Not offered. |
+| Results | Study means for every dataset and regime from the released headline table, then per-fabric result files. | Same. |
+| How it works | One example frame through the pipeline, the two methods, links to the papers. | Same. |
 
-| Page | What it does |
-|---|---|
-| Inspect image | Upload one image or pick a bundled sample. Shows heatmap overlay, mask, defect table, points. |
-| Roll stream | Plays the frames of a demo roll in order, as on a moving line. Live defect log, running points per 100 square yards, final grade. |
-| Results | Benchmark tables and plots read from `results/`. PatchCore against RD4AD per fabric and regime. |
+Both forms show a result in the same viewer: drag to compare the original with the heatmap or the defect mask, with the verdict and numbers beside it. The viewer is a self-contained `st.iframe` document (`app/ui.py`, `app/style.css`).
 
 Design points:
 

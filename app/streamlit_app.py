@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Iterator
 
+import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -30,6 +31,9 @@ from loomguard.inspection.grading import RollGrade, grade_roll
 from loomguard.pipeline import Inspection, Inspector
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "app"))
+import ui  # noqa: E402
+
 MAX_BYTES = 25 * 1024 * 1024        # upload size limit
 MAX_PIXELS = 16_000_000             # width x height limit (a 1792x1024 frame is 1.8 MP)
 MIN_SIDE = 256                      # one model tile
@@ -42,8 +46,8 @@ UNKNOWN_MIN_TILES = 4
 BUNDLE_FILES = ("model.pt", "calibration.json", "config.yaml")
 MAX_BUNDLE_FILE = 600 * 1024 * 1024
 NAME = re.compile(r"[\w.-]+")
-PAGES = ("Inspect image", "Roll stream", "Results")
-HOLE_NOTE = "Holes are scored by length like any other defect: LoomGuard has no defect-type labels (D-43)."
+PAGES = ("Inspect image", "Roll stream", "Results", "How it works")
+HOLE_NOTE = "Holes are scored by length like any other defect: LoomGuard has no defect-type labels."
 
 
 class UploadError(ValueError):
@@ -249,6 +253,17 @@ def _unknown_text(ins: Inspection, label: str) -> str:
             "Choose the fabric profile that matches the image.")
 
 
+METHOD_NAMES = {"patchcore_cr1": "PatchCore (1% coreset)", "patchcore": "PatchCore", "rd4ad": "Reverse Distillation"}
+
+
+def profile_name(profile_id: str, label: str) -> str:
+    """"raw_fabrid/Rollo1A" reads as "RAW-FABRID Rollo1A"; a registry label is kept as it is."""
+    if label != profile_id:
+        return label
+    dataset, _, fabric = profile_id.partition("/")
+    return f"{DATASET_NAMES.get(dataset, dataset)} {fabric}"
+
+
 def page_inspect(loc: Locations) -> None:
     profiles = list_profiles(loc)
     if not profiles and (loc.assets / "showcase" / "index.json").is_file():
@@ -258,13 +273,20 @@ def page_inspect(loc: Locations) -> None:
                 "Fit one with scripts/fit.py or set LOOMGUARD_HUB_REPO (see README.md).")
         return
     sb = st.sidebar
-    pid = sb.selectbox("Fabric profile", list(profiles), format_func=lambda i: profiles[i]["label"], key="profile")
-    method = sb.selectbox("Model", list(profiles[pid]["methods"]), key="model")
+    samples = {s["file"]: s for s in list_samples(loc)}
+
+    def match_profile() -> None:  # a sample brings its own fabric's model with it
+        wanted = samples.get(st.session_state["pick"], {}).get("profile")
+        if wanted in profiles:
+            st.session_state["profile"] = wanted
+
+    pid = sb.selectbox("Fabric profile", list(profiles), format_func=lambda i: profile_name(i, profiles[i]["label"]), key="profile")
+    method = sb.selectbox("Model", list(profiles[pid]["methods"]), format_func=lambda m: METHOD_NAMES.get(m, m), key="model")
     sens = sb.slider("Sensitivity", 0.5, 2.0, 1.0, 0.05, key="sens", help="Moves the threshold without re-running the model. "
                      "1.0 is the calibrated threshold (about 1% false alarms on normal tiles); higher flags more.")
     up = sb.file_uploader("Upload an image", type=list(EXTENSIONS), key="upload")
-    samples = {s["file"]: s for s in list_samples(loc)}
-    pick = sb.selectbox("or pick a sample", ["none", *samples], format_func=lambda f: f if f == "none" else samples[f]["title"], key="pick")
+    pick = sb.selectbox("or pick a sample", ["none", *samples], format_func=lambda f: f if f == "none" else samples[f]["title"], key="pick",
+                        on_change=match_profile)
     if up is not None:
         data, from_upload, credit = up.getvalue(), True, None
     elif pick != "none":
@@ -295,25 +317,22 @@ def page_inspect(loc: Locations) -> None:
     if credit:
         st.caption(f"Sample credit: {credit}")
     rgb = img.convert("RGB")
-    cols = st.columns(3)
-    cols[0].image(rgb, caption="Original")
-    cols[1].image(overlay(rgb, ins.heat, ins.tau), caption="Heatmap overlay")
-    cols[1].markdown('<div class="lg-legend"></div><div class="lg-legend-labels"><span>normal</span><span>at threshold</span>'
-                     "<span>well past it</span></div>", unsafe_allow_html=True)
     unknown = unknown_fabric(ins)
-    if unknown:
-        st.warning(_unknown_text(ins, profiles[pid]["label"]))
-    else:
-        cols[2].image(Image.fromarray(ins.mask.astype(np.uint8) * 255), caption="Defect mask")
-    m = st.columns(4)
-    m[0].metric("Score", f"{ins.score:.3f}")
-    m[1].metric("Threshold", f"{ins.tau:.3f}")
-    m[2].metric("Tiles flagged", f"{int(ins.flagged_tiles.sum())} of {len(ins.flagged_tiles)}")
-    m[3].metric("Inspection time", f"{st.session_state['seconds']:.1f} s")
+    mask = None if unknown else Image.fromarray(ins.mask.astype(np.uint8) * 255)
+    view, side = st.columns([2, 1], gap="large")
+    with view:
+        compare_view(rgb, overlay(rgb, ins.heat, ins.tau), mask)
+    with side:
+        if unknown:
+            st.warning(_unknown_text(ins, profiles[pid]["label"]))
+        else:
+            with st.container(key="verdict-bad" if ins.flagged else "verdict-ok"):
+                st.subheader("Verdict: DEFECTIVE" if ins.flagged else "Verdict: OK")
+        metric_grid([("Score", f"{ins.score:.3f}"), ("Threshold", f"{ins.tau:.3f}"),
+                     ("Tiles flagged", f"{int(ins.flagged_tiles.sum())} of {len(ins.flagged_tiles)}"),
+                     ("Inspection time", f"{st.session_state['seconds']:.1f} s")])
     if unknown:
         return
-    with st.container(key="verdict-bad" if ins.flagged else "verdict-ok"):
-        st.subheader("Verdict: DEFECTIVE" if ins.flagged else "Verdict: OK")
     if ins.defects:
         st.dataframe(defect_table(ins.defects), hide_index=True)
     st.write(f"Points for this image: **{ins.points}**. Lengths use the {scale_label(ins.px_per_mm, ins.scale_assumed, from_upload)}.")
@@ -323,43 +342,74 @@ def page_inspect(loc: Locations) -> None:
     st.caption(HOLE_NOTE)
 
 
-def page_showcase(loc: Locations) -> None:
-    """Hosted preview without models: results computed earlier by the real PatchCore models on public dataset frames."""
+def compare_view(original, heat, mask) -> None:
+    """The drag-to-compare viewer. Arguments are image files or PIL images; mask is None when it would be meaningless."""
+    size = original.size if isinstance(original, Image.Image) else Image.open(original).size
+    st.iframe(ui.compare(ui.data_uri(original), ui.data_uri(heat), None if mask is None else ui.data_uri(mask), size[0] / size[1]))
+
+
+def metric_grid(items: list[tuple[str, str]], note: str | None = None) -> None:
+    cols = st.columns(2)
+    for i, (label, value) in enumerate(items):
+        cols[i % 2].metric(label, value, help=note if label == "Inspection time" else None)
+
+
+def showcase_items(loc: Locations) -> list[dict]:
     d = loc.assets / "showcase"
-    items = json.loads((d / "index.json").read_text())
-    sb = st.sidebar
-    dataset = sb.selectbox("Dataset", list(dict.fromkeys(e.get("dataset", "RAW-FABRID") for e in items)), key="example_dataset")
+    out = _json(d / "index.json", [])
+    for e in out:
+        e.setdefault("dataset", "RAW-FABRID")
+        e.setdefault("frame", e["name"])
+        e.setdefault("original", f"{e['name']}_original.jpg")
+    return out
+
+
+def featured(items: list[dict]) -> dict:
+    """The example the header and the walkthrough use: the one with the most to show."""
+    return max(items, key=lambda e: (e["flagged"], e["points"]))
+
+
+def _show(frame: str) -> None:
+    st.session_state["frame"] = frame
+
+
+def page_showcase(loc: Locations) -> None:
+    """Hosted preview without models: results computed earlier by the real models on public dataset frames."""
+    d = loc.assets / "showcase"
+    items = showcase_items(loc)
+    st.info("Preview: selected examples where the models got it right, saved from the real models. The Results page has the "
+            "full numbers, misses included. Uploading your own image and the roll stream run in the local demo.")
+    datasets = list(dict.fromkeys(e["dataset"] for e in items))
+    dataset = st.segmented_control("Dataset", datasets, default=datasets[0], required=True, key="example_dataset")
     frames: dict[str, list[dict]] = {}
     for e in items:
-        if e.get("dataset", "RAW-FABRID") == dataset:
-            frames.setdefault(e.get("frame", e["name"]), []).append(e)
-    frame = sb.selectbox("Example frame", ["none", *frames], format_func=lambda f: "Pick an example" if f == "none" else frames[f][0]["title"],
-                         key="example")
-    if frame == "none":
-        st.info("Preview: pick an example frame in the sidebar. The results are saved outputs of the real models, shown instantly; "
-                "uploading your own image and the roll stream need the models, which run in the local demo.")
-        return
-    by_method = {e["method"]: e for e in frames[frame]}
-    e = by_method[sb.radio("Model", list(by_method), key="example_model")]
-    name = e["name"]
-    sb.caption(f"{e['profile']}, {e['method']}")
-    st.info("Preview: selected examples where the models got it right, saved from the real models. Overall performance, "
-            "misses included, is on the Results page. Uploading your own image and the roll "
-            "stream need the models, which run in the local demo.")
-    st.caption(f"Sample credit: {e['credit']}" + (f" Dataset label: {e['truth']}." if "truth" in e else ""))
-    cols = st.columns(3)
-    cols[0].image(str(d / e.get("original", f"{name}_original.jpg")), caption="Original")
-    cols[1].image(str(d / f"{name}_overlay.jpg"), caption="Heatmap overlay")
-    cols[1].markdown('<div class="lg-legend"></div><div class="lg-legend-labels"><span>normal</span><span>at threshold</span>'
-                     "<span>well past it</span></div>", unsafe_allow_html=True)
-    cols[2].image(str(d / f"{name}_mask.png"), caption="Defect mask")
-    m = st.columns(4)
-    m[0].metric("Score", f"{e['score']:.3f}")
-    m[1].metric("Threshold", f"{e['tau']:.3f}")
-    m[2].metric("Tiles flagged", f"{e['tiles_flagged']} of {e['tiles']}")
-    m[3].metric("Inspection time", f"{e['seconds']:.1f} s", help=f"Measured on {e.get('device', 'cpu')} when the result was computed.")
-    with st.container(key="verdict-bad" if e["flagged"] else "verdict-ok"):
-        st.subheader("Verdict: DEFECTIVE" if e["flagged"] else "Verdict: OK")
+        if e["dataset"] == dataset:
+            frames.setdefault(e["frame"], []).append(e)
+    if len(frames) > 8:  # too many for one strip: choose a fabric first
+        fabrics = list(dict.fromkeys(es[0]["profile"] for es in frames.values()))
+        fabric = st.selectbox("Fabric", fabrics, key="example_fabric")
+        frames = {f: es for f, es in frames.items() if es[0]["profile"] == fabric}
+    chosen = st.session_state.get("frame")
+    if chosen not in frames:
+        chosen = featured([es[0] for es in frames.values()])["frame"]
+    cols = st.columns(max(len(frames), 4))
+    for col, (frame, es) in zip(cols, frames.items()):
+        with col.container(key=f"card-{'on' if frame == chosen else 'off'}-{frame}"):
+            st.image(str(d / f"{es[0]['name']}_overlay.jpg"))
+            st.button(es[0]["title"], key=f"frame_{frame}", on_click=_show, args=(frame,), width="stretch")
+
+    by_method = {e["method"]: e for e in frames[chosen]}
+    method = st.radio("Model", list(by_method), horizontal=True, key="example_model")
+    e = by_method[method]
+    view, side = st.columns([2, 1], gap="large")
+    with view:
+        compare_view(d / e["original"], d / f"{e['name']}_overlay.jpg", d / f"{e['name']}_mask.png")
+    with side:
+        with st.container(key="verdict-bad" if e["flagged"] else "verdict-ok"):
+            st.subheader("Verdict: DEFECTIVE" if e["flagged"] else "Verdict: OK")
+        metric_grid([("Score", f"{e['score']:.3f}"), ("Threshold", f"{e['tau']:.3f}"),
+                     ("Tiles flagged", f"{e['tiles_flagged']} of {e['tiles']}"), ("Inspection time", f"{e['seconds']:.1f} s")],
+                    f"Measured on {e.get('device', 'cpu')} when the result was computed.")
     if e["defects"]:
         st.dataframe(pd.DataFrame(e["defects"]).rename(columns={"length_mm": "length mm", "area_mm2": "area mm2"})
                      .set_index(pd.RangeIndex(1, len(e["defects"]) + 1, name="#")))
@@ -367,6 +417,7 @@ def page_showcase(loc: Locations) -> None:
     st.write(f"Grade for this single frame (an extrapolation: a grade is a roll-level result): **{e['grade']}**, "
              f"{e['points_per_100']:.0f} points per 100 square yards.")
     st.caption(HOLE_NOTE)
+    st.caption(f"Sample credit: {e['credit']}" + (f" Dataset label: {e['truth']}." if "truth" in e else ""))
 
 
 def page_roll(loc: Locations) -> None:
@@ -383,7 +434,7 @@ def page_roll(loc: Locations) -> None:
     if prof is None:
         st.info(f"No model bundle is available for {roll['profile']}.")
         return
-    method = sb.selectbox("Model", list(prof["methods"]), key="roll_model")
+    method = sb.selectbox("Model", list(prof["methods"]), format_func=lambda m: METHOD_NAMES.get(m, m), key="roll_model")
     delay = sb.slider("Pause between frames (s)", 0.0, 1.0, 0.1, 0.05, key="delay")
     st.caption(f"{len(roll['frames'])} frames. Credit: {roll['credit']}")
     if not st.button("Play roll", key="play"):
@@ -422,10 +473,65 @@ def page_roll(loc: Locations) -> None:
     st.caption(HOLE_NOTE)
 
 
+DATASET_NAMES = {"mvtec": "MVTec AD textures", "raw_fabrid": "RAW-FABRID", "zju_leaper": "ZJU-Leaper"}
+REGIME_NAMES = {"per_fabric": "One model per fabric", "per-pattern": "One model per fabric", "group": "One per fabric group",
+                "unified": "One model for all", "held_out": "Fabric never seen"}
+HEADLINES = "derived/loomguard-study-v1/matched-headlines.csv"
+
+
+def headline_rows(loc: Locations, R: dict) -> pd.DataFrame:
+    """The released study means (all matched fabrics) plus the MVTec means of the committed result files."""
+    path = loc.results / HEADLINES
+    if not path.is_file():
+        return pd.DataFrame()
+    df = pd.read_csv(path).query("view == 'mixed_protocol'")
+    # all matched fabrics; held-out ZJU-Leaper exists for five patterns only
+    df = df[(df["population"] == "all_matched") | ((df["dataset"] == "zju_leaper") & (df["regime"] == "held_out"))]
+    mvtec = pd.DataFrame([{**r, "dataset": k[0], "regime": k[1], "method": k[2]} for k, r in R.items() if k[0] == "mvtec"])
+    if len(mvtec):
+        keys = ["dataset", "regime", "method"]
+        df = pd.concat([df, mvtec.groupby(keys, as_index=False).mean(numeric_only=True)])
+    detection = df["image_auroc"].where(df["dataset"] != "raw_fabrid", df["tile_auroc"])
+    return pd.DataFrame({"dataset": df["dataset"].map(DATASET_NAMES), "training": df["regime"].map(REGIME_NAMES),
+                         "model": df["method"].map({"patchcore": "PatchCore", "rd4ad": "Reverse Distillation"}),
+                         "Detection AUROC %": (100 * detection).round(1), "Localisation AUPRO %": (100 * df["aupro_30"]).round(1),
+                         "False alarms per 1,000": df["false_alarms_per_1000"].round(1)})
+
+
+def headline_overview(loc: Locations, R: dict) -> bool:
+    """Draws the study means when the released table is there; says whether it did."""
+    rows = headline_rows(loc, R)
+    if rows.empty:
+        return False
+    names = [n for n in DATASET_NAMES.values() if n in set(rows["dataset"])]
+    name = st.segmented_control("Dataset", names, default="RAW-FABRID" if "RAW-FABRID" in names else names[0], required=True,
+                                key="results_dataset")
+    d = rows[rows["dataset"] == name]
+    order = [r for r in dict.fromkeys(REGIME_NAMES.values()) if r in set(d["training"])]
+    color = alt.Color("model:N", scale=alt.Scale(domain=["PatchCore", "Reverse Distillation"], range=["#1C2450", "#D2362B"]),
+                      legend=alt.Legend(orient="top", title=None))
+    for col, metric in zip(st.columns(2), ("Detection AUROC %", "Localisation AUPRO %")):
+        base = alt.Chart(d).encode(y=alt.Y("training:N", sort=order, title=None, axis=alt.Axis(labelLimit=220)),
+                                   yOffset="model:N", x=alt.X(f"{metric}:Q", scale=alt.Scale(domain=[0, 109]), title=None),
+                                   tooltip=["training", "model", metric])
+        chart = base.mark_bar(cornerRadiusEnd=3).encode(color=color) + base.mark_text(align="left", dx=4, fontSize=12).encode(
+            text=alt.Text(f"{metric}:Q", format=".1f"))
+        col.markdown(f"**{metric.removesuffix(' %')}** (%, higher is better)")
+        col.altair_chart(chart.properties(height=alt.Step(22)), width="stretch")
+    st.markdown("**False alarms on defect-free tiles**, per 1,000 (lower is better; the target was 10)")
+    fa = d.pivot_table(index="training", columns="model", values="False alarms per 1,000").reindex(order)
+    st.dataframe(fa.rename_axis("Training").reset_index(), hide_index=True)
+    st.caption("A fabric the model has never seen raises far more false alarms: normal cloth has to be learned per fabric."
+               if "Fabric never seen" in order else "Benchmark check on five MVTec AD textures against the published numbers.")
+    st.markdown("#### Fabric by fabric")
+    return True
+
+
 def page_results(loc: Locations) -> None:
     sys.path.insert(0, str(ROOT / "scripts"))
     import summarize  # noqa: E402  reused, not copied: the layout of results/ is defined there
     R = summarize.load_results(loc.results)
+    overview = headline_overview(loc, R)
     if not R:
         st.info(f"No result files under {loc.results} yet. They are written by scripts/evaluate.py on the training PC.")
         return
@@ -443,7 +549,10 @@ def page_results(loc: Locations) -> None:
     df = pd.DataFrame(rows)
     st.subheader(f"{ds}, {regime}")
     st.dataframe(pd.concat([df, df.mean(numeric_only=True).to_frame().T.assign(fabric="mean")]), hide_index=True)
-    st.bar_chart(df.set_index("fabric")[[f"{m} {det}" for m in summarize.METHODS]], y_label=det)
+    st.bar_chart(df.set_index("fabric")[[f"{m} {det}" for m in summarize.METHODS]], y_label=det, stack=False,
+                 color=["#1C2450", "#D2362B"])
+    if overview:  # the released means above already cover every regime; only local result files remain here
+        return
     with st.expander("The same fabric under every regime (Q2, Q3, Q4)"):
         st.markdown(summarize.cross_table(R))
     missing = summarize.missing_cells(R)
@@ -451,52 +560,54 @@ def page_results(loc: Locations) -> None:
                else "Every cell of the regime table has a result file for both methods.")
 
 
-WEAVE = """<svg class="lg-weave" viewBox="0 0 360 240" role="img" aria-label="Woven cloth under a magnifier: one broken red thread, marked as a defect">
-<defs>
-<pattern id="tw" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-<rect width="10" height="10" fill="#6F7B9A"/><rect width="5" height="10" fill="#7A86A4"/><rect x="5" width="1" height="10" fill="#5C6884"/></pattern>
-<radialGradient id="vg" cx="50%" cy="46%" r="75%"><stop offset="55%" stop-color="#1B2236" stop-opacity="0"/><stop offset="100%" stop-color="#1B2236" stop-opacity=".45"/></radialGradient>
-<clipPath id="lens"><circle cx="180" cy="116" r="56"/></clipPath></defs>
-<rect width="360" height="240" fill="url(#tw)"/><rect width="360" height="240" fill="url(#vg)"/>
-<path class="thread" d="M0 116 H150" stroke="#B23A30" stroke-width="4" fill="none"/>
-<path class="thread" d="M210 116 H360" stroke="#B23A30" stroke-width="4" fill="none"/>
-<g class="flag">
-<g clip-path="url(#lens)"><rect x="110" y="50" width="140" height="130" fill="#7F8BAA"/><rect x="110" y="50" width="140" height="130" fill="url(#tw)" transform="translate(-20 -10) scale(1.5)" opacity=".9"/>
-<path d="M110 116 H156 q10 -14 18 0 q8 14 -4 22 M196 116 H250" stroke="#C0453A" stroke-width="7" fill="none" stroke-linecap="round"/></g>
-<circle cx="180" cy="116" r="56" fill="none" stroke="#fff" stroke-width="4"/><circle cx="180" cy="116" r="56" fill="none" stroke="#1B2236" stroke-opacity=".25" stroke-width="1"/>
-<path d="M221 156 L262 200" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-<rect x="118" y="186" width="124" height="26" rx="13" fill="#fff"/><circle cx="133" cy="199" r="5" fill="#B23A30"/>
-<text x="144" y="204" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#2C3550">Defect, 2 points</text></g>
-<path d="M14 30 V14 H30 M330 14 H346 V30 M346 210 V226 H330 M30 226 H14 V210" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/></svg>"""
-_I = ('<svg class="lg-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#2C3550" stroke-width="1.8" stroke-linecap="round">%s</svg>')
-STEPS = [(_I % '<path d="M4 9h24M4 16h24M4 23h24"/><path d="M10 5v22M17 5v22M24 5v22" stroke="#A9873F"/>', "Learn",
-          "Studies defect-free cloth only. No defect examples are needed."),
-         (_I % '<rect x="4" y="4" width="24" height="24" rx="2"/><path d="M12 4v24M20 4v24M4 12h24M4 20h24" stroke-opacity=".35"/><rect x="12" y="12" width="8" height="8" fill="#B23A30" stroke="#B23A30"/>', "Inspect",
-          "Scores every 256 px tile and outlines what looks wrong."),
-         (_I % '<circle cx="16" cy="16" r="12"/><path d="M11 22l5-12 5 12M13 18h6" stroke="#A9873F"/>', "Grade",
-          "Measures each defect and grades the roll A, B, C or Reject.")]
-CHIPS = ["Learns from good cloth only", "PatchCore and Reverse Distillation", "Runs offline on a laptop"]
+def page_how(loc: Locations) -> None:
+    items = showcase_items(loc)
+    if items:
+        e = featured(items)
+        d = loc.assets / "showcase"
+        original = Image.open(d / e["original"])
+        columns, rows = (7, 4) if e["dataset"] == "RAW-FABRID" else (2, 2)
+        st.markdown("### One frame, start to finish")
+        st.markdown(ui.pipeline(ui.data_uri(original, 560), ui.data_uri(d / f"{e['name']}_overlay.jpg", 560),
+                                ui.data_uri(d / f"{e['name']}_mask.png", 560), columns, rows), unsafe_allow_html=True)
+        st.caption(f"Sample credit: {e['credit']}")
+    st.markdown("### Two ways to know what normal looks like")
+    left, right = st.columns(2, gap="large")
+    with left.container(key="method-pc"):
+        st.markdown(f"#### PatchCore\n"
+                    "Remembers normal cloth. Patch features from layers 2 and 3 (1,536 numbers each) go into a memory bank, "
+                    "thinned by a greedy k-center coreset. A patch far from everything in the bank is a defect.\n\n"
+                    "No gradient training. 10% of patches are kept for benchmarks, 1% for the CPU demo.\n\n"
+                    f"[Read the paper]({ui.PAPERS['PatchCore']})")
+    with right.container(key="method-rd"):
+        st.markdown(f"#### Reverse Distillation\n"
+                    "Learns to redraw normal cloth. A student decoder rebuilds the frozen teacher's features from a tight "
+                    "bottleneck. A defect does not survive the squeeze, so teacher and student disagree there.\n\n"
+                    "58.9 M bottleneck and 24.9 M decoder parameters, 5,000 iterations per fabric.\n\n"
+                    f"[Read the paper]({ui.PAPERS['Reverse Distillation']})")
+    st.markdown("### What keeps the numbers honest\n"
+                "- Training and threshold use defect-free images only.\n"
+                "- Images are split by parent photo before tiling, so no photo is on both sides.\n"
+                "- Training stops at a fixed budget; the test set never picks the checkpoint.\n"
+                "- Evaluation and this app run the same inspection code.")
+    st.markdown(f"Built by Muhammad Zain, Huzaima Malik and Hamza as an academic course project. [Source code]({ui.REPO})")
 
 
-def header() -> None:
-    """Full banner on arrival; a slim bar once an image is chosen or another page is open, so the result stays on screen."""
+def header(loc: Locations) -> None:
+    """Brand bar on every page; the inspection booth on arrival, gone once an image is chosen so the result stays on screen."""
     ss = st.session_state
-    if ss.get("page", PAGES[0]) != PAGES[0] or ss.get("upload") or ss.get("pick", "none") != "none" \
-            or ss.get("example", "none") != "none":
-        with st.container(key="hero-slim"):
-            st.title("LoomGuard")
-            st.markdown('<p class="lg-tag">Finds the flaw before it leaves the loom.</p>', unsafe_allow_html=True)
-        return
-    with st.container(key="hero"):
+    with st.container(key="brand"):
         st.title("LoomGuard")
-        left, right = st.columns([3, 2], vertical_alignment="center")
-        left.markdown('<h2 class="lg-headline">Finds the flaw before it leaves the loom.</h2>'
-                      '<p class="lg-sub">LoomGuard learns what good fabric looks like, then finds, outlines and grades '
-                      "defects it has never seen before.</p>"
-                      '<div class="lg-chips">' + "".join(f"<span>{c}</span>" for c in CHIPS) + "</div>", unsafe_allow_html=True)
-        right.markdown(WEAVE, unsafe_allow_html=True)
-    st.markdown('<div class="lg-steps">' + "".join(f'<div class="lg-step">{i}<div><b>{t}</b><p>{d}</p></div></div>' for i, t, d in STEPS)
-                + "</div>", unsafe_allow_html=True)
+        st.markdown(ui.brand_links(), unsafe_allow_html=True)
+    if ss.get("page", PAGES[0]) != PAGES[0] or ss.get("upload") or ss.get("pick", "none") != "none":
+        return
+    items = showcase_items(loc)
+    if not items:
+        st.markdown(ui.hero(None, None), unsafe_allow_html=True)
+        return
+    e, d = featured(items), loc.assets / "showcase"
+    st.markdown(ui.hero(ui.data_uri(d / e["original"], 900), ui.data_uri(d / f"{e['name']}_overlay.jpg", 900),
+                        f"Real output: {e['method'].split(' (')[0]} on {e['profile']}."), unsafe_allow_html=True)
 
 
 def main() -> None:
@@ -504,11 +615,14 @@ def main() -> None:
     css = ROOT / "app" / "style.css"
     if css.is_file():
         st.markdown(f"<style>{css.read_text()}</style>", unsafe_allow_html=True)
-    header()
-    page = st.radio("Page", PAGES, horizontal=True, label_visibility="collapsed", key="page")
-    {"Inspect image": page_inspect, "Roll stream": page_roll, "Results": page_results}[page](locations())
-    st.markdown('<p class="lg-foot">Choose the fabric profile that matches the cloth: each model is calibrated for one fabric. '
-                "Results support an inspector's decision; they do not replace it.</p>", unsafe_allow_html=True)
+    loc = locations()
+    header(loc)
+    preview = not list_profiles(loc) and bool(showcase_items(loc))  # hosted copy: no models, so no roll to play
+    page = st.radio("Page", [p for p in PAGES if not (preview and p == "Roll stream")], horizontal=True,
+                    label_visibility="collapsed", key="page")
+    {"Inspect image": page_inspect, "Roll stream": page_roll, "Results": page_results, "How it works": page_how}[page](loc)
+    st.markdown('<p class="lg-foot">Each model is calibrated for one fabric, so choose the profile that matches the cloth. '
+                "An academic project: results support an inspector's decision, they do not replace it.</p>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":

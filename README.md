@@ -2,7 +2,7 @@
 
 Fabric defect inspection with deep learning, in PyTorch. LoomGuard learns what normal fabric looks like from **defect-free images only**, then flags defects it has never seen, shows where they are, and grades the fabric.
 
-![LoomGuard app](docs/slides_assets/app_inspect.png)
+![LoomGuard app](docs/slides_assets/app_home.png)
 
 ## Highlights
 

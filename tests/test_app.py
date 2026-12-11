@@ -291,15 +291,30 @@ def test_shipped_assets_start_the_app(monkeypatch, tmp_path):
 
 
 def test_showcase_preview_without_models(tmp_path, monkeypatch):
-    """Hosted copy: no bundles, only the saved results in assets/showcase. Every example renders, none needs a model."""
+    """Hosted copy: no bundles, only the saved results in assets/showcase. A result shows at once, every swatch renders,
+    and the roll stream (which needs a model) is not offered."""
     at = run_app(monkeypatch, tmp_path / "b", ROOT / "assets")
-    assert "Preview" in at.info[0].value and not at.exception  # landing state: nothing picked yet
-    n = len(at.sidebar.selectbox(key="example").options)
-    assert n >= 4  # "none" plus at least three examples
-    for i in range(1, n):
-        at.sidebar.selectbox(key="example").select_index(i).run()
-        assert not at.exception and "Preview" in at.info[0].value
-        assert at.subheader[0].value in ("Verdict: DEFECTIVE", "Verdict: OK") and len(at.metric) == 4
+    assert "Preview" in at.info[0].value and not at.exception
+    assert at.subheader[0].value in ("Verdict: DEFECTIVE", "Verdict: OK") and len(at.metric) == 4
+    assert "Roll stream" not in at.radio(key="page").options
+    keys = [b.key for b in at.button if b.key.startswith("frame_")]
+    assert len(keys) >= 3
+    for key in keys:
+        at.button(key=key).click().run()
+        assert not at.exception and len(at.metric) == 4
+    for page in ("How it works", "Results"):
+        at.radio(key="page").set_value(page).run()
+        assert not at.exception
+
+
+def test_headline_rows_cover_every_dataset():
+    """The Results overview reads the released study means and the committed MVTec files."""
+    loc = app.Locations(ROOT / "artifacts", ROOT / "assets", ROOT / "results", "", "")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import summarize
+    rows = app.headline_rows(loc, summarize.load_results(loc.results))
+    assert set(rows["dataset"]) == set(app.DATASET_NAMES.values()) and not rows[["training", "model"]].isna().any().any()
+    assert len(rows) == len(rows.drop_duplicates(["dataset", "training", "model"]))
 
 
 @pytest.fixture(scope="module")
@@ -513,6 +528,11 @@ def test_results_page_with_ablation_files_only(tmp_path, monkeypatch):
     at.radio(key="page").set_value("Results").run()
     assert not at.exception
     assert "No headline result files" in at.info[0].value
+
+
+def test_profile_names():
+    assert app.profile_name("raw_fabrid/Rollo1A", "raw_fabrid/Rollo1A") == "RAW-FABRID Rollo1A"
+    assert app.profile_name("raw_fabrid/Rollo1A", "RAW-FABRID roll 1") == "RAW-FABRID roll 1"
 
 
 def test_showcase_frame_rule():

@@ -5,11 +5,11 @@ maxUploadSize = 32
 [browser]
 gatherUsageStats = false
 
-# Light, indigo-dyed theme. System fonts only: the demo must work offline.
+# Light theme, indigo and selvedge red. app/style.css loads one web font and falls back to the system sans offline.
 [theme]
 base = "light"
-primaryColor = "#2C3550"
-backgroundColor = "#F7F8FA"
+primaryColor = "#1C2450"
+backgroundColor = "#F5F6F8"
 secondaryBackgroundColor = "#EEF0F4"
-textColor = "#232A3D"
+textColor = "#1C2237"
 font = "sans serif"
