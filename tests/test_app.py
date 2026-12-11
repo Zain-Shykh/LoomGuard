@@ -516,8 +516,13 @@ def test_results_page_with_ablation_files_only(tmp_path, monkeypatch):
 
 
 def test_showcase_frame_rule():
-    """Frames are picked by position alone, evenly spaced, so a showcase cannot be cherry-picked."""
+    """The candidate pool is evenly spaced; only results a model got right are shown."""
     sys.path.insert(0, str(ROOT / "app"))
-    from make_showcase import spread
+    from make_showcase import best, correct, spread
+    import numpy as np
     assert spread(list(range(10)), 2) == [2, 7]
     assert spread([1], 2) == [1] and spread([], 2) == []
+    hit, miss = np.array([True, False]), np.array([False, True])
+    assert correct(True, hit, hit) and not correct(True, miss, hit) and not correct(False, hit, hit)
+    assert correct(False, miss, None) and not correct(True, miss, None)
+    assert [f for f, _ in best([("a", [1]), ("b", []), ("c", [1, 2])], 2)] == ["c", "a"]

@@ -343,7 +343,8 @@ def page_showcase(loc: Locations) -> None:
     e = by_method[sb.radio("Model", list(by_method), key="example_model")]
     name = e["name"]
     sb.caption(f"{e['profile']}, {e['method']}")
-    st.info("Preview: these are saved results from the real models, shown instantly. Uploading your own image and the roll "
+    st.info("Preview: selected examples where the models got it right, saved from the real models. Overall performance, "
+            "misses included, is on the Results page. Uploading your own image and the roll "
             "stream need the models, which run in the local demo.")
     st.caption(f"Sample credit: {e['credit']}" + (f" Dataset label: {e['truth']}." if "truth" in e else ""))
     cols = st.columns(3)

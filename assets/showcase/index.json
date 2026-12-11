@@ -92,24 +92,6 @@
   "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
  },
  {
-  "name": "Rollo7A_0000001",
-  "title": "Roll 7, defective frame (missed by PatchCore 1%)",
-  "profile": "RAW-FABRID roll 7",
-  "method": "PatchCore (1% coreset)",
-  "flagged": false,
-  "score": 2.31496262550354,
-  "tau": 2.9616358280181885,
-  "tiles_flagged": 0,
-  "tiles": 28,
-  "seconds": 27.0,
-  "defects": [],
-  "points": 0,
-  "grade": "A",
-  "points_per_100": 0,
-  "scale": "4 px/mm (stated by the dataset)",
-  "credit": "RAW-FABRID, CC BY 4.0, DOI 10.17632/db6g85xsyg.1 (unmodified frame; heatmap and mask computed by LoomGuard)"
- },
- {
   "name": "Rollo1A_0000003_clean",
   "title": "Roll 1, clean frame",
   "profile": "RAW-FABRID roll 1",

@@ -88,7 +88,7 @@ streamlit run app/streamlit_app.py
 pytest
 ```
 
-Model weights are not in this repository. Without them the app shows saved results on sample frames (rebuild them with `python app/make_showcase.py`). With them it accepts uploads and plays whole rolls: put each bundle under `artifacts/<dataset>/<fabric>/<method>/` (`model.pt`, `config.yaml`, `calibration.json`), or set `LOOMGUARD_HUB_REPO` to a Hugging Face model repository that holds them.
+Model weights are not in this repository. Without them the app shows selected successful examples (rebuild them with `python app/make_showcase.py`). With them it accepts uploads and plays whole rolls: put each bundle under `artifacts/<dataset>/<fabric>/<method>/` (`model.pt`, `config.yaml`, `calibration.json`), or set `LOOMGUARD_HUB_REPO` to a Hugging Face model repository that holds them.
 
 ## Training and evaluation
 
