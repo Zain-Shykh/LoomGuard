@@ -377,16 +377,16 @@ def page_showcase(loc: Locations) -> None:
     """Hosted preview without models: results computed earlier by the real models on public dataset frames."""
     d = loc.assets / "showcase"
     items = showcase_items(loc)
-    st.info("Preview: selected examples where the models got it right, saved from the real models. The Results page has the "
-            "full numbers, misses included. Uploading your own image and the roll stream run in the local demo.")
+    st.info("Preview: saved model predictions include successful detections, normal frames and failure examples. "
+            "See Results for the study measurements. Image uploads and the roll stream run in the local demo.")
     datasets = list(dict.fromkeys(e["dataset"] for e in items))
     dataset = st.segmented_control("Dataset", datasets, default=datasets[0], required=True, key="example_dataset")
     frames: dict[str, list[dict]] = {}
     for e in items:
         if e["dataset"] == dataset:
             frames.setdefault(e["frame"], []).append(e)
-    if len(frames) > 8:  # too many for one strip: choose a fabric first
-        fabrics = list(dict.fromkeys(es[0]["profile"] for es in frames.values()))
+    fabrics = list(dict.fromkeys(es[0]["profile"] for es in frames.values()))
+    if len(fabrics) > 1:
         fabric = st.selectbox("Fabric", fabrics, key="example_fabric")
         frames = {f: es for f, es in frames.items() if es[0]["profile"] == fabric}
     chosen = st.session_state.get("frame")
@@ -416,7 +416,23 @@ def page_showcase(loc: Locations) -> None:
     st.write(f"Points for this image: **{e['points']}**. Lengths use the {e['scale']}.")
     st.write(f"Grade for this single frame (an extrapolation: a grade is a roll-level result): **{e['grade']}**, "
              f"{e['points_per_100']:.0f} points per 100 square yards.")
+    if e.get("inference_size") and e["defects"]:
+        width, height = e["inference_size"]
+        st.caption(f"Region coordinates use the {width} × {height} pixel inference image.")
+    if e.get("outcome", "Correct") != "Correct":
+        st.warning(e["outcome"])
+    if e.get("low_confidence"):
+        st.warning("This threshold was estimated from few validation tiles (low confidence).")
+    model = e.get("model", {})
+    if model.get("numerical_status") == "nonfinite saved state":
+        st.warning("The saved RD4AD checkpoint contains nonfinite tensors. This prediction uses its corrected threshold.")
+    if model.get("historical_reproduction_flag"):
+        st.warning("The study records a historical reproduction discrepancy for this model.")
+    if model.get("correction_status") == "review_required":
+        st.warning("The corrected calibration has a study criterion that remains under review.")
     st.caption(HOLE_NOTE)
+    if e.get("source_split") == "val":
+        st.caption("Source split: calibration validation normal frame.")
     st.caption(f"Sample credit: {e['credit']}" + (f" Dataset label: {e['truth']}." if "truth" in e else ""))
 
 

@@ -88,7 +88,9 @@ streamlit run app/streamlit_app.py
 pytest
 ```
 
-Model weights are not in this repository. Without them the app shows selected successful examples (rebuild them with `python app/make_showcase.py`). With them it accepts uploads and plays whole rolls: put each bundle under `artifacts/<dataset>/<fabric>/<method>/` (`model.pt`, `config.yaml`, `calibration.json`), or set `LOOMGUARD_HUB_REPO` to a Hugging Face model repository that holds them.
+The app opens a saved showcase without model weights. Compare PatchCore and Reverse Distillation on 67 frames from 17 fabrics across RAW-FABRID, MVTec AD and ZJU-Leaper. The 170 selected predictions include normal frames, successful detections, misses, false alarms and a localization failure. See Results for the study measurements.
+
+For live uploads and whole-roll inspection, place a matching bundle under `artifacts/<dataset>/<fabric>/<method>/` (`model.pt`, `config.yaml`, `calibration.json`). Optional Hub lookup via `LOOMGUARD_HUB_REPO` uses the configured routes in `assets/profiles.json`. The [Hugging Face bundle repository](https://huggingface.co/Zain-1389/loomguard-bundles) hosts a subset of the study models. To generate a separate set of preview assets with your own bundles and data, see `python app/make_showcase.py --help` and pass an explicit `--out` directory.
 
 ## Training and evaluation
 
@@ -122,7 +124,7 @@ docs/        architecture, datasets, evaluation, slides
 | ZJU-Leaper | Cross-fabric benchmark | CC BY-NC-SA 4.0, academic and research use |
 | MVTec AD textures | Implementation check | CC BY-NC-SA 4.0 |
 
-No dataset is redistributed here. The sample and showcase images are derived from RAW-FABRID (CC BY 4.0).
+The repository includes selected sample and showcase derivatives from the three datasets. MVTec AD and ZJU-Leaper examples are for noncommercial academic demonstration. See [showcase attribution and licensing](assets/showcase/ATTRIBUTION.md) for credits and modifications.
 
 ## Limitations
 
