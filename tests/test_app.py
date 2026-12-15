@@ -4,6 +4,7 @@ import ast
 import importlib.util
 import io
 import json
+import os
 import sys
 import threading
 import tomllib
@@ -291,17 +292,36 @@ def test_shipped_assets_start_the_app(monkeypatch, tmp_path):
 
 
 def test_showcase_preview_without_models(tmp_path, monkeypatch):
-    """Hosted copy: no bundles, only the saved results in assets/showcase. A result shows at once, every swatch renders,
-    and the roll stream (which needs a model) is not offered."""
-    at = run_app(monkeypatch, tmp_path / "b", ROOT / "assets")
-    assert "Preview" in at.info[0].value and not at.exception
+    """Expose all indexed frames for the selected fabric without loading a model."""
+    assets = Path(os.environ.get("LOOMGUARD_TEST_SHOWCASE_ASSETS", ROOT / "assets"))
+    index = json.loads((assets / "showcase" / "index.json").read_text())
+    expected = {}
+    for entry in index:
+        dataset = entry.get("dataset", "RAW-FABRID")
+        frame = entry.get("frame", entry["name"])
+        methods = expected.setdefault(dataset, {}).setdefault(entry["profile"], {}).setdefault(frame, set())
+        methods.add(entry["method"])
+
+    at = run_app(monkeypatch, tmp_path / "b", assets)
+    assert not at.exception and "Preview" in at.info[0].value
     assert at.subheader[0].value in ("Verdict: DEFECTIVE", "Verdict: OK") and len(at.metric) == 4
     assert "Roll stream" not in at.radio(key="page").options
-    keys = [b.key for b in at.button if b.key.startswith("frame_")]
-    assert len(keys) >= 3
-    for key in keys:
-        at.button(key=key).click().run()
-        assert not at.exception and len(at.metric) == 4
+    assert set(at.get("segmented_control")[0].options) == expected.keys()
+    for dataset, fabrics in expected.items():
+        at.get("segmented_control")[0].set_value(dataset).run()
+        assert not at.exception
+        if len(fabrics) > 1:
+            assert set(at.selectbox(key="example_fabric").options) == fabrics.keys()
+        for fabric, frames in fabrics.items():
+            if len(fabrics) > 1:
+                at.selectbox(key="example_fabric").set_value(fabric).run()
+            assert not at.exception
+            keys = {b.key for b in at.button if b.key.startswith("frame_")}
+            assert keys == {f"frame_{frame}" for frame in frames}
+            for frame, methods in frames.items():
+                at.button(key=f"frame_{frame}").click().run()
+                assert not at.exception and len(at.metric) == 4 and at.get("iframe")
+                assert set(at.radio(key="example_model").options) == methods
     for page in ("How it works", "Results"):
         at.radio(key="page").set_value(page).run()
         assert not at.exception
